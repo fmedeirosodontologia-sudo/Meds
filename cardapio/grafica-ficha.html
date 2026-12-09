@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Ficha técnica — Menu Art Barra</title>
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  @page { size: 210mm 297mm; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; font-family: 'Jost', sans-serif; color: #2A2420; }
+  .pg { width: 210mm; height: 297mm; padding: 16mm 16mm 12mm; position: relative; }
+  h1 { font-family: 'Italiana', serif; font-weight: 400; font-size: 26pt; letter-spacing: .12em; }
+  .sub { font-size: 9pt; color: #7D6E60; letter-spacing: .08em; margin-top: 1mm; text-transform: uppercase; }
+  .linha { height: .3mm; background: #A07E43; margin: 6mm 0 7mm; }
+  .grid { display: grid; grid-template-columns: 92mm 1fr; gap: 9mm; }
+  .desenho svg { width: 92mm; height: auto; display: block; }
+  table { width: 100%; border-collapse: collapse; font-size: 8.6pt; line-height: 1.35; }
+  td { padding: 2.2mm 0; border-bottom: .2mm solid #E2D8C8; vertical-align: top; }
+  td:first-child { width: 30mm; font-weight: 500; text-transform: uppercase; font-size: 7pt; letter-spacing: .08em; color: #A07E43; padding-top: 2.6mm; }
+  b { font-weight: 500; }
+  .arquivos { margin-top: 7mm; font-size: 8.6pt; line-height: 1.45; }
+  .arquivos h2, .obs h2 { font-size: 7.2pt; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: #A07E43; margin-bottom: 2mm; }
+  .arquivos li { margin-left: 4mm; margin-bottom: 1.2mm; }
+  .obs { margin-top: 6mm; font-size: 8.2pt; line-height: 1.45; color: #4A423B; }
+  .obs li { margin-left: 4mm; margin-bottom: 1mm; }
+  .rodape { position: absolute; left: 16mm; right: 16mm; bottom: 10mm; font-size: 7pt; color: #7D6E60; display: flex; justify-content: space-between; }
+</style></head><body>
+<div class="pg">
+  <h1>MENU · ART BARRA</h1>
+  <div class="sub">Ficha técnica para a gráfica</div>
+  <div class="linha"></div>
+
+  <div class="grid">
+    <div class="desenho">
+      <!-- desenho técnico em escala (1 unidade = 1 mm), com cotas -->
+      <svg viewBox="-34 -14 178 241" font-family="Jost, sans-serif">
+        <defs>
+          <marker id="s" viewBox="0 0 6 6" refX="3" refY="3" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0 L6 3 L0 6 z" fill="#2A2420"/></marker>
+        </defs>
+        <!-- sangria -->
+        <path d="M-3 60 A63 63 0 0 1 123 60 V193 H-3 Z" fill="none" stroke="#9AA6B8" stroke-width=".45" stroke-dasharray="2 1.4"/>
+        <!-- corte (faca) -->
+        <path d="M0 60 A60 60 0 0 1 120 60 V190 H0 Z" fill="#F3ECDF" stroke="#EC008C" stroke-width=".7"/>
+        <!-- margem de segurança -->
+        <path d="M4 60 A56 56 0 0 1 116 60 V186 H4 Z" fill="none" stroke="#A07E43" stroke-width=".35" stroke-dasharray="1 1"/>
+        <!-- centro e raio -->
+        <circle cx="60" cy="60" r=".9" fill="#2A2420"/>
+        <line x1="60" y1="60" x2="102.4" y2="17.6" stroke="#2A2420" stroke-width=".35" marker-end="url(#s)"/>
+        <text x="77.6" y="37.6" font-size="5.2" text-anchor="middle" fill="#2A2420" transform="rotate(-45 77.6 37.6)">R 60 mm</text>
+        <line x1="0" y1="60" x2="120" y2="60" stroke="#2A2420" stroke-width=".2" stroke-dasharray="1.5 1"/>
+        <!-- largura -->
+        <line x1="0" y1="198" x2="0" y2="206" stroke="#2A2420" stroke-width=".25"/><line x1="120" y1="198" x2="120" y2="206" stroke="#2A2420" stroke-width=".25"/>
+        <line x1="0" y1="203" x2="120" y2="203" stroke="#2A2420" stroke-width=".35" marker-start="url(#s)" marker-end="url(#s)"/>
+        <text x="60" y="211" font-size="5.6" text-anchor="middle" fill="#2A2420">120 mm</text>
+        <!-- altura total -->
+        <line x1="-8" y1="0" x2="-28" y2="0" stroke="#2A2420" stroke-width=".25"/><line x1="-8" y1="190" x2="-28" y2="190" stroke="#2A2420" stroke-width=".25"/>
+        <line x1="-24" y1="0" x2="-24" y2="190" stroke="#2A2420" stroke-width=".35" marker-start="url(#s)" marker-end="url(#s)"/>
+        <text x="-26.5" y="95" font-size="5.6" text-anchor="middle" fill="#2A2420" transform="rotate(-90 -26.5 95)">190 mm (altura total)</text>
+        <!-- trecho reto -->
+        <line x1="128" y1="60" x2="140" y2="60" stroke="#2A2420" stroke-width=".25"/><line x1="128" y1="190" x2="140" y2="190" stroke="#2A2420" stroke-width=".25"/>
+        <line x1="135" y1="60" x2="135" y2="190" stroke="#2A2420" stroke-width=".35" marker-start="url(#s)" marker-end="url(#s)"/>
+        <text x="139.5" y="125" font-size="5.2" text-anchor="middle" fill="#2A2420" transform="rotate(90 139.5 125)">130 mm (lateral reta)</text>
+        <!-- arco -->
+        <line x1="128" y1="0" x2="140" y2="0" stroke="#2A2420" stroke-width=".25"/>
+        <line x1="135" y1="0" x2="135" y2="60" stroke="#2A2420" stroke-width=".35" marker-start="url(#s)" marker-end="url(#s)"/>
+        <text x="139.5" y="30" font-size="5.2" text-anchor="middle" fill="#2A2420" transform="rotate(90 139.5 30)">60 mm</text>
+        <!-- miniatura da arte -->
+        <image href="ficha-thumb.png" x="22" y="78" width="76" height="0" preserveAspectRatio="xMidYMid meet" style="display:none"/>
+        <!-- legenda -->
+        <g font-size="4.4" fill="#2A2420">
+          <line x1="-30" y1="221" x2="-22" y2="221" stroke="#EC008C" stroke-width=".7"/><text x="-20" y="222.6">Corte (faca)</text>
+          <line x1="16" y1="221" x2="24" y2="221" stroke="#9AA6B8" stroke-width=".45" stroke-dasharray="2 1.4"/><text x="26" y="222.6">Sangria 3 mm</text>
+          <line x1="64" y1="221" x2="72" y2="221" stroke="#A07E43" stroke-width=".35" stroke-dasharray="1 1"/><text x="74" y="222.6">Margem de segurança 4 mm</text>
+        </g>
+      </svg>
+    </div>
+
+    <div>
+      <table>
+        <tr><td>Formato final</td><td><b>120 × 190 mm</b> (12 × 19 cm)</td></tr>
+        <tr><td>Formato</td><td>Topo em <b>arco semicircular, raio 60 mm</b> (centro a 60 mm do topo). Laterais retas de 130 mm. Base reta.</td></tr>
+        <tr><td>Sangria</td><td><b>3 mm</b> em todo o contorno (área de arte 126 × 196 mm)</td></tr>
+        <tr><td>Segurança</td><td>4 mm. A moldura dourada fica a 4 mm do corte.</td></tr>
+        <tr><td>Cores</td><td><b>4x0</b>: frente em CMYK, verso sem impressão</td></tr>
+        <tr><td>Papel</td><td>Color Plus Marfim 300 g ou papel algodão 300–350 g, sem laminação</td></tr>
+        <tr><td>Corte</td><td><b>Corte especial com faca em arco</b> (ver arquivo da faca)</td></tr>
+        <tr><td>Dourado</td><td><b>Opção A:</b> dourado impresso em CMYK.<br><b>Opção B (recomendada):</b> <b>hot stamping dourado</b> nas áreas da máscara.</td></tr>
+        <tr><td>Arquivos</td><td>PDF em CMYK, fontes convertidas em curvas, com marcas de corte</td></tr>
+        <tr><td>Quantidade</td><td>A definir</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="arquivos">
+    <h2>Arquivos enviados</h2>
+    <ul>
+      <li><b>ART-BARRA_Menu_120x190mm_IMPRESSAO.pdf</b>: pág. 1 arte final com dourado impresso; pág. 2 faca (linha magenta, não imprimir).</li>
+      <li><b>ART-BARRA_Menu_120x190mm_HOT-STAMPING.pdf</b>: pág. 1 arte sem o dourado; pág. 2 máscara do hot stamping (preto 100% = dourado); pág. 3 faca.</li>
+    </ul>
+  </div>
+
+  <div class="obs">
+    <h2>Observações</h2>
+    <ul>
+      <li>Se o papel já for marfim, a gráfica pode <b>dispensar a impressão do fundo</b> creme e imprimir só os textos.</li>
+      <li>No hot stamping, usar <b>dourado fosco ou champanhe</b>, que combina com o marfim. Evitar o dourado amarelo espelhado.</li>
+      <li>As linhas da moldura têm 0,15 mm e 0,4 mm. Confirmar se o clichê de hot stamping reproduz a linha mais fina. Se não, engrossar para 0,25 mm.</li>
+    </ul>
+  </div>
+
+  <div class="rodape"><span>Art Barra · Odontologia &amp; Face</span><span>Menu de cortesia · ficha técnica</span></div>
+</div>
+</body></html>
