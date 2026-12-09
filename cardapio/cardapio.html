@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Cardápio — Art Barra</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  @page { size: 148mm 210mm; margin: 0; }
+  :root {
+    --papel: #F7F1E8;
+    --cafe: #3A2A21;
+    --cafe-suave: #7A6557;
+    --dourado: #B0854F;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #ddd; }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  .folha {
+    width: 148mm; height: 210mm;
+    background: var(--papel);
+    position: relative; overflow: hidden;
+    color: var(--cafe);
+    font-family: 'Jost', sans-serif;
+  }
+  /* moldura dupla fina */
+  .folha::before, .folha::after {
+    content: ""; position: absolute; pointer-events: none;
+    border: 0.35mm solid var(--dourado);
+  }
+  .folha::before { inset: 7mm; }
+  .folha::after  { inset: 8.6mm; border-width: 0.15mm; }
+
+  /* toque decorativo nos cantos */
+  .canto { position: absolute; width: 9mm; height: 9mm; }
+  .canto svg { width: 100%; height: 100%; }
+  .c1 { top: 5mm; left: 5mm; }
+  .c2 { top: 5mm; right: 5mm; transform: scaleX(-1); }
+  .c3 { bottom: 5mm; left: 5mm; transform: scaleY(-1); }
+  .c4 { bottom: 5mm; right: 5mm; transform: scale(-1,-1); }
+
+  .conteudo {
+    position: absolute; inset: 14mm 15mm 13mm;
+    display: flex; flex-direction: column; align-items: center;
+    text-align: center;
+  }
+
+  .logo { height: 22mm; display: flex; align-items: center; justify-content: center; }
+  .logo img { max-height: 22mm; max-width: 62mm; object-fit: contain; }
+  .logo .marca {
+    font-family: 'Cormorant Garamond', serif; font-weight: 600;
+    font-size: 30pt; letter-spacing: 0.06em; line-height: 1;
+  }
+  .logo .marca small {
+    display: block; font-family: 'Jost', sans-serif; font-weight: 400;
+    font-size: 6.5pt; letter-spacing: 0.45em; margin-top: 2mm; color: var(--cafe-suave);
+  }
+
+  h1 {
+    font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500;
+    font-size: 38pt; line-height: 1; margin-top: 7mm;
+  }
+  .sub {
+    font-size: 7pt; letter-spacing: 0.32em; text-transform: uppercase;
+    color: var(--cafe-suave); margin-top: 2.5mm;
+  }
+
+  .ornamento { margin: 5.5mm 0 4mm; color: var(--dourado); }
+  .ornamento svg { width: 38mm; height: 5mm; display: block; }
+
+  section { width: 100%; margin-top: 3.6mm; }
+  h2 {
+    display: flex; align-items: center; gap: 3mm;
+    font-size: 6.8pt; font-weight: 500; letter-spacing: 0.38em; text-transform: uppercase;
+    color: var(--dourado); margin-bottom: 2.6mm;
+  }
+  h2::before, h2::after { content: ""; flex: 1; height: 0.2mm; background: var(--dourado); opacity: .55; }
+
+  .item { margin-bottom: 2.4mm; }
+  .item .nome {
+    font-family: 'Cormorant Garamond', serif; font-weight: 600;
+    font-size: 15pt; line-height: 1.1;
+  }
+  .item .desc {
+    font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 400;
+    font-size: 9.5pt; color: var(--cafe-suave); line-height: 1.2;
+  }
+
+  .rodape {
+    margin-top: auto; padding-top: 3mm;
+    font-family: 'Cormorant Garamond', serif; font-style: italic;
+    font-size: 10.5pt; color: var(--cafe-suave);
+  }
+  .rodape b { font-style: normal; font-family: 'Jost', sans-serif; font-weight: 400;
+    font-size: 6.3pt; letter-spacing: 0.32em; text-transform: uppercase; display: block; margin-top: 1.4mm; color: var(--dourado); }
+
+  @media screen { body { padding: 10mm; display: flex; justify-content: center; } .folha { box-shadow: 0 4px 24px rgba(0,0,0,.18); } }
+  @media print { html, body { background: none; } }
+</style>
+</head>
+<body>
+<div class="folha">
+  <!-- cantos -->
+  <svg width="0" height="0" style="position:absolute">
+    <symbol id="canto" viewBox="0 0 30 30"><path d="M2 28 V8 Q2 2 8 2 H28" fill="none" stroke="#B0854F" stroke-width="1"/><circle cx="8" cy="8" r="2" fill="#B0854F"/></symbol>
+  </svg>
+  <div class="canto c1"><svg><use href="#canto"/></svg></div>
+  <div class="canto c2"><svg><use href="#canto"/></svg></div>
+  <div class="canto c3"><svg><use href="#canto"/></svg></div>
+  <div class="canto c4"><svg><use href="#canto"/></svg></div>
+
+  <div class="conteudo">
+    <div class="logo">
+      <!-- Coloque a logo como logo.png nesta mesma pasta; se não houver, aparece o nome escrito -->
+      <img src="logo.png" alt="Art Barra"
+           onerror="this.outerHTML='&lt;div class=&quot;marca&quot;&gt;Art Barra&lt;/div&gt;'">
+    </div>
+
+    <h1>Cardápio</h1>
+    <p class="sub">Fique à vontade</p>
+
+    <div class="ornamento">
+      <svg viewBox="0 0 140 18"><line x1="0" y1="9" x2="52" y2="9" stroke="currentColor" stroke-width=".8"/>
+        <path d="M60 5 h16 v5 a8 6 0 0 1 -16 0z M76 7 h3 a2.5 2.5 0 0 1 0 5 h-3" fill="none" stroke="currentColor" stroke-width="1.1"/>
+        <path d="M64 3 q1.5 -1.5 0 -3 M68 3 q1.5 -1.5 0 -3 M72 3 q1.5 -1.5 0 -3" fill="none" stroke="currentColor" stroke-width=".7" transform="translate(0,1)"/>
+        <line x1="88" y1="9" x2="140" y2="9" stroke="currentColor" stroke-width=".8"/></svg>
+    </div>
+
+    <section>
+      <h2>Quentes</h2>
+      <div class="item"><div class="nome">Café Expresso</div><div class="desc">curto, encorpado e aromático</div></div>
+      <div class="item"><div class="nome">Cappuccino</div><div class="desc">cremoso, com toque de espuma</div></div>
+    </section>
+
+    <section>
+      <h2>Gelados</h2>
+      <div class="item"><div class="nome">Coca-Cola Zero</div><div class="desc">sem açúcar, bem gelada</div></div>
+      <div class="item"><div class="nome">YoPRO</div><div class="desc">bebida proteica</div></div>
+      <div class="item"><div class="nome">Água</div><div class="desc">para se refrescar</div></div>
+    </section>
+
+    <section>
+      <h2>Para acompanhar</h2>
+      <div class="item"><div class="nome">Bolinho do Dia</div><div class="desc">pergunte o sabor de hoje</div></div>
+      <div class="item"><div class="nome">Barra de Proteína</div><div class="desc">um lanchinho prático</div></div>
+    </section>
+
+    <p class="rodape">É só pedir à nossa recepção.<b>Bem-vindo à Art Barra</b></p>
+  </div>
+</div>
+</body>
+</html>
