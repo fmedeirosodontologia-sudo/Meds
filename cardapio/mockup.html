@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  html,body{margin:0}
+  .cena{width:1600px;height:2000px;position:relative;overflow:hidden;
+    background: radial-gradient(120% 90% at 30% 20%, #F1EAE0 0%, #E6DCCD 55%, #D6C9B6 100%);}
+  .pedra{position:absolute;inset:0;opacity:.55;mix-blend-mode:multiply}
+  .luz{position:absolute;inset:0;background:linear-gradient(125deg,rgba(255,255,255,.35) 0%,rgba(255,255,255,0) 45%,rgba(60,40,20,.10) 100%)}
+  .card{position:absolute;left:50%;top:50%;width:860px;transform:translate(-50%,-50%) rotate(-4deg);
+    filter: drop-shadow(2px 3px 2px rgba(60,40,20,.28)) drop-shadow(30px 40px 40px rgba(70,50,25,.22)) drop-shadow(70px 90px 90px rgba(70,50,25,.12));}
+  .card img{width:100%;display:block}
+  .brilho{position:absolute;left:50%;top:50%;width:860px;height:1361px;transform:translate(-50%,-50%) rotate(-4deg);
+    background:linear-gradient(115deg,rgba(255,255,255,.18) 0%,rgba(255,255,255,0) 40%,rgba(0,0,0,.04) 100%);
+    -webkit-mask: url(menu-art-barra-arco-previa.png) center/100% 100% no-repeat; mask: url(menu-art-barra-arco-previa.png) center/100% 100% no-repeat;}
+</style></head><body>
+<div class="cena">
+  <svg class="pedra" width="1600" height="2000"><filter id="t"><feTurbulence type="fractalNoise" baseFrequency=".004 .018" numOctaves="5" seed="11"/><feColorMatrix values="0 0 0 0 .55  0 0 0 0 .47  0 0 0 0 .37  0 0 0 .55 -.12"/></filter><rect width="1600" height="2000" filter="url(#t)"/>
+    <filter id="g"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .45  0 0 0 0 .4  0 0 0 .18 0"/></filter><rect width="1600" height="2000" filter="url(#g)"/></svg>
+  <div class="luz"></div>
+  <div class="card"><img src="menu-art-barra-arco-previa.png"></div>
+  <div class="brilho"></div>
+</div></body></html>
