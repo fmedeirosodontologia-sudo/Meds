@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Menu — Art Barra</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Italiana&display=swap" rel="stylesheet">
+<style>
+  /* 12 x 19 cm, topo em arco */
+  @page { size: 120mm 190mm; margin: 0; }
+  :root { --fundo:#0E0D0C; --ouro:#C9A96E; --ouro-claro:#E2CC9C; --texto:#EDE4D3; --suave:#A89A84; }
+  body.marfim { --fundo:#F3ECE0; --ouro:#A8864B; --ouro-claro:#8C6D38; --texto:#1C1814; --suave:#7A6C5C; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; background: #fff; }
+  .card { width: 120mm; height: 190mm; position: relative; font-family: 'Cormorant Garamond', serif; color: var(--texto); }
+  .forma { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+  .conteudo { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 30mm 14mm 0; }
+
+  .menu { font-family: 'Italiana', serif; font-size: 44pt; letter-spacing: .32em; margin-right: -.32em; line-height: 1; color: var(--ouro-claro); }
+  .sub { font-style: italic; font-weight: 400; font-size: 11pt; letter-spacing: .04em; color: var(--suave); margin-top: 3mm; }
+
+  .losango { margin: 5mm 0 0; display: flex; align-items: center; gap: 2.5mm; color: var(--ouro); }
+  .losango i { display: block; width: 14mm; height: .2mm; background: currentColor; }
+  .losango b { display: block; width: 1.6mm; height: 1.6mm; border: .2mm solid currentColor; transform: rotate(45deg); }
+
+  section { margin-top: 6.5mm; }
+  h2 { font-weight: 500; font-size: 6.6pt; letter-spacing: .5em; margin-right: -.5em; text-transform: uppercase; color: var(--ouro); margin-bottom: 3.2mm; }
+  .item { font-weight: 400; font-size: 9.6pt; letter-spacing: .2em; margin-right: -.2em; text-transform: uppercase; line-height: 1.25; margin-bottom: 1.9mm; }
+  .item em { display: block; text-transform: none; letter-spacing: .02em; margin-right: 0; font-weight: 400; font-size: 10pt; color: var(--suave); margin-top: .2mm; }
+
+  .logo { position: absolute; left: 0; right: 0; bottom: 12mm; display: flex; justify-content: center; }
+  .logo img { width: 19mm; display: block; }
+</style>
+</head>
+<body>
+<div class="card">
+  <svg class="forma" viewBox="0 0 120 190">
+    <!-- arco: meia-circunferência no topo -->
+    <path d="M0 60 A60 60 0 0 1 120 60 V190 H0 Z" fill="var(--fundo)"/>
+    <path d="M4 60 A56 56 0 0 1 116 60 V186 H4 Z" fill="none" stroke="var(--ouro)" stroke-width=".35"/>
+    <path d="M5.6 60 A54.4 54.4 0 0 1 114.4 60 V184.4 H5.6 Z" fill="none" stroke="var(--ouro)" stroke-width=".15"/>
+  </svg>
+
+  <div class="conteudo">
+    <div class="menu">MENU</div>
+    <div class="sub">um mimo da casa</div>
+
+    <div class="losango"><i></i><b></b><i></i></div>
+
+    <section>
+      <h2>Cafés</h2>
+      <div class="item">Café Expresso</div>
+      <div class="item">Cappuccino</div>
+    </section>
+
+    <section>
+      <h2>Bebidas</h2>
+      <div class="item">Coca-Cola Zero</div>
+      <div class="item">YoPRO</div>
+      <div class="item">Água</div>
+    </section>
+
+    <section>
+      <h2>Para acompanhar</h2>
+      <div class="item">Bolinho do Dia<em>sabor surpresa</em></div>
+      <div class="item">Barra de Proteína</div>
+    </section>
+  </div>
+
+  <div class="logo"><img id="logo" src="logo-art-barra-dourado.png" alt="Art Barra Odontologia &amp; Face"></div>
+</div>
+<script>
+  if (location.hash === '#marfim') { document.body.classList.add('marfim'); document.getElementById('logo').src = 'logo-art-barra-dourado-escuro.png'; }
+</script>
+</body>
+</html>
