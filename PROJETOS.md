@@ -9,7 +9,7 @@ não divulgado.
 | Trabalho | Estado | Próximo passo |
 |---|---|---|
 | Equipe de 12 especialistas | Pronta. O `direct`, novo, ainda não está na branch principal | Testar o `direct` |
-| Plano de aulas experimentais | Aprovado em 27/12/2026, em produção | `ti` faz a planilha, `comercial` faz os textos |
+| Plano de aulas experimentais | Aprovado em 27/12/2026, em produção | Dono aprova os textos, `ti` termina a planilha |
 | Retomada de contatos do direct | Em montagem | Dono envia a exportação de mensagens do Instagram |
 | Site gbitaguai.netlify.app | No ar, igual ao repositório | Dono decide se quer algum dos ajustes sugeridos |
 | Estudo de concorrentes em Itaguaí | Primeira versão entregue, ainda preliminar | Dono envia prints do Google Maps e do Instagram |
@@ -23,6 +23,7 @@ não divulgado.
 
 ## Esperando aprovação do dono
 
+- Textos de atendimento de WhatsApp e direct, em `trabalhos/2026-12-27-textos-atendimento/textos.md`.
 - Tornar o repositório privado no GitHub, para poder guardar planos e rascunhos aqui.
 
 ## Falta
@@ -31,6 +32,8 @@ não divulgado.
   então depende de aprovação.
 - **Concorrentes:** as fontes foram vistas só no resultado de busca, sem abrir as páginas. Confirmar grade, turma
   infantil, turma feminina e avaliações antes de usar em qualquer peça. O relatório ficou só na conversa.
+- **Site:** o formulário abre marcado em "GB1" e "Fim da tarde", então pai ou mãe pode enviar a turma errada sem
+  notar. Ajuste sugerido, não feito.
 - **Site:** o GB Feminino não tem link no menu nem cartão na seção de turmas. Ajuste sugerido, não feito.
 - **Site:** os textos atuais ainda usam travessão, que a regra da marca agora proíbe. Corrigir só se o dono pedir.
 
@@ -39,6 +42,8 @@ não divulgado.
 - Se o instrutor Thiago também dá a turma Mini Campeões (o site só cita Pequenos Campeões 1 e 2).
 - Quantas conversas e aulas experimentais acontecem hoje, e quem responde o WhatsApp.
 - Se a escola fecha ou muda a grade no fim do ano e em janeiro.
+- Se quem faltou à aula experimental pode remarcar.
+- Para qual turma vão os alunos de 16 e 17 anos, e a idade mínima do GB Feminino.
 - Se o uniforme da aula experimental é emprestado sem custo, e em quais tamanhos.
 - Mensalidade e planos, e se podem ser divulgados.
 - Se há conta de anúncios, quem tem acesso e qual a verba.

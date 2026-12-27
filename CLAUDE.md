@@ -97,6 +97,9 @@ divergirem, vale o site no ar, e o Diretor corrige aqui. O repositório foi igua
 | Pais e Filhos | treino em família | sáb 09:00 |
 | GB Feminino (GBF) | só mulheres, sem precisar de experiência | qua 19:00 |
 
+Turmas juntas: ter e qui 08:00, Mini Campeões com Pequenos Campeões (3 a 9 anos). Sex 18:15, Pequenos
+Campeões com Juniores e Adolescentes (5 a 15 anos).
+
 Adultos, GB1 Fundamentos (iniciante) e GB2 Intermediário (faixa branca com 3 graus em diante). "GB1" marca
 horário só de fundamentos, nos demais as duas turmas treinam juntas:
 
