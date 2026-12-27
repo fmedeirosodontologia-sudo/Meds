@@ -10,7 +10,7 @@ não divulgado.
 |---|---|---|
 | Equipe de 11 especialistas | Pronta, em uma branch separada | Dono autoriza juntar na branch principal |
 | Site gbitaguai.netlify.app | No ar, igual ao repositório | Dono decide se quer algum dos ajustes sugeridos |
-| Estudo de concorrentes em Itaguaí | Em andamento | `espiao` entrega ao Diretor |
+| Estudo de concorrentes em Itaguaí | Primeira versão entregue, ainda preliminar | Dono envia prints do Google Maps e do Instagram |
 
 ## Pronto
 
@@ -26,6 +26,8 @@ não divulgado.
 
 ## Falta
 
+- **Concorrentes:** as fontes foram vistas só no resultado de busca, sem abrir as páginas. Confirmar grade, turma
+  infantil, turma feminina e avaliações antes de usar em qualquer peça. O relatório ficou só na conversa.
 - **Site:** o GB Feminino não tem link no menu nem cartão na seção de turmas. Ajuste sugerido, não feito.
 - **Site:** os textos atuais ainda usam travessão, que a regra da marca agora proíbe. Corrigir só se o dono pedir.
 
