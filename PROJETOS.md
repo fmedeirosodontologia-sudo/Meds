@@ -8,7 +8,8 @@ não divulgado.
 
 | Trabalho | Estado | Próximo passo |
 |---|---|---|
-| Equipe de 11 especialistas | Pronta, na branch principal | Dono define a meta para o `estrategista` |
+| Equipe de 11 especialistas | Pronta, na branch principal | Nenhum |
+| Plano de aulas experimentais | Esperando aprovação | Dono aprova e responde as pendências |
 | Site gbitaguai.netlify.app | No ar, igual ao repositório | Dono decide se quer algum dos ajustes sugeridos |
 | Estudo de concorrentes em Itaguaí | Primeira versão entregue, ainda preliminar | Dono envia prints do Google Maps e do Instagram |
 
@@ -21,6 +22,7 @@ não divulgado.
 
 ## Esperando aprovação do dono
 
+- Plano de aulas experimentais. O conteúdo ficou só na conversa, porque ainda não foi anunciado.
 - Tornar o repositório privado no GitHub, para poder guardar planos e rascunhos aqui.
 
 ## Falta
@@ -33,7 +35,9 @@ não divulgado.
 ## O que ainda não sabemos
 
 - Se o instrutor Thiago também dá a turma Mini Campeões (o site só cita Pequenos Campeões 1 e 2).
-- Meta de matrículas ou de aulas experimentais, e o prazo.
+- Quantas conversas e aulas experimentais acontecem hoje, e quem responde o WhatsApp.
+- Se a escola fecha ou muda a grade no fim do ano e em janeiro.
+- Se o uniforme da aula experimental é emprestado sem custo, e em quais tamanhos.
 - Mensalidade e planos, e se podem ser divulgados.
 - Se há conta de anúncios, quem tem acesso e qual a verba.
 - Se a franquia Gracie Barra exige aprovar peças, páginas ou anúncios antes de publicar.
