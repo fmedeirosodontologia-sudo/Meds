@@ -80,8 +80,7 @@ mas a regra de aprovação antes de publicar vale sempre.
 ## Fatos da marca
 
 Fonte: o site no ar, https://gbitaguai.netlify.app, lido em 27/12/2026. Se o site no ar e este bloco
-divergirem, vale o site no ar, e o Diretor corrige aqui. O `index.html` do repositório está **atrasado** em
-relação ao site (ver `PROJETOS.md`): não tirar dele turma, idade nem horário até ser sincronizado.
+divergirem, vale o site no ar, e o Diretor corrige aqui. O repositório foi igualado ao site no ar em 27/12/2026.
 
 - **Negócio:** Gracie Barra Itaguaí, escola oficial de Jiu-Jitsu e defesa pessoal.
 - **Oferta de entrada:** aula experimental gratuita, sem compromisso, agendada pelo WhatsApp.
@@ -135,8 +134,9 @@ de anúncio, resultados de alunos além do que está no site.
 ## Arquivos e publicação
 
 - `index.html`, `_headers` e `assets/` são o código do site https://gbitaguai.netlify.app
-- **Não publicar a partir do repositório enquanto ele estiver atrasado:** isso apagaria do ar o GB Feminino,
-  a turma Mini Campeões e os horários novos.
+- **Antes de publicar, comparar o repositório com o site no ar.** O site já foi atualizado por fora uma vez, e
+  publicar uma versão atrasada apagaria o que está lá. A Netlify acrescenta sozinha um comentário no topo do
+  HTML ("This site is hosted on Netlify"): ele não conta como diferença e não entra no código.
 - `trabalhos/<data>-<tarefa>/` guarda os rascunhos e entregas de cada tarefa (data como `2026-12-27`).
 - A Netlify recebe o site por envio manual, sem ligação com o GitHub: commit e push **não** publicam.
 - Ao publicar, enviar **somente** `index.html`, `_headers` e `assets/`. Mandar a pasta inteira deixaria

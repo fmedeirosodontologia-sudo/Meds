@@ -8,31 +8,30 @@ não divulgado.
 
 | Trabalho | Estado | Próximo passo |
 |---|---|---|
-| Equipe de 11 especialistas | Pronta | Dono escolhe quem trabalha primeiro |
-| Site gbitaguai.netlify.app | No ar, mais novo que o repositório | Dono autoriza trazer a versão no ar para cá |
+| Equipe de 11 especialistas | Pronta, em uma branch separada | Dono autoriza juntar na branch principal |
+| Site gbitaguai.netlify.app | No ar, igual ao repositório | Dono decide se quer algum dos ajustes sugeridos |
+| Estudo de concorrentes em Itaguaí | Em andamento | `espiao` entrega ao Diretor |
 
 ## Pronto
 
 - **Equipe:** `CLAUDE.md` com as regras do Diretor e o fluxo, e os 11 especialistas em `.claude/agents/`.
+- **Sincronização:** em 27/12/2026 o código do site foi igualado à versão no ar, publicada em 30/09/2026.
 - **Site:** página única com turmas, GB Feminino, horários, instrutor, depoimento, mapa e agendamento da aula
   experimental pelo WhatsApp.
 
 ## Esperando aprovação do dono
 
-- Qual especialista começa e em qual tarefa.
-- Trazer para o repositório a versão do site que está no ar.
+- Juntar a branch da equipe na branch principal do repositório.
 - Tornar o repositório privado no GitHub, para poder guardar planos e rascunhos aqui.
 
 ## Falta
 
-- **Site:** o repositório parou em 01/09/2026 e a última publicação é de 30/09/2026. Comparação feita em
-  27/12/2026: `index.html` e `assets/css/styles.css` estão diferentes, `fonts.css` e `main.js` estão iguais.
-  Só no ar: seção GB Feminino, turma Mini Campeões, novas idades e novos horários. Até sincronizar, não
-  editar nem publicar o site a partir daqui.
+- **Site:** o GB Feminino não tem link no menu nem cartão na seção de turmas. Ajuste sugerido, não feito.
 - **Site:** os textos atuais ainda usam travessão, que a regra da marca agora proíbe. Corrigir só se o dono pedir.
 
 ## O que ainda não sabemos
 
+- Se o instrutor Thiago também dá a turma Mini Campeões (o site só cita Pequenos Campeões 1 e 2).
 - Meta de matrículas ou de aulas experimentais, e o prazo.
 - Mensalidade e planos, e se podem ser divulgados.
 - Se há conta de anúncios, quem tem acesso e qual a verba.
