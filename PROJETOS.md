@@ -8,7 +8,7 @@ não divulgado.
 
 | Trabalho | Estado | Próximo passo |
 |---|---|---|
-| Equipe de 11 especialistas | Pronta, em uma branch separada | Dono autoriza juntar na branch principal |
+| Equipe de 11 especialistas | Pronta, na branch principal | Dono define a meta para o `estrategista` |
 | Site gbitaguai.netlify.app | No ar, igual ao repositório | Dono decide se quer algum dos ajustes sugeridos |
 | Estudo de concorrentes em Itaguaí | Primeira versão entregue, ainda preliminar | Dono envia prints do Google Maps e do Instagram |
 
@@ -21,7 +21,6 @@ não divulgado.
 
 ## Esperando aprovação do dono
 
-- Juntar a branch da equipe na branch principal do repositório.
 - Tornar o repositório privado no GitHub, para poder guardar planos e rascunhos aqui.
 
 ## Falta
