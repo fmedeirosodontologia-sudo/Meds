@@ -9,24 +9,26 @@ não divulgado.
 | Trabalho | Estado | Próximo passo |
 |---|---|---|
 | Equipe de 11 especialistas | Pronta | Dono escolhe quem trabalha primeiro |
-| Site gbitaguai.netlify.app | No ar | Conferir se a versão no ar é a mesma do repositório |
+| Site gbitaguai.netlify.app | No ar, mais novo que o repositório | Dono autoriza trazer a versão no ar para cá |
 
 ## Pronto
 
 - **Equipe:** `CLAUDE.md` com as regras do Diretor e o fluxo, e os 11 especialistas em `.claude/agents/`.
-- **Site:** página única com turmas, horários, instrutor, depoimento, mapa e agendamento da aula
+- **Site:** página única com turmas, GB Feminino, horários, instrutor, depoimento, mapa e agendamento da aula
   experimental pelo WhatsApp.
 
 ## Esperando aprovação do dono
 
 - Qual especialista começa e em qual tarefa.
+- Trazer para o repositório a versão do site que está no ar.
 - Tornar o repositório privado no GitHub, para poder guardar planos e rascunhos aqui.
 
 ## Falta
 
-- **Site:** a última publicação na Netlify é de 30/09/2026 e trouxe um `index.html` alterado, mas o último
-  commit do site é de 01/09/2026. Comparar as duas versões antes de mexer na página, para não apagar
-  nada que já está no ar.
+- **Site:** o repositório parou em 01/09/2026 e a última publicação é de 30/09/2026. Comparação feita em
+  27/12/2026: `index.html` e `assets/css/styles.css` estão diferentes, `fonts.css` e `main.js` estão iguais.
+  Só no ar: seção GB Feminino, turma Mini Campeões, novas idades e novos horários. Até sincronizar, não
+  editar nem publicar o site a partir daqui.
 - **Site:** os textos atuais ainda usam travessão, que a regra da marca agora proíbe. Corrigir só se o dono pedir.
 
 ## O que ainda não sabemos

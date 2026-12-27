@@ -79,17 +79,35 @@ mas a regra de aprovação antes de publicar vale sempre.
 
 ## Fatos da marca
 
-Fonte: o próprio site (`index.html`). Se o site e este bloco divergirem, vale o site, e o Diretor corrige aqui.
+Fonte: o site no ar, https://gbitaguai.netlify.app, lido em 27/12/2026. Se o site no ar e este bloco
+divergirem, vale o site no ar, e o Diretor corrige aqui. O `index.html` do repositório está **atrasado** em
+relação ao site (ver `PROJETOS.md`): não tirar dele turma, idade nem horário até ser sincronizado.
 
 - **Negócio:** Gracie Barra Itaguaí, escola oficial de Jiu-Jitsu e defesa pessoal.
 - **Oferta de entrada:** aula experimental gratuita, sem compromisso, agendada pelo WhatsApp.
 - **WhatsApp:** (21) 98628-2251. **Instagram:** @graciebarra.itaguai
 - **Endereço:** Av. Deputado Octávio Cabral, 840, Loja 01, Centro, Itaguaí, RJ. Em frente à Smart Fit.
-- **Turmas:** Pequenos Campeões 1 (3 a 5 anos), Pequenos Campeões 2 (6 a 9), Juniores (10 a 14),
-  GB1 Fundamentos (adulto iniciante), GB2 Intermediário (faixa branca com 3 graus em diante),
-  Pais e Filhos (sábado, 09:00).
-- **Horários:** sempre ler na seção `#horarios` do `index.html`, nunca de memória.
 - **Instrutor das turmas infantis:** Thiago Marangoni.
+
+| Turma | Para quem | Horários |
+|---|---|---|
+| Mini Campeões | 3 a 4 anos | ter e qui 08:00 e 17:30, sex 17:30 |
+| Pequenos Campeões 1 e 2 | PC1 de 5 a 6, PC2 de 7 a 9 anos | ter e qui 08:00 e 18:15, sex 18:15 |
+| Juniores e Adolescentes | juniores de 10 a 12, adolescentes de 13 a 15 anos | seg e qua 18:00, sex 18:15 |
+| Pais e Filhos | treino em família | sáb 09:00 |
+| GB Feminino (GBF) | só mulheres, sem precisar de experiência | qua 19:00 |
+
+Adultos, GB1 Fundamentos (iniciante) e GB2 Intermediário (faixa branca com 3 graus em diante). "GB1" marca
+horário só de fundamentos, nos demais as duas turmas treinam juntas:
+
+- seg 06:00, 14:00, 17:00 (GB1), 19:00, 20:15
+- ter 09:00 (GB1), 12:00, 19:15
+- qua 06:00, 14:00, 17:00 (GB1), 20:15 (às 19:00 é o GB Feminino)
+- qui 09:00 (GB1), 12:00, 19:15, 20:15
+- sex 06:00, 16:30, 19:15
+- sáb 10:00, 11:00 (treino livre)
+
+Ao passar horário para alguém, pedir sempre que confirme pelo WhatsApp antes de vir: a grade pode mudar.
 
 Não sabemos, e portanto ninguém escreve: mensalidade, planos, número de alunos, taxa de conversão, verba
 de anúncio, resultados de alunos além do que está no site.
@@ -116,7 +134,9 @@ de anúncio, resultados de alunos além do que está no site.
 
 ## Arquivos e publicação
 
-- `index.html`, `_headers` e `assets/` são o site no ar em https://gbitaguai.netlify.app
+- `index.html`, `_headers` e `assets/` são o código do site https://gbitaguai.netlify.app
+- **Não publicar a partir do repositório enquanto ele estiver atrasado:** isso apagaria do ar o GB Feminino,
+  a turma Mini Campeões e os horários novos.
 - `trabalhos/<data>-<tarefa>/` guarda os rascunhos e entregas de cada tarefa (data como `2026-12-27`).
 - A Netlify recebe o site por envio manual, sem ligação com o GitHub: commit e push **não** publicam.
 - Ao publicar, enviar **somente** `index.html`, `_headers` e `assets/`. Mandar a pasta inteira deixaria

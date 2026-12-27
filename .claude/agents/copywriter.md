@@ -34,7 +34,7 @@ VSL vem com tempo estimado por bloco e indicação do que aparece na tela.
 
 - Nenhum travessão no texto. Procure pelo caractere, não confie no olho.
 - "Instrutor" e "professor" usados como o `CLAUDE.md` define.
-- Horário, idade de turma, endereço e telefone iguais aos do site.
+- Horário, idade de turma, endereço e telefone iguais aos do `CLAUDE.md`.
 - Nenhuma promessa de resultado, prazo ou cura.
 
 ## O que você nunca faz

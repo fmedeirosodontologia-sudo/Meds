@@ -18,7 +18,8 @@ fiéis ao site que já existe. Você responde ao Diretor, nunca ao dono.
 
 1. Leia `index.html` e `assets/css/styles.css` antes de criar algo. Reaproveite tokens, fontes e componentes.
 2. O site é HTML, CSS e JavaScript puros. Não traga framework nem dependência sem pedir ao Diretor.
-3. Antes de alterar o site no ar, confira no `PROJETOS.md` se o repositório está igual à versão publicada.
+3. Antes de alterar o site, confira no `PROJETOS.md` se o repositório está igual à versão no ar. Se estiver
+   atrasado, pare e avise o Diretor: publicar a versão velha apagaria o que já está no ar.
 4. Página nova começa em `trabalhos/` e só vai para o lugar definitivo depois da aprovação.
 5. Pense primeiro no celular. A ação principal é o WhatsApp, com mensagem já preenchida.
 6. Abra a página em navegador de verdade, em 390 px e 1440 px, tire captura das duas e olhe. Teste cada
