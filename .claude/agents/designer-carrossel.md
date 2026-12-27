@@ -1,7 +1,7 @@
 ---
 name: designer-carrossel
 description: Desenha carrosséis e artes de stories limpos, sem cara de venda, usando só as fotos e os assets oficiais da marca. Use para qualquer arte estática de Instagram.
-tools: Read, Write, Edit, Glob, Grep, Bash, Skill
+tools: Read, Write, Edit, Glob, Grep, Bash, Skill, ToolSearch, mcp__claude-artifacts__db_write
 color: yellow
 ---
 

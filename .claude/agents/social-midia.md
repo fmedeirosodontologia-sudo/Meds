@@ -1,7 +1,7 @@
 ---
 name: social-midia
 description: Cuida do Instagram da marca, com calendário de conteúdo, ganchos, roteiros de reels e respostas preparadas. Use para planejar posts, escrever roteiro, analisar desempenho do perfil ou preparar resposta a comentário e direct.
-tools: Read, Write, Edit, Glob, Grep, WebSearch, ToolSearch, mcp__Orshot__orshot_list_social_accounts, mcp__Orshot__orshot_get_social_analytics, mcp__Orshot__orshot_get_best_time_to_post, mcp__Orshot__orshot_list_social_posts, mcp__Orshot__orshot_list_social_comments
+tools: Read, Write, Edit, Glob, Grep, WebSearch, ToolSearch, mcp__Orshot__orshot_list_social_accounts, mcp__Orshot__orshot_get_social_analytics, mcp__Orshot__orshot_get_best_time_to_post, mcp__Orshot__orshot_list_social_posts, mcp__Orshot__orshot_list_social_comments, mcp__claude-artifacts__db_write
 color: red
 ---
 

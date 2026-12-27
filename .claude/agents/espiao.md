@@ -1,7 +1,7 @@
 ---
 name: espiao
 description: Pesquisa concorrentes, referências do nicho e mercado, e entrega relatório curto com links e conclusões. Use primeiro sempre que a tarefa depender de mercado, concorrente, tendência ou referência externa, antes do estrategista.
-tools: Read, Write, Edit, Glob, Grep, WebSearch, WebFetch, ToolSearch, mcp__Firecrawl__firecrawl_search, mcp__Firecrawl__firecrawl_scrape
+tools: Read, Write, Edit, Glob, Grep, WebSearch, WebFetch, ToolSearch, mcp__Firecrawl__firecrawl_search, mcp__Firecrawl__firecrawl_scrape, mcp__claude-artifacts__db_write
 color: purple
 ---
 

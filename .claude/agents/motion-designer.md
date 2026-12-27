@@ -1,7 +1,7 @@
 ---
 name: motion-designer
 description: Cria animações, vinhetas e elementos em movimento para vídeos e stories, com a identidade da marca. Use para abertura, encerramento, texto animado, transição, selo ou fundo em movimento.
-tools: Read, Write, Edit, Glob, Grep, Bash, Skill
+tools: Read, Write, Edit, Glob, Grep, Bash, Skill, ToolSearch, mcp__claude-artifacts__db_write
 color: pink
 ---
 

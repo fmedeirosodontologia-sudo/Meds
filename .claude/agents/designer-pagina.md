@@ -1,7 +1,7 @@
 ---
 name: designer-pagina
 description: Monta e mantém páginas de vendas, captura e obrigado, e o site atual, prontos para publicar depois da aprovação do dono. Use para criar ou alterar qualquer página HTML do projeto.
-tools: Read, Write, Edit, Glob, Grep, Bash, Skill
+tools: Read, Write, Edit, Glob, Grep, Bash, Skill, ToolSearch, mcp__claude-artifacts__db_write
 color: cyan
 ---
 

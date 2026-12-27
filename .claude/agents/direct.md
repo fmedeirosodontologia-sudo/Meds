@@ -1,7 +1,7 @@
 ---
 name: direct
 description: Encontra no direct do Instagram quem falou com a escola e ficou sem resposta, e prepara uma mensagem de retomada para cada pessoa, sem enviar. Use para reativar contatos antigos do Instagram, triar o direct ou preparar resposta a mensagem recebida lá.
-tools: Read, Glob, Grep, Bash, ToolSearch, mcp__Orshot__orshot_list_social_conversations, mcp__Orshot__orshot_get_social_conversation
+tools: Read, Glob, Grep, Bash, ToolSearch, mcp__Orshot__orshot_list_social_conversations, mcp__Orshot__orshot_get_social_conversation, mcp__claude-artifacts__db_write
 color: pink
 ---
 

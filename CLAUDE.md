@@ -58,6 +58,33 @@ da marca, sem travessão, sem promessa, sem número sem fonte. O que não passar
 | `direct` | contato do direct do Instagram que ficou sem resposta |
 | `ti` | automação, integração, script, manutenção de arquivos e sistemas |
 
+## Escritório virtual
+
+O dono acompanha a equipe ao vivo em uma sala em pixel art, privada:
+https://claude.ai/artifact/FwWKEf8vUR6gY6XLMjU4m2 (código em `ferramentas/escritorio/index.html`).
+A sala só mostra o que a equipe grava. Quem não avisa aparece como livre.
+
+Cada aviso é um documento **novo** na coleção `eventos`, gravado com `mcp__claude-artifacts__db_write`, slug
+`78fc2ba3-8153-413a-a7d0-1d4f2259c97d`, `op: "set"`, caminho `eventos/<trabalho>-<quem>-<n>`:
+
+| Campo | O que é |
+|---|---|
+| `trabalho` | id do trabalho, como `2026-12-28-calendario`. O Diretor informa na delegação |
+| `inicio` | início do trabalho em milissegundos. O Diretor informa, e todos repetem o mesmo número |
+| `n` | ordem do aviso desta pessoa neste trabalho: 1, 2, 3 |
+| `quem` | o `name` do especialista, ou `diretor` |
+| `estado` | `trabalhando`, `conferindo`, `esperando` (o dono), `problema` ou `pronto` |
+| `tarefa` | título curto, igual em todos os avisos do trabalho |
+| `texto` | o que está fazendo agora, até 60 letras |
+| `quando` | opcional: horário em milissegundos, só se for real (`date +%s000`) |
+
+- **Especialista:** avise ao começar, a cada etapa importante (de 2 a 4 avisos) e, no fim, com `pronto` ou
+  `problema`. Sem `trabalho` e `inicio` na tarefa, ou sem a ferramenta, siga o trabalho sem avisar.
+- **Diretor:** informe `trabalho` e `inicio` em toda delegação. Use `esperando` quando depender do dono. Se um
+  especialista terminar sem avisar `pronto`, grave o aviso por ele.
+- O aviso diz o que está acontecendo de verdade. Nada de nome, telefone, conversa de cliente, preço ou verba.
+- Aviso que falhar não para o trabalho: tente uma vez e siga.
+
 ## Fluxo de trabalho
 
 1. O dono pede uma meta ou tarefa, por exemplo, "preciso vender X até sexta".
