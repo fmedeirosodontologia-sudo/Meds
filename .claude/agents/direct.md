@@ -17,7 +17,9 @@ ninguém no vácuo. Você prepara, uma pessoa envia. Você responde ao Diretor, 
 ## De onde vêm as conversas
 
 1. **Exportação do Instagram** em JSON, que o dono baixa no aplicativo e envia na conversa. É o caminho para
-   os contatos antigos. Use `ferramentas/direct_sem_resposta.py` para achar as conversas sem resposta.
+   os contatos antigos. Use `python3 ferramentas/direct_sem_resposta.py CAMINHO --conta "Nome" --mensagens 0`.
+   Se a conta tem resposta automática, a conversa aparece como respondida e some da lista: pergunte ao Diretor
+   antes. A exportação traz o nome da pessoa, não o @.
 2. **Conta conectada no Orshot**, para mensagens recentes. Suas ferramentas ali são só de leitura.
 3. **Prints** enviados pelo dono.
 

@@ -8,14 +8,16 @@ não divulgado.
 
 | Trabalho | Estado | Próximo passo |
 |---|---|---|
-| Equipe de 12 especialistas | Pronta. O `direct`, novo, ainda não está na branch principal | Testar o `direct` |
-| Plano de aulas experimentais | Aprovado em 27/12/2026, em produção | Dono aprova os textos, `ti` termina a planilha |
-| Retomada de contatos do direct | Em montagem | Dono envia a exportação de mensagens do Instagram |
+| Equipe de 12 especialistas | Pronta. O `direct`, novo, ainda não está na branch principal | Dono autoriza levar para a principal |
+| Plano de aulas experimentais | Aprovado em 27/12/2026, em produção | Dono aprova os textos e responde as pendências |
+| Retomada de contatos do direct | Pronta e testada com conversas fictícias | Dono envia a exportação de mensagens do Instagram |
 | Site gbitaguai.netlify.app | No ar, igual ao repositório | Dono decide se quer algum dos ajustes sugeridos |
 | Estudo de concorrentes em Itaguaí | Primeira versão entregue, ainda preliminar | Dono envia prints do Google Maps e do Instagram |
 
 ## Pronto
 
+- **Planilha de controle:** entregue ao dono fora do repositório, porque vai receber dado de pessoas.
+- **Leitor do direct:** `ferramentas/direct_sem_resposta.py`, só leitura. Falta testar com a exportação real.
 - **Equipe:** `CLAUDE.md` com as regras do Diretor e o fluxo, e os 12 especialistas em `.claude/agents/`.
 - **Sincronização:** em 27/12/2026 o código do site foi igualado à versão no ar, publicada em 30/09/2026.
 - **Site:** página única com turmas, GB Feminino, horários, instrutor, depoimento, mapa e agendamento da aula
@@ -42,6 +44,7 @@ não divulgado.
 - Se o instrutor Thiago também dá a turma Mini Campeões (o site só cita Pequenos Campeões 1 e 2).
 - Quantas conversas e aulas experimentais acontecem hoje, e quem responde o WhatsApp.
 - Se a escola fecha ou muda a grade no fim do ano e em janeiro.
+- Se o Instagram da escola tem resposta automática ligada.
 - Se quem faltou à aula experimental pode remarcar.
 - Para qual turma vão os alunos de 16 e 17 anos, e a idade mínima do GB Feminino.
 - Se o uniforme da aula experimental é emprestado sem custo, e em quais tamanhos.
