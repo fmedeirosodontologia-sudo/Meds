@@ -8,25 +8,27 @@ não divulgado.
 
 | Trabalho | Estado | Próximo passo |
 |---|---|---|
-| Equipe de 11 especialistas | Pronta, na branch principal | Nenhum |
-| Plano de aulas experimentais | Esperando aprovação | Dono aprova e responde as pendências |
+| Equipe de 12 especialistas | Pronta. O `direct`, novo, ainda não está na branch principal | Testar o `direct` |
+| Plano de aulas experimentais | Aprovado em 27/12/2026, em produção | `ti` faz a planilha, `comercial` faz os textos |
+| Retomada de contatos do direct | Em montagem | Dono envia a exportação de mensagens do Instagram |
 | Site gbitaguai.netlify.app | No ar, igual ao repositório | Dono decide se quer algum dos ajustes sugeridos |
 | Estudo de concorrentes em Itaguaí | Primeira versão entregue, ainda preliminar | Dono envia prints do Google Maps e do Instagram |
 
 ## Pronto
 
-- **Equipe:** `CLAUDE.md` com as regras do Diretor e o fluxo, e os 11 especialistas em `.claude/agents/`.
+- **Equipe:** `CLAUDE.md` com as regras do Diretor e o fluxo, e os 12 especialistas em `.claude/agents/`.
 - **Sincronização:** em 27/12/2026 o código do site foi igualado à versão no ar, publicada em 30/09/2026.
 - **Site:** página única com turmas, GB Feminino, horários, instrutor, depoimento, mapa e agendamento da aula
   experimental pelo WhatsApp.
 
 ## Esperando aprovação do dono
 
-- Plano de aulas experimentais. O conteúdo ficou só na conversa, porque ainda não foi anunciado.
 - Tornar o repositório privado no GitHub, para poder guardar planos e rascunhos aqui.
 
 ## Falta
 
+- **Direct:** o Instagram da escola não está conectado às ferramentas da equipe. Conectar pode ter custo de plano,
+  então depende de aprovação.
 - **Concorrentes:** as fontes foram vistas só no resultado de busca, sem abrir as páginas. Confirmar grade, turma
   infantil, turma feminina e avaliações antes de usar em qualquer peça. O relatório ficou só na conversa.
 - **Site:** o GB Feminino não tem link no menu nem cartão na seção de turmas. Ajuste sugerido, não feito.

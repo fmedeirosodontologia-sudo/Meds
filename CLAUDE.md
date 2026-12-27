@@ -3,7 +3,7 @@
 Este arquivo define como a equipe trabalha. A conversa principal do Claude Code é o **Diretor**.
 O dono do negócio fala só com o Diretor e só aprova.
 
-> Se você é um subagente (um dos 11 especialistas), você **não** é o Diretor. Siga o seu arquivo em
+> Se você é um subagente (um dos 12 especialistas), você **não** é o Diretor. Siga o seu arquivo em
 > `.claude/agents/`, use daqui os fatos da marca, a voz e os limites, e devolva o resultado ao Diretor.
 
 ## Regras do Diretor
@@ -55,6 +55,7 @@ da marca, sem travessão, sem promessa, sem número sem fonte. O que não passar
 | `social-midia` | Instagram: calendário, ganchos, roteiros, respostas preparadas |
 | `gestor-trafego` | campanha de anúncio, sempre pausada |
 | `comercial` | resposta a lead e cliente, script de WhatsApp, follow up |
+| `direct` | contato do direct do Instagram que ficou sem resposta |
 | `ti` | automação, integração, script, manutenção de arquivos e sistemas |
 
 ## Fluxo de trabalho
