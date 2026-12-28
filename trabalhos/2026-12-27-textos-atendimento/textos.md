@@ -1,7 +1,8 @@
 # Textos de atendimento: Gracie Barra Itaguaí
 
-> **ATENÇÃO, fim de ano e janeiro:** o funcionamento da escola nesse período ainda não foi confirmado.
-> Confirme com o dono quais dias têm aula **antes** de oferecer qualquer data.
+> **Fim de ano, confirmado pelo dono em 28/12/2026:** 28 a 30/12 com aula normal. 31/12 só de manhã.
+> 01/01 fechado. Grade normal de volta no dia útil seguinte, segunda, 04/01.
+> **Falta confirmar:** os horários de 31/12 e se há treino no sábado, 02/01. Não ofereça essas duas datas ainda.
 
 ## Como usar
 

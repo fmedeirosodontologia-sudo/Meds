@@ -143,6 +143,10 @@ horário só de fundamentos, nos demais as duas turmas treinam juntas:
 - sex 06:00, 16:30, 19:15
 - sáb 10:00, 11:00 (treino livre)
 
+**Fim de ano, informado pelo dono em 28/12/2026:** 28 a 30/12 com aula normal, 31/12 só de manhã, 01/01 fechado e grade
+normal de volta no dia útil seguinte, segunda, 04/01. Horários de 31/12 e treino no sábado, 02/01, a confirmar.
+O WhatsApp tem atendimento 24 horas. A franquia não precisa aprovar as peças.
+
 Ao passar horário para alguém, pedir sempre que confirme pelo WhatsApp antes de vir: a grade pode mudar.
 
 Não sabemos, e portanto ninguém escreve: mensalidade, planos, número de alunos, taxa de conversão, verba

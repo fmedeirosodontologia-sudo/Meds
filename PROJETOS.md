@@ -9,7 +9,8 @@ não divulgado.
 | Trabalho | Estado | Próximo passo |
 |---|---|---|
 | Equipe de 12 especialistas | Pronta. O `direct`, novo, ainda não está na branch principal | Dono autoriza levar para a principal |
-| Escritório virtual GESTÃO GB ITAGUAÍ | No ar, privado, ligado aos avisos da equipe | Dono abre e diz o que quer mudar |
+| Escritório virtual GESTÃO GB ITAGUAÍ | No ar, privado, ligado aos avisos da equipe. Segundo andar em construção | Diretor confere o segundo andar e atualiza |
+| Peças de fim de ano | Em produção, fora do repositório | Dono aprova peça por peça |
 | Calendário do Instagram, primeira quinzena de janeiro | Rascunho entregue ao dono fora do repositório | Dono aprova e responde as pendências |
 | Plano de aulas experimentais | Aprovado em 27/12/2026, em produção | Dono aprova os textos e responde as pendências |
 | Retomada de contatos do direct | Pausada pelo dono em 28/12/2026. A escola responde direto, uma pessoa por vez | Nenhum. Retomar só se o dono pedir |
@@ -43,8 +44,9 @@ não divulgado.
 ## O que ainda não sabemos
 
 - Se o instrutor Thiago também dá a turma Mini Campeões (o site só cita Pequenos Campeões 1 e 2).
-- Quantas conversas e aulas experimentais acontecem hoje, e quem responde o WhatsApp.
-- Se a escola fecha ou muda a grade no fim do ano e em janeiro.
+- Quantas conversas e aulas experimentais acontecem hoje.
+- Quais horários valem na manhã de 31/12 e se há treino no sábado, 02/01.
+- Se a turma de adultos das 7h, anunciada em dezembro, continua na grade: ela não está no site.
 - Se quem faltou à aula experimental pode remarcar.
 - Para qual turma vão os alunos de 16 e 17 anos.
 - No-Gi: quem pode treinar, que roupa usar e desde quando está na grade.
@@ -52,5 +54,4 @@ não divulgado.
 - Se o uniforme da aula experimental é emprestado sem custo, e em quais tamanhos.
 - Mensalidade e planos, e se podem ser divulgados.
 - Se há conta de anúncios, quem tem acesso e qual a verba.
-- Se a franquia Gracie Barra exige aprovar peças, páginas ou anúncios antes de publicar.
 - Se há autorização de uso de imagem das crianças que aparecem nas fotos e vídeos.
