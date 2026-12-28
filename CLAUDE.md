@@ -55,7 +55,7 @@ da marca, sem travessão, sem promessa, sem número sem fonte. O que não passar
 | `social-midia` | Instagram: calendário, ganchos, roteiros, respostas preparadas |
 | `gestor-trafego` | campanha de anúncio, sempre pausada |
 | `comercial` | resposta a lead e cliente, script de WhatsApp, follow up |
-| `direct` | contato do direct do Instagram que ficou sem resposta |
+| `direct` | contato do direct do Instagram que ficou sem resposta. Pausado pelo dono em 28/12/2026: só chamar se ele pedir |
 | `ti` | automação, integração, script, manutenção de arquivos e sistemas |
 
 ## Escritório virtual
@@ -109,7 +109,7 @@ mas a regra de aprovação antes de publicar vale sempre.
 ## Fatos da marca
 
 Fonte: o site no ar, https://gbitaguai.netlify.app, lido em 27/12/2026. Se o site no ar e este bloco
-divergirem, vale o site no ar, e o Diretor corrige aqui. O repositório foi igualado ao site no ar em 27/12/2026.
+divergirem, vale o site no ar, e o Diretor corrige aqui. Exceção: o que o dono informou depois, marcado abaixo. O repositório foi igualado ao site no ar em 27/12/2026.
 
 - **Negócio:** Gracie Barra Itaguaí, escola oficial de Jiu-Jitsu e defesa pessoal.
 - **Oferta de entrada:** aula experimental gratuita, sem compromisso, agendada pelo WhatsApp.
@@ -123,7 +123,12 @@ divergirem, vale o site no ar, e o Diretor corrige aqui. O repositório foi igua
 | Pequenos Campeões 1 e 2 | PC1 de 5 a 6, PC2 de 7 a 9 anos | ter e qui 08:00 e 18:15, sex 18:15 |
 | Juniores e Adolescentes | juniores de 10 a 12, adolescentes de 13 a 15 anos | seg e qua 18:00, sex 18:15 |
 | Pais e Filhos | treino em família | sáb 09:00 |
-| GB Feminino (GBF) | só mulheres, sem precisar de experiência | qua 19:00 |
+| No-Gi | treino sem kimono, público a confirmar com o dono | qua 19:00 |
+
+**Mudança informada pelo dono em 28/12/2026:** não existe mais a turma GB Feminino (GBF). As turmas são mistas e
+as mulheres treinam em todas. Na quarta às 19:00 entrou o No-Gi, sem kimono. Ninguém oferece mais turma, horário
+ou aula só para mulheres. O site no ar ainda mostra o GBF até o dono aprovar a publicação da correção.
+Não sabemos se quem nunca treinou pode começar pelo No-Gi, nem que roupa usar: não escrever.
 
 Turmas juntas: ter e qui 08:00, Mini Campeões com Pequenos Campeões (3 a 9 anos). Sex 18:15, Pequenos
 Campeões com Juniores e Adolescentes (5 a 15 anos).
@@ -133,7 +138,7 @@ horário só de fundamentos, nos demais as duas turmas treinam juntas:
 
 - seg 06:00, 14:00, 17:00 (GB1), 19:00, 20:15
 - ter 09:00 (GB1), 12:00, 19:15
-- qua 06:00, 14:00, 17:00 (GB1), 20:15 (às 19:00 é o GB Feminino)
+- qua 06:00, 14:00, 17:00 (GB1), 20:15 (às 19:00 é o No-Gi)
 - qui 09:00 (GB1), 12:00, 19:15, 20:15
 - sex 06:00, 16:30, 19:15
 - sáb 10:00, 11:00 (treino livre)

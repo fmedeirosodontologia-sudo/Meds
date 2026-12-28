@@ -33,6 +33,8 @@ Que bom que você quer treinar! Para marcar a aula, a gente combina com o seu re
 **Atenção ao formulário do site:** quem vem por ele já informou nome, quem vai treinar, turma e período.
 Não pergunte de novo, vá direto para o texto 2. O formulário já abre marcado em "GB1" e "Fim da tarde",
 então, se a turma não combinar com quem vai treinar, confirme a idade.
+Se vier marcado "GB Feminino", essa turma não existe mais: não marque a quarta às 19:00 e responda com o texto 8F,
+sem a parte da demora.
 
 ### 1A. Adulto
 
@@ -130,17 +132,23 @@ Qual fica melhor para você?
 ```
 
 Todos os horários da noite: segunda 19:00 e 20:15, terça 19:15, quarta 20:15, quinta 19:15 e 20:15, sexta 19:15.
-Quarta às 19:00 é o GB Feminino.
+Quarta às 19:00 é o No-Gi, treino sem kimono. Não ofereça esse horário para aula experimental até o dono dizer
+quem pode treinar e o que vestir. Se perguntarem sobre ele, use o texto 9H.
 
-### 2G. GB Feminino
+### 2G. Mulher que quer começar
 
-O GB Feminino tem um horário por semana, então a escolha é entre duas quartas.
+Quando usar: a pessoa contou que é mulher e quer saber como funciona para ela. Não há horário só para mulheres,
+então não ofereça. Se ela perguntou por turma feminina, use o texto 8F.
 
 ```text
-O GB Feminino é um treino só para mulheres, com defesa pessoal e Jiu-Jitsu, e não precisa ter experiência.
-É na quarta, às 19:00. Posso marcar para o dia [data] ou para a quarta seguinte, dia [data].
+Que bom que você quer começar, [nome]! As turmas são mistas, e mulheres podem treinar em todas.
+Para quem está começando, temos a GB1, a turma de fundamentos. Não precisa ter experiência.
+Posso marcar para quarta, dia [data], às 17:00, ou quinta, dia [data], às 09:00.
 Qual fica melhor para você?
 ```
+
+Horários só de fundamentos: segunda e quarta 17:00, terça e quinta 09:00. Se ela só puder à noite, use o texto 2F.
+Se perguntar quem ou quantas pessoas treinam no horário, confirme com a equipe antes de responder.
 
 ---
 
@@ -314,11 +322,23 @@ Quer que eu marque para [dia da semana], dia [data], às [horário]?
 ### 8F. Perguntou sobre turma feminina
 
 ```text
-Oi, [nome]! Sua mensagem ficou sem resposta, desculpe.
-Temos turma feminina, sim: o GB Feminino é só para mulheres, na quarta, às 19:00.
-Não precisa ter experiência, e a primeira aula é gratuita.
-Quer que eu marque para quarta, dia [data]?
+Oi, [nome]! Você perguntou sobre turma feminina e ficou sem resposta, desculpe.
+Hoje não temos horário só para mulheres. As turmas são mistas, e não precisa ter experiência.
+A aula experimental é gratuita e sem compromisso, para você conhecer antes de decidir.
+Quer que eu veja um horário para você?
 ```
+
+Se ela quiser marcar, ofereça os horários do texto 2G. Se a pergunta chegou agora, apague a parte da demora.
+
+Se ela disser que só treina em turma feminina, não insista na turma mista:
+
+```text
+Entendo, [nome], e agradeço por me contar.
+Por enquanto não temos um horário só para mulheres, e não posso prometer que vai abrir.
+Quer que eu te avise por aqui caso isso mude?
+```
+
+Só ofereça o aviso se alguém da escola for mesmo cuidar disso. Se ela não quiser, agradeça e encerre.
 
 ### 8G. Mandou só "oi" ou "tenho interesse"
 
@@ -398,6 +418,19 @@ Use só se for mesmo voltar com a resposta no prazo que escrever.
 A aula experimental é gratuita, [nome]. O valor da mensalidade eu vou confirmar com a equipe e te respondo [hoje / amanhã], até [horário].
 Enquanto isso, já posso ver a turma certa. A aula é para você ou para outra pessoa?
 ```
+
+### 9H. "Como é o No-Gi?"
+
+Informe só o que está no texto. Não diga quem pode treinar, o que vestir nem se serve para aula experimental
+até o dono confirmar.
+
+```text
+O No-Gi é o treino sem kimono, [nome]. Ele acontece na quarta, às 19:00.
+Os detalhes, como quem pode participar e o que vestir, a equipe confirma com você por aqui antes de você vir.
+Você já treina Jiu-Jitsu ou está começando agora?
+```
+
+Se a pessoa estiver começando, ofereça os horários do texto 2E ou 2F.
 
 ---
 
