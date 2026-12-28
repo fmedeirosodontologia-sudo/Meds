@@ -40,6 +40,8 @@ não divulgado.
 
 - **Site:** troca de fotos e vídeos pronta no código, junto com a correção da grade. Publicar só depois da aprovação do dono,
   sem enviar os arquivos listados como fora de uso no `CLAUDE.md`.
+  Parado a pedido do dono em 28/12/2026, na branch `claude/practical-tesla-eiccs5`. Antes de publicar, confirmar com ele
+  se o vídeo do depoimento fica como está.
 - **Concorrentes:** as fontes foram vistas só no resultado de busca, sem abrir as páginas. Confirmar grade, turma
   infantil, turma feminina e avaliações antes de usar em qualquer peça. O relatório ficou só na conversa.
 - **Site:** o formulário abre marcado em "GB1" e "Fim da tarde", então pai ou mãe pode enviar a turma errada sem
