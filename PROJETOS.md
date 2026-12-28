@@ -15,7 +15,7 @@ não divulgado.
 | Calendário do Instagram, primeira quinzena de janeiro | Rascunho entregue ao dono fora do repositório | Dono aprova e responde as pendências |
 | Plano de aulas experimentais | Aprovado em 27/12/2026, em produção | Dono aprova os textos e responde as pendências |
 | Retomada de contatos do direct | Pausada pelo dono em 28/12/2026. A escola responde direto, uma pessoa por vez | Nenhum. Retomar só se o dono pedir |
-| Site gbitaguai.netlify.app | No ar desde 28/12/2026, com a grade corrigida e a troca de fotos e vídeos | Nenhum |
+| Site gbitaguai.netlify.app | No ar desde 28/12/2026, com a grade corrigida e a troca de fotos e vídeos. Código igual na branch principal | Nenhum |
 | Estudo de concorrentes em Itaguaí | Primeira versão entregue, ainda preliminar | Dono envia prints do Google Maps e do Instagram |
 
 ## Pronto

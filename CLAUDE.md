@@ -115,8 +115,8 @@ mas a regra de aprovação antes de publicar vale sempre, e o aviso no prédio t
 ## Fatos da marca
 
 Fonte: o site no ar, https://gbitaguai.netlify.app, lido em 28/12/2026. Se o site no ar e este bloco
-divergirem, vale o site no ar, e o Diretor corrige aqui. Exceção: o que o dono informou depois, marcado abaixo. Em 28/12/2026 o site foi publicado a partir da branch
-`claude/practical-tesla-eiccs5`.
+divergirem, vale o site no ar, e o Diretor corrige aqui. Exceção: o que o dono informou depois, marcado abaixo. Em 28/12/2026 o código da
+branch principal foi igualado ao site no ar.
 
 - **Negócio:** Gracie Barra Itaguaí, escola oficial de Jiu-Jitsu e defesa pessoal.
 - **Oferta de entrada:** aula experimental gratuita, sem compromisso, agendada pelo WhatsApp.
