@@ -78,6 +78,7 @@ Cada aviso é um documento **novo** na coleção `eventos`, gravado com `mcp__cl
 | `texto` | o que está fazendo agora, até 60 letras |
 | `quando` | opcional: horário em milissegundos, só se for real (`date +%s000`) |
 
+- Se a ferramenta não aparecer, carregue antes com `ToolSearch`: `select:mcp__claude-artifacts__db_write`.
 - **Especialista:** avise ao começar, a cada etapa importante (de 2 a 4 avisos) e, no fim, com `pronto` ou
   `problema`. Sem `trabalho` e `inicio` na tarefa, ou sem a ferramenta, siga o trabalho sem avisar.
 - **Diretor:** informe `trabalho` e `inicio` em toda delegação. Use `esperando` quando depender do dono. Se um
