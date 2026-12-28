@@ -114,8 +114,9 @@ mas a regra de aprovação antes de publicar vale sempre, e o aviso no prédio t
 
 ## Fatos da marca
 
-Fonte: o site no ar, https://gbitaguai.netlify.app, lido em 27/12/2026. Se o site no ar e este bloco
-divergirem, vale o site no ar, e o Diretor corrige aqui. Exceção: o que o dono informou depois, marcado abaixo. O repositório foi igualado ao site no ar em 27/12/2026.
+Fonte: o site no ar, https://gbitaguai.netlify.app, lido em 28/12/2026. Se o site no ar e este bloco
+divergirem, vale o site no ar, e o Diretor corrige aqui. Exceção: o que o dono informou depois, marcado abaixo. Em 28/12/2026 o site foi publicado a partir da branch
+`claude/practical-tesla-eiccs5`.
 
 - **Negócio:** Gracie Barra Itaguaí, escola oficial de Jiu-Jitsu e defesa pessoal.
 - **Oferta de entrada:** aula experimental gratuita, sem compromisso, agendada pelo WhatsApp.
@@ -133,7 +134,7 @@ divergirem, vale o site no ar, e o Diretor corrige aqui. Exceção: o que o dono
 
 **Mudança informada pelo dono em 28/12/2026:** não existe mais a turma GB Feminino (GBF). As turmas são mistas e
 as mulheres treinam em todas. Na quarta às 19:00 entrou o No-Gi, sem kimono. Ninguém oferece mais turma, horário
-ou aula só para mulheres. O site no ar ainda mostra o GBF até o dono aprovar a publicação da correção.
+ou aula só para mulheres. O site no ar já está corrigido desde 28/12/2026.
 Não sabemos se quem nunca treinou pode começar pelo No-Gi, nem que roupa usar: não escrever.
 
 Turmas juntas: ter e qui 08:00, Mini Campeões com Pequenos Campeões (3 a 9 anos). Sex 18:15, Pequenos
@@ -184,6 +185,7 @@ de anúncio, resultados de alunos além do que está no site.
 ## Arquivos e publicação
 
 - `index.html`, `_headers` e `assets/` são o código do site https://gbitaguai.netlify.app
+- **Não publicar os arquivos listados como fora de uso em "Visual"**, mesmo que ainda estejam em `assets/`.
 - **Antes de publicar, comparar o repositório com o site no ar.** O site já foi atualizado por fora uma vez, e
   publicar uma versão atrasada apagaria o que está lá. A Netlify acrescenta sozinha um comentário no topo do
   HTML ("This site is hosted on Netlify"): ele não conta como diferença e não entra no código.

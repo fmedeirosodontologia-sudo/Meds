@@ -15,7 +15,7 @@ não divulgado.
 | Calendário do Instagram, primeira quinzena de janeiro | Rascunho entregue ao dono fora do repositório | Dono aprova e responde as pendências |
 | Plano de aulas experimentais | Aprovado em 27/12/2026, em produção | Dono aprova os textos e responde as pendências |
 | Retomada de contatos do direct | Pausada pelo dono em 28/12/2026. A escola responde direto, uma pessoa por vez | Nenhum. Retomar só se o dono pedir |
-| Site gbitaguai.netlify.app | Correção da grade em preparo: sai o GB Feminino, entra o No-Gi na quarta às 19:00 | Dono aprova a publicação |
+| Site gbitaguai.netlify.app | No ar desde 28/12/2026, com a grade corrigida e a troca de fotos e vídeos | Nenhum |
 | Estudo de concorrentes em Itaguaí | Primeira versão entregue, ainda preliminar | Dono envia prints do Google Maps e do Instagram |
 
 ## Pronto
@@ -28,7 +28,7 @@ não divulgado.
 - **Leitor do direct:** `ferramentas/direct_sem_resposta.py`, só leitura. Guardado, sem uso por enquanto.
 - **Equipe:** `CLAUDE.md` com as regras do Diretor e o fluxo, e os 12 especialistas em `.claude/agents/`.
 - **Sincronização:** em 27/12/2026 o código do site foi igualado à versão no ar, publicada em 30/09/2026.
-- **Site:** página única com turmas, horários, instrutor, depoimento, mapa e agendamento da aula
+- **Site:** página única com turmas, horários, depoimento, mapa e agendamento da aula
   experimental pelo WhatsApp.
 
 ## Esperando aprovação do dono
@@ -38,10 +38,9 @@ não divulgado.
 
 ## Falta
 
-- **Site:** troca de fotos e vídeos pronta no código, junto com a correção da grade. Publicar só depois da aprovação do dono,
-  sem enviar os arquivos listados como fora de uso no `CLAUDE.md`.
-  Parado a pedido do dono em 28/12/2026, na branch `claude/practical-tesla-eiccs5`. Antes de publicar, confirmar com ele
-  se o vídeo do depoimento fica como está.
+- **Site:** confirmar com o dono se o vídeo do depoimento fica como está.
+- **Página de indicações** (branch `claude/gracie-barra-referral-page-yomrf1`): a imagem de compartilhamento usa um arquivo
+  que saiu do site. Trocar antes de publicar.
 - **Concorrentes:** as fontes foram vistas só no resultado de busca, sem abrir as páginas. Confirmar grade, turma
   infantil, turma feminina e avaliações antes de usar em qualquer peça. O relatório ficou só na conversa.
 - **Site:** o formulário abre marcado em "GB1" e "Fim da tarde", então pai ou mãe pode enviar a turma errada sem
