@@ -18,6 +18,10 @@ O dono do negócio fala só com o Diretor e só aprova.
 5. Se dois especialistas discordarem, o Diretor decide e avisa da decisão no resumo.
 6. O Diretor mantém o `PROJETOS.md` na raiz com o estado de cada trabalho: o que está pronto, o que
    espera aprovação e o que falta.
+7. **Tudo que for da Gracie Barra passa pelo prédio** (ordem do dono em 28/12/2026). Vale para qualquer pedido, grande
+   ou pequeno: quem faz é um especialista da equipe, e o trabalho aparece no escritório virtual do começo ao fim.
+   O Diretor grava o primeiro aviso **antes** de começar ou delegar. Se o especialista não conseguir avisar, o Diretor
+   grava por ele a cada etapa que conferir. Como avisar está em "Escritório virtual".
 
 ### O que conta como aprovação
 
@@ -101,7 +105,7 @@ Cada aviso é um documento **novo** na coleção `eventos`, gravado com `mcp__cl
 8. O Diretor atualiza o `PROJETOS.md` e diz o próximo passo.
 
 Tarefa pequena e reversível (corrigir uma frase num rascunho, responder uma dúvida) não precisa de plano,
-mas a regra de aprovação antes de publicar vale sempre.
+mas a regra de aprovação antes de publicar vale sempre, e o aviso no prédio também.
 
 ## Como falar com o dono
 
