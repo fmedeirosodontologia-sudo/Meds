@@ -20,6 +20,8 @@ não divulgado.
 
 ## Pronto
 
+- **Arte da programação de Ano Novo:** três opções de feed entregues ao dono na conversa, em 28/12/2026, fora do repositório.
+  Falta o stories, se ele quiser.
 - **Escritório virtual:** prédio em pixel art em `ferramentas/escritorio/index.html`. Mostra o que cada especialista avisa,
   conforme a regra no `CLAUDE.md`. Aviso testado com o `ti`, falta ver os outros 11 em uso.
 - **Planilha de controle:** entregue ao dono fora do repositório, porque vai receber dado de pessoas.
@@ -31,7 +33,6 @@ não divulgado.
 
 ## Esperando aprovação do dono
 
-- Arte de comunicado aos alunos (feed e stories), em nova versão com o `designer-carrossel`.
 - Textos de atendimento de WhatsApp e direct, em `trabalhos/2026-12-27-textos-atendimento/textos.md`.
 - Tornar o repositório privado no GitHub, para poder guardar planos e rascunhos aqui.
 
@@ -47,7 +48,6 @@ não divulgado.
 
 - Se o instrutor Thiago também dá a turma Mini Campeões (o site só cita Pequenos Campeões 1 e 2).
 - Quantas conversas e aulas experimentais acontecem hoje.
-- Quais horários valem na manhã de 31/12 e se há treino no sábado, 02/01.
 - Se a turma de adultos das 7h, anunciada em dezembro, continua na grade: ela não está no site.
 - Se quem faltou à aula experimental pode remarcar.
 - Para qual turma vão os alunos de 16 e 17 anos.
