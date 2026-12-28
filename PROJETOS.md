@@ -9,8 +9,9 @@ não divulgado.
 | Trabalho | Estado | Próximo passo |
 |---|---|---|
 | Equipe de 12 especialistas | Pronta. O `direct`, novo, ainda não está na branch principal | Dono autoriza levar para a principal |
-| Escritório virtual GESTÃO GB ITAGUAÍ | No ar, privado, ligado aos avisos da equipe. Segundo andar em construção | Diretor confere o segundo andar e atualiza |
-| Peças de fim de ano | Em produção, fora do repositório | Dono aprova peça por peça |
+| Escritório virtual GESTÃO GB ITAGUAÍ | No ar, privado, ligado aos avisos da equipe. Segundo andar interrompido no meio, em outra conversa | Retomar na conversa de origem |
+| Arte da semana de Ano Novo | Rascunho em stories e feed, fora do repositório | Dono aprova |
+| Outras peças de fim de ano | Interrompidas em outra conversa, fora do repositório | Retomar na conversa de origem |
 | Calendário do Instagram, primeira quinzena de janeiro | Rascunho entregue ao dono fora do repositório | Dono aprova e responde as pendências |
 | Plano de aulas experimentais | Aprovado em 27/12/2026, em produção | Dono aprova os textos e responde as pendências |
 | Retomada de contatos do direct | Pausada pelo dono em 28/12/2026. A escola responde direto, uma pessoa por vez | Nenhum. Retomar só se o dono pedir |
@@ -45,7 +46,6 @@ não divulgado.
 
 - Se o instrutor Thiago também dá a turma Mini Campeões (o site só cita Pequenos Campeões 1 e 2).
 - Quantas conversas e aulas experimentais acontecem hoje.
-- Quais horários valem na manhã de 31/12 e se há treino no sábado, 02/01.
 - Se a turma de adultos das 7h, anunciada em dezembro, continua na grade: ela não está no site.
 - Se quem faltou à aula experimental pode remarcar.
 - Para qual turma vão os alunos de 16 e 17 anos.

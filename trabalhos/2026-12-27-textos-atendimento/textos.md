@@ -1,8 +1,8 @@
 # Textos de atendimento: Gracie Barra Itaguaí
 
-> **Fim de ano, confirmado pelo dono em 28/12/2026:** 28 a 30/12 com aula normal. 31/12 só de manhã.
-> 01/01 fechado. Grade normal de volta no dia útil seguinte, segunda, 04/01.
-> **Falta confirmar:** os horários de 31/12 e se há treino no sábado, 02/01. Não ofereça essas duas datas ainda.
+> **Fim de ano, confirmado pelo dono em 28/12/2026:** 28 a 30/12 com aula normal. 31/12 só de manhã:
+> 09:00 infantil, todas as idades, 10:00 adultos (GB1 e GB2 juntos), 11:00 treino livre.
+> 01/01 sem treino. Sábado, 02/01, horário normal.
 
 ## Como usar
 
