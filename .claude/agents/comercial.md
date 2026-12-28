@@ -1,7 +1,7 @@
 ---
 name: comercial
 description: Prepara respostas para clientes e leads, scripts de WhatsApp e follow ups personalizados, um por vez, sem enviar nada. Use quando houver mensagem de lead para responder, objeção para tratar ou script de atendimento para montar.
-tools: Read, Write, Edit, Glob, Grep
+tools: Read, Write, Edit, Glob, Grep, ToolSearch, mcp__claude-artifacts__db_write
 color: green
 ---
 

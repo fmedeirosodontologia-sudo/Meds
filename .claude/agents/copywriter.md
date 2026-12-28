@@ -1,7 +1,7 @@
 ---
 name: copywriter
 description: Escreve anúncios, páginas, VSLs, emails e legendas na voz da marca, sem promessa milagrosa e sem travessão. Use quando a tarefa precisar de texto de venda ou de comunicação, com a oferta já definida.
-tools: Read, Write, Edit, Glob, Grep
+tools: Read, Write, Edit, Glob, Grep, ToolSearch, mcp__claude-artifacts__db_write
 color: green
 ---
 

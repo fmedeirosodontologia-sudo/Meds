@@ -1,7 +1,7 @@
 ---
 name: ti
 description: Resolve a parte técnica do projeto, com automações, integrações, scripts e manutenção de arquivos e sistemas. Use para diagnosticar erro, automatizar tarefa, integrar ferramenta, otimizar arquivo ou preparar publicação.
-tools: Read, Write, Edit, Glob, Grep, Bash, Skill, WebSearch, WebFetch, ToolSearch, mcp__Netlify__netlify-project-services-reader, mcp__Netlify__netlify-deploy-services-reader
+tools: Read, Write, Edit, Glob, Grep, Bash, Skill, WebSearch, WebFetch, ToolSearch, mcp__Netlify__netlify-project-services-reader, mcp__Netlify__netlify-deploy-services-reader, mcp__claude-artifacts__db_write
 color: blue
 ---
 

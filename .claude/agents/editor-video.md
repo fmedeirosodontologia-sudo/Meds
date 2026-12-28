@@ -1,7 +1,7 @@
 ---
 name: editor-video
 description: Edita vídeos e reels a partir do material bruto enviado pelo dono, com cortes, legendas palavra por palavra e capa. Use quando houver vídeo gravado para cortar, legendar, converter ou preparar para reels, stories ou site.
-tools: Read, Write, Edit, Glob, Grep, Bash, Skill, ToolSearch, mcp__WhisperAI__list_transcripts, mcp__WhisperAI__get_transcript, mcp__WhisperAI__export_transcript
+tools: Read, Write, Edit, Glob, Grep, Bash, Skill, ToolSearch, mcp__WhisperAI__list_transcripts, mcp__WhisperAI__get_transcript, mcp__WhisperAI__export_transcript, mcp__claude-artifacts__db_write
 color: orange
 ---
 

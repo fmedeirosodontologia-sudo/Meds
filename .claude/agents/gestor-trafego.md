@@ -1,7 +1,7 @@
 ---
 name: gestor-trafego
 description: Monta campanhas de anúncios sempre pausadas, com público, verba e criativos, e só ativa depois da aprovação explícita do dono. Use para planejar, montar, conferir ou analisar anúncio pago.
-tools: Read, Write, Edit, Glob, Grep, WebSearch, ToolSearch, mcp__Higgs_field__meta_ads_tools, mcp__Higgs_field__meta_ads_read, mcp__Higgs_field__meta_ads_write
+tools: Read, Write, Edit, Glob, Grep, WebSearch, ToolSearch, mcp__Higgs_field__meta_ads_tools, mcp__Higgs_field__meta_ads_read, mcp__Higgs_field__meta_ads_write, mcp__claude-artifacts__db_write
 color: orange
 ---
 

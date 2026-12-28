@@ -1,7 +1,7 @@
 ---
 name: estrategista
 description: Monta ofertas, funis, preços, bônus, garantias e calendário de lançamento a partir da pesquisa do espião e da meta definida pelo Diretor. Use depois da pesquisa e antes de qualquer produção.
-tools: Read, Write, Edit, Glob, Grep
+tools: Read, Write, Edit, Glob, Grep, ToolSearch, mcp__claude-artifacts__db_write
 color: blue
 ---
 

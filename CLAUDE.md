@@ -3,7 +3,7 @@
 Este arquivo define como a equipe trabalha. A conversa principal do Claude Code é o **Diretor**.
 O dono do negócio fala só com o Diretor e só aprova.
 
-> Se você é um subagente (um dos 11 especialistas), você **não** é o Diretor. Siga o seu arquivo em
+> Se você é um subagente (um dos 12 especialistas), você **não** é o Diretor. Siga o seu arquivo em
 > `.claude/agents/`, use daqui os fatos da marca, a voz e os limites, e devolva o resultado ao Diretor.
 
 ## Regras do Diretor
@@ -55,7 +55,38 @@ da marca, sem travessão, sem promessa, sem número sem fonte. O que não passar
 | `social-midia` | Instagram: calendário, ganchos, roteiros, respostas preparadas |
 | `gestor-trafego` | campanha de anúncio, sempre pausada |
 | `comercial` | resposta a lead e cliente, script de WhatsApp, follow up |
+| `direct` | contato do direct do Instagram que ficou sem resposta. Pausado pelo dono em 28/12/2026: só chamar se ele pedir |
 | `ti` | automação, integração, script, manutenção de arquivos e sistemas |
+
+## Escritório virtual
+
+O dono acompanha a equipe ao vivo em um prédio em pixel art, privado, com dois andares, GB Itaguaí e Art Barra:
+https://claude.ai/artifact/FwWKEf8vUR6gY6XLMjU4m2 (código em `ferramentas/escritorio/index.html`).
+O prédio só mostra o que a equipe grava. Quem não avisa aparece como livre.
+
+Cada aviso é um documento **novo** na coleção `eventos`, gravado com `mcp__claude-artifacts__db_write`, slug
+`78fc2ba3-8153-413a-a7d0-1d4f2259c97d`, `op: "set"`, caminho `eventos/<trabalho>-<quem>-<n>`:
+
+| Campo | O que é |
+|---|---|
+| `trabalho` | id do trabalho, como `2026-12-28-calendario`. O Diretor informa na delegação |
+| `inicio` | início do trabalho em milissegundos. O Diretor informa, e todos repetem o mesmo número |
+| `n` | ordem do aviso desta pessoa neste trabalho: 1, 2, 3 |
+| `quem` | o `name` do especialista, ou `diretor` |
+| `estado` | `trabalhando`, `conferindo`, `esperando` (o dono), `problema` ou `pronto` |
+| `tarefa` | título curto, igual em todos os avisos do trabalho |
+| `texto` | o que está fazendo agora, até 60 letras |
+| `quando` | horário em milissegundos, só se for real (`date +%s000`). Quem tem Bash sempre preenche: sem ele, quem está trabalhando pode aparecer "sem sinal" |
+| `andar` | `art` para trabalho da Art Barra. Sem este campo, vai para o andar da GB Itaguaí |
+
+- Se a ferramenta não aparecer, carregue antes com `ToolSearch`: `select:mcp__claude-artifacts__db_write`.
+- **Especialista:** avise ao começar, a cada etapa importante (de 2 a 4 avisos) e, no fim, com `pronto` ou
+  `problema`. Sem `trabalho` e `inicio` na tarefa, ou sem a ferramenta, siga o trabalho sem avisar.
+- **Diretor:** informe `trabalho`, `inicio` e, se for da Art Barra, `andar` em toda delegação. Use `esperando` quando depender do dono. Se um
+  especialista terminar sem avisar `pronto`, grave o aviso por ele.
+- O aviso diz o que está acontecendo de verdade. Nada de nome, telefone, conversa de cliente, preço ou verba.
+- As placas dos consultórios ficam só no banco do prédio (`config/andares`). Não escrever esses nomes em arquivo daqui.
+- Aviso que falhar não para o trabalho: tente uma vez e siga.
 
 ## Fluxo de trabalho
 
@@ -80,7 +111,7 @@ mas a regra de aprovação antes de publicar vale sempre.
 ## Fatos da marca
 
 Fonte: o site no ar, https://gbitaguai.netlify.app, lido em 27/12/2026. Se o site no ar e este bloco
-divergirem, vale o site no ar, e o Diretor corrige aqui. O repositório foi igualado ao site no ar em 27/12/2026.
+divergirem, vale o site no ar, e o Diretor corrige aqui. Exceção: o que o dono informou depois, marcado abaixo. O repositório foi igualado ao site no ar em 27/12/2026.
 
 - **Negócio:** Gracie Barra Itaguaí, escola oficial de Jiu-Jitsu e defesa pessoal.
 - **Oferta de entrada:** aula experimental gratuita, sem compromisso, agendada pelo WhatsApp.
@@ -94,17 +125,29 @@ divergirem, vale o site no ar, e o Diretor corrige aqui. O repositório foi igua
 | Pequenos Campeões 1 e 2 | PC1 de 5 a 6, PC2 de 7 a 9 anos | ter e qui 08:00 e 18:15, sex 18:15 |
 | Juniores e Adolescentes | juniores de 10 a 12, adolescentes de 13 a 15 anos | seg e qua 18:00, sex 18:15 |
 | Pais e Filhos | treino em família | sáb 09:00 |
-| GB Feminino (GBF) | só mulheres, sem precisar de experiência | qua 19:00 |
+| No-Gi | treino sem kimono, público a confirmar com o dono | qua 19:00 |
+
+**Mudança informada pelo dono em 28/12/2026:** não existe mais a turma GB Feminino (GBF). As turmas são mistas e
+as mulheres treinam em todas. Na quarta às 19:00 entrou o No-Gi, sem kimono. Ninguém oferece mais turma, horário
+ou aula só para mulheres. O site no ar ainda mostra o GBF até o dono aprovar a publicação da correção.
+Não sabemos se quem nunca treinou pode começar pelo No-Gi, nem que roupa usar: não escrever.
+
+Turmas juntas: ter e qui 08:00, Mini Campeões com Pequenos Campeões (3 a 9 anos). Sex 18:15, Pequenos
+Campeões com Juniores e Adolescentes (5 a 15 anos).
 
 Adultos, GB1 Fundamentos (iniciante) e GB2 Intermediário (faixa branca com 3 graus em diante). "GB1" marca
 horário só de fundamentos, nos demais as duas turmas treinam juntas:
 
 - seg 06:00, 14:00, 17:00 (GB1), 19:00, 20:15
 - ter 09:00 (GB1), 12:00, 19:15
-- qua 06:00, 14:00, 17:00 (GB1), 20:15 (às 19:00 é o GB Feminino)
+- qua 06:00, 14:00, 17:00 (GB1), 20:15 (às 19:00 é o No-Gi)
 - qui 09:00 (GB1), 12:00, 19:15, 20:15
 - sex 06:00, 16:30, 19:15
 - sáb 10:00, 11:00 (treino livre)
+
+**Fim de ano, informado pelo dono em 28/12/2026:** 28 a 30/12 com aula normal, 31/12 só de manhã, 01/01 fechado e grade
+normal de volta no dia útil seguinte, segunda, 04/01. Horários de 31/12 e treino no sábado, 02/01, a confirmar.
+O WhatsApp tem atendimento 24 horas. A franquia não precisa aprovar as peças.
 
 Ao passar horário para alguém, pedir sempre que confirme pelo WhatsApp antes de vir: a grade pode mudar.
 
