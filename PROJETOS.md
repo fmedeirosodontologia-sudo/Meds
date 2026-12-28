@@ -38,6 +38,7 @@ não divulgado.
 
 ## Falta
 
+- **Site:** troca de fotos e vídeos em preparo com o `designer-pagina`. Publicar só depois da aprovação do dono.
 - **Concorrentes:** as fontes foram vistas só no resultado de busca, sem abrir as páginas. Confirmar grade, turma
   infantil, turma feminina e avaliações antes de usar em qualquer peça. O relatório ficou só na conversa.
 - **Site:** o formulário abre marcado em "GB1" e "Fim da tarde", então pai ou mãe pode enviar a turma errada sem
@@ -46,7 +47,7 @@ não divulgado.
 
 ## O que ainda não sabemos
 
-- Se o instrutor Thiago também dá a turma Mini Campeões (o site só cita Pequenos Campeões 1 e 2).
+- Quem é o instrutor de cada turma infantil, e se o nome pode aparecer no site.
 - Quantas conversas e aulas experimentais acontecem hoje.
 - Se a turma de adultos das 7h, anunciada em dezembro, continua na grade: ela não está no site.
 - Se quem faltou à aula experimental pode remarcar.

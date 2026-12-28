@@ -121,7 +121,7 @@ divergirem, vale o site no ar, e o Diretor corrige aqui. Exceção: o que o dono
 - **Oferta de entrada:** aula experimental gratuita, sem compromisso, agendada pelo WhatsApp.
 - **WhatsApp:** (21) 98628-2251. **Instagram:** @graciebarra.itaguai
 - **Endereço:** Av. Deputado Octávio Cabral, 840, Loja 01, Centro, Itaguaí, RJ. Em frente à Smart Fit.
-- **Instrutor das turmas infantis:** Thiago Marangoni.
+- **Instrutor das turmas infantis:** a confirmar com o dono. Até lá, ninguém escreve nome de instrutor em peça nova.
 
 | Turma | Para quem | Horários |
 |---|---|---|
@@ -176,6 +176,8 @@ de anúncio, resultados de alunos além do que está no site.
 - Títulos em Archivo, texto em Source Sans 3, ambas em `assets/fonts/`.
 - Logo em `assets/img/logo-gb-itaguai.png` (fundo claro) e `logo-gb-itaguai-claro.png` (fundo escuro).
 - Só fotos e vídeos oficiais, em `assets/img/fotos/` e `assets/video/`, ou enviados pelo dono.
+- **Fora de uso, por decisão do dono em 28/12/2026:** as fotos `treino-passagem`, `aula-tecnica`, `professor-kid`,
+  `kids-ombros`, `kids-pequenos` e `equipe-completa`, e os vídeos `hero-treino` e `professor-thiago`. Não usar em peça nenhuma.
 - Não gerar nem alterar por IA o rosto, o corpo ou as ações de alunos, instrutores ou crianças.
 - Foto ou vídeo novo com criança só entra depois de o dono confirmar que há autorização dos responsáveis.
 
