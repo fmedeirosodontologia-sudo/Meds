@@ -9,7 +9,7 @@ não divulgado.
 | Trabalho | Estado | Próximo passo |
 |---|---|---|
 | Equipe de 12 especialistas | Pronta. O `direct`, novo, ainda não está na branch principal | Dono autoriza levar para a principal |
-| Escritório virtual ART BARRA GROUP | No ar, privado, ligado aos avisos da equipe | Dono abre e diz o que quer mudar |
+| Escritório virtual GESTÃO GB ITAGUAÍ | No ar, privado, ligado aos avisos da equipe | Dono abre e diz o que quer mudar |
 | Calendário do Instagram, primeira quinzena de janeiro | Rascunho entregue ao dono fora do repositório | Dono aprova e responde as pendências |
 | Plano de aulas experimentais | Aprovado em 27/12/2026, em produção | Dono aprova os textos e responde as pendências |
 | Retomada de contatos do direct | Pronta e testada com conversas fictícias | Dono envia a exportação de mensagens do Instagram |
