@@ -21,7 +21,7 @@ não divulgado.
 ## Pronto
 
 - **Arte da programação de Ano Novo:** três opções de feed entregues ao dono na conversa, em 28/12/2026, fora do repositório.
-  Falta o stories, se ele quiser.
+  Encerrado: o dono usa a arte só nos grupos, sem post no Instagram.
 - **Escritório virtual:** prédio em pixel art em `ferramentas/escritorio/index.html`. Mostra o que cada especialista avisa,
   conforme a regra no `CLAUDE.md`. Aviso testado com o `ti`, falta ver os outros 11 em uso.
 - **Planilha de controle:** entregue ao dono fora do repositório, porque vai receber dado de pessoas.
