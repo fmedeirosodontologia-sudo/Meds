@@ -9,7 +9,7 @@ não divulgado.
 | Trabalho | Estado | Próximo passo |
 |---|---|---|
 | Equipe de 12 especialistas | Pronta. O `direct`, novo, ainda não está na branch principal | Dono autoriza levar para a principal |
-| Escritório virtual GESTÃO GB ITAGUAÍ | No ar, privado. Agora é um prédio com dois andares, GB Itaguaí e Art Barra | Dono diz o que quer mudar |
+| Escritório virtual GESTÃO GB ITAGUAÍ | No ar, privado. Prédio com dois andares, GB Itaguaí e Art Barra. Decorado para o Natal até 06/01, sai sozinho | Dono diz o que quer mudar |
 | Primeiro trabalho da Art Barra | Peças prontas e entregues ao dono, fora do repositório. Nada publicado | Dono aprova peça por peça |
 | Peças de fim de ano | Prontas e entregues ao dono, fora do repositório. Nada postado | Dono aprova peça por peça |
 | Calendário do Instagram, primeira quinzena de janeiro | Rascunho entregue ao dono fora do repositório | Dono aprova e responde as pendências |

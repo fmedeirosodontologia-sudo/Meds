@@ -311,6 +311,8 @@ canvas.retrato{display:block;width:48px;height:44px;image-rendering:pixelated}
         </div>
         <p id="ficha-andar" hidden></p>
         <p class="funcao" id="ficha-funcao"></p>
+        <h3 id="ficha-titulo-presente" hidden>Presente de Natal</h3>
+        <p id="ficha-presente" hidden></p>
         <h3 id="ficha-titulo-tarefa"></h3>
         <p id="ficha-tarefa"></p>
         <h3 id="ficha-titulo-passos">Últimos passos</h3>
@@ -407,6 +409,37 @@ const EQUIPE = [
     roupa: "camiseta", cores: ["#4d5668", "#383f4f", "#8b96ab"], calca: ["#7b6a50", "#5d4f3a"], sapato: "#2c2f3a" }
 ];
 const POR_ID = new Map(EQUIPE.map(a => [a.id, a]));
+
+/* Natal: de 1º de dezembro a 6 de janeiro o prédio ganha árvore, luzes, gorros e um
+   presente na mesa de cada um. Depois disso tudo volta ao normal sozinho. */
+const NATAL = (d => d.getMonth() === 11 || (d.getMonth() === 0 && d.getDate() <= 6))(new Date());
+const PRESENTES = {
+  "diretor": "Caneta tinteiro, para anotar só o que você aprovou.",
+  "espiao": "Binóculo novo, que enxerga bem mais longe.",
+  "estrategista": "Tabuleiro de xadrez de bolso.",
+  "copywriter": "Caderno de capa dura, com todas as páginas em branco.",
+  "editor-video": "Claquete de madeira, para começar do jeito certo.",
+  "motion-designer": "Luminária de lava, que nunca para de se mexer.",
+  "designer-pagina": "Caixa de lápis de cor com 72 tons.",
+  "designer-carrossel": "Miniatura de carrossel que toca música.",
+  "social-midia": "Tripé de celular, para gravar sem tremer.",
+  "gestor-trafego": "Semáforo de mesa, que só abre quando você aprova.",
+  "comercial": "Caixa de bombons, para dividir com quem chega.",
+  "direct": "Caixa de correio vermelha, para nenhuma mensagem se perder.",
+  "ti": "Teclado mecânico, daqueles bem barulhentos."
+};
+const GORRO = [
+  "........rrrrrr..........",
+  "......rrllrrrrrr........",
+  ".....rllrrrrrrrrrr......",
+  "....rrlrrrrrrrrrrrr.....",
+  "....rlrrrrrrrrRRrrrr....",
+  "...rrlrrrrrrrrrRRRrr....",
+  "...rlrrrrrrrrrrrRwwww...",
+  "...rrrrrrrrrrrrrRwwwww..",
+  "..wwwwwwwwwwwwwwwwwwww..",
+  "..wwwwwwwwwwwwwwwwwwW...",
+  "..WWWWWWWWWWWWWWWW......"];
 
 /* No andar da Art Barra é a mesma equipe, com outra roupa: creme, dourado, grafite
    e um crachá. Cabelo, rosto e jeito continuam iguais. */
@@ -778,7 +811,14 @@ const quadroBoneco = (a, costas, perna, pose, q, pisca) => {
   const [cab, cabS, cabL] = a.tons;
   const [r1, r2, r3] = a.cores;
   const [c1, c2] = a.calca;
-  const base = CABELOS[a.cabelo], estilo = a.acessorio && base.r ? { ...base, r: a.acessorio } : base;
+  const base = CABELOS[a.cabelo];
+  let estilo = a.acessorio && base.r ? { ...base, r: a.acessorio } : base;
+  if (NATAL) {
+    if (a.cabelo === "chapeu") estilo = { ...estilo, r: [...estilo.r.slice(0, 3), "#d0382b"] };
+    else if (a.cabelo === "gorro") estilo = { ...estilo, r: ["#d0382b", "#f7f3ec", "#ef6a58", "#b02a20"] };
+    else if (a.cabelo === "bone") estilo = { ...estilo, r: ["#d0382b", "#a52a20", "#ef6a58", "#f7f3ec"] };
+    else estilo = { ...estilo, f: base.f.map((l, i) => base.y + i < 12 ? "" : l) };      /* o cabelo de cima fica dentro do gorro */
+  }
   const anda = perna === "anda", senta = perna === "senta";
   const salto = anda && (q === 1 || q === 3) ? -1 : 0;
   const dy = salto + (senta ? 2 : 0);
@@ -1051,6 +1091,11 @@ const quadroBoneco = (a, costas, perna, pose, q, pisca) => {
     }
   }
 
+  if (NATAL) {
+    if (!base.r) pintarMapa(p, GORRO, 6, 4 + dy, { r: "#d0382b", R: "#a52a20", l: "#ef6a58", w: "#fffdf6", W: "#d9d4c8" });
+    else if (a.cabelo === "gorro") { R(14, 4, 4, 4, "#fffdf6"); R(15, 7, 3, 1, "#d9d4c8"); }
+  }
+
   /* objetos na frente do rosto */
   if (!costas) {
     if (pose === "binoculo") {
@@ -1270,6 +1315,59 @@ const monitor = (p, x0, x1, y, z1 = 34) => {
 /* notebook visto por trás, de quem trabalha virado para nós */
 const notebook = (p, x0, x1) => { p.caixa(x0, 0.2, 14, x1, 0.52, 15, CLARO); p.caixa(x0, 0.52, 15, x1, 0.58, 24, CLARO); p.ponto((x0 + x1) / 2, 0.58, 20, "#8492b0", 2, 2); };
 
+/* embrulho com fita e laço; [topo, frente, lado] do papel e a cor da fita */
+const PAPEIS = [[["#ef6a58", "#d0382b", "#a52a20"], "#ffe08a"], [["#4f79d6", "#2f55b5", "#223f8c"], "#fffdf6"], [["#58b878", "#2f8f55", "#226c40"], "#f2594a"], [["#fffdf6", "#e9e4d8", "#cfc8b8"], "#d0382b"], [["#f6cf6a", "#deac35", "#b58722"], "#2f55b5"]];
+const embrulho = (p, x, y, z, l, h, n) => {
+  const [c, f] = PAPEIS[n % PAPEIS.length], m = l / 2, e = Math.max(0.05, l * 0.13);
+  p.caixa(x, y, z, x + l, y + l, z + h, c);
+  p.faceE(x + m - e, x + m + e, y + l, z, z + h, f); p.faceD(y + m - e, y + m + e, x + l, z, z + h, f);
+  p.piso(x + m - e, y, x + m + e, y + l, z + h, f); p.piso(x, y + m - e, x + l, y + m + e, z + h, f);
+  const q = p.em(x + m, y + m, z + h).map(Math.round);
+  p.ret(q[0] - 4, q[1] - 4, 3, 3, f); p.ret(q[0] + 1, q[1] - 4, 3, 3, f); p.ret(q[0] - 1, q[1] - 3, 2, 3, f); p.ret(q[0] - 3, q[1] - 3, 1, 1, c[2]); p.ret(q[0] + 2, q[1] - 3, 1, 1, c[2]);
+};
+/* pinheiro de Natal em quatro saias, com bolas e estrela */
+const LUZES_DA_ARVORE = [[-12, -15], [-4, -13], [6, -16], [13, -13], [-8, -24], [2, -23], [9, -27], [-5, -34], [5, -36], [-2, -43], [3, -47]];
+const pinheiro = (p, x, y, bolas) => {
+  const [a, b] = p.em(x, y).map(Math.round);
+  p.elipse(a, b - 1, 8, 3, "#7a2a1f"); p.ret(a - 7, b - 9, 14, 8, "#b5402f"); p.ret(a + 3, b - 9, 4, 8, "#8f2f22"); p.ret(a - 8, b - 10, 16, 2, "#e0b04e"); p.ret(a - 2, b - 13, 4, 4, "#6d4429");
+  for (const [base, alto, l0, l1] of [[-11, 18, 5, 19], [-23, 16, 4, 15], [-34, 14, 3, 11], [-44, 12, 1, 7]]) {
+    for (let i = 0; i < alto; i++) {
+      const l = Math.round(l1 + (l0 - l1) * i / (alto - 1)), yy = b + base - i;
+      p.ret(a - l, yy, l * 2, 1, "#2f8a4c"); p.ret(a + Math.round(l * 0.35), yy, l - Math.round(l * 0.35), 1, "#226c3b");
+      if (i > 2 && i % 4 === 1) p.ret(a - l + 2, yy, Math.max(2, Math.round(l * 0.5)), 1, "#58b46c");
+    }
+    for (let k = -l1; k < l1; k += 4) p.ret(a + k, b + base + 1, 2, 1, k > l1 * 0.35 ? "#226c3b" : "#2f8a4c");
+    p.ret(a - l1 + 1, b + base, l1 * 2 - 2, 1, "#1b5a30");
+  }
+  [[-14, -13], [0, -17], [10, -20], [-9, -26], [5, -28], [-4, -37], [6, -39], [0, -49]].forEach(([dx, dy], i) => { p.ret(a + dx, b + dy, 3, 3, bolas[i % bolas.length]); p.ret(a + dx, b + dy, 1, 1, "#ffffff"); });
+  p.ret(a - 1, b - 62, 2, 8, "#ffd75e"); p.ret(a - 4, b - 59, 8, 2, "#ffd75e"); p.ret(a - 2, b - 60, 4, 4, "#fff0a8");
+};
+const piscaDaArvore = (p, t, x, y, cores) => {
+  const [a, b] = p.em(x, y).map(Math.round), k = Math.floor(t / 520);
+  LUZES_DA_ARVORE.forEach(([dx, dy], i) => { if ((i + k) % 3) p.ret(a + dx, b + dy, 2, 2, cores[(i * 2 + 1) % cores.length]); });
+  if (k % 4 === 0) { p.ret(a - 6, b - 58, 2, 1, "#fff7cf"); p.ret(a + 4, b - 58, 2, 1, "#fff7cf"); p.ret(a, b - 65, 1, 2, "#fff7cf"); }
+};
+const cantoDeNatal = s => {
+  const art = s.id === "art", bolas = art ? ["#dcc592", "#fbf9f3", "#d9917a"] : ["#d0382b", "#4f79d6", "#ffd75e"], luzes = art ? ["#fff3c4", "#ffe08a"] : ["#ff7a66", "#ffe27a", "#9fd0ff", "#ffffff"];
+  return [
+    { cru: true, caixa: [19.05, 10.75, 19.85, 11.55], ladrilhos: [[19, 11]], fixo: p => pinheiro(p, 19.45, 11.15, bolas), vivo: (p, t) => piscaDaArvore(p, t, 19.45, 11.15, luzes) },
+    { cru: true, caixa: [18.3, 11.85, 19.92, 12.85], ladrilhos: [[18, 12], [19, 12]], fixo: p => {
+      embrulho(p, 19.32, 11.85, 0, 0.5, 11, 1); embrulho(p, 18.62, 11.95, 0, 0.42, 7, 2); embrulho(p, 19.4, 12.42, 0, 0.36, 6, 4); embrulho(p, 18.95, 12.38, 0, 0.4, 9, 0); embrulho(p, 18.4, 12.45, 0, 0.32, 5, 3); } }
+  ];
+};
+/* cordão de luzes no guarda-corpo do prédio */
+const cordaoDeLuzes = (ctx, t, cores) => {
+  const p = new Pincel(ctx), k = Math.floor(t / 640);
+  for (const [n, em] of [[LX, (u, z) => p.em(u, LY, z)], [LY, (u, z) => p.em(LX, u, z)]]) for (let i = 0; i <= n * 4; i++) {
+    const u = i / 4, q = em(u, 11 - 5 * Math.sin((u / 2.5 % 1) * Math.PI)).map(Math.round);
+    p.ret(q[0] - 2, q[1], 4, 1, "#2b5a3a");
+    if (i % 3 === 1) {
+      const v = i / 3 | 0, acesa = (v + k) % 4;
+      p.ret(q[0] - 3, q[1], 6, 6, "#1d3326"); p.ret(q[0] - 2, q[1] + 1, 4, 4, acesa ? cores[v % cores.length] : "#7d7a68"); if (acesa) p.ret(q[0] - 2, q[1] + 1, 2, 1, "#ffffff");
+    }
+  }
+};
+
 /* Direções: 0 desce à direita, 1 desce à esquerda, 2 sobe à esquerda, 3 sobe à direita. */
 const PASSO = [[1, 0], [0, 1], [-1, 0], [0, -1]];
 
@@ -1443,7 +1541,7 @@ const moveisBase = s => [
       /* luminária de mesa, computador e papéis */
       const q = p.em(2.35, 1.25, 16).map(Math.round); p.ret(q[0] - 3, q[1] - 2, 7, 2, "#c9963a"); p.ret(q[0], q[1] - 10, 1, 9, "#c9963a"); p.ret(q[0] - 4, q[1] - 15, 9, 3, "#2f7d4f"); p.ret(q[0] - 3, q[1] - 17, 7, 2, "#3b9a63"); p.ret(q[0] - 3, q[1] - 12, 7, 1, "#fff3b0");
       p.caixa(2.3, 3.35, 16, 2.62, 3.85, 17, CLARO); p.caixa(2.62, 3.35, 17, 2.68, 3.85, 26, CLARO); p.faceD(3.56, 3.66, 2.68, 20, 22, "#8492b0");
-      caneca(p, 2.75, 1.75, 16, "#4f79d6"); },
+      caneca(p, 2.75, 1.75, 16, "#4f79d6"); if (NATAL) embrulho(p, 2.5, 2.96, 16, 0.36, 7, 0); },
     vivo: (p, t, uso) => {
       if (uso === "confere") return;
       p.piso(2.3, 2.3, 2.84, 2.9, 16.5, CONTORNO); p.piso(2.34, 2.34, 2.8, 2.86, 17, "#c98d4a"); p.piso(2.39, 2.4, 2.75, 2.8, 17, "#fffdf4");
@@ -1559,7 +1657,7 @@ const moveisBase = s => [
   { caixa: [18.3, 8.2, 18.95, 8.85], ladrilhos: [[18, 8]], fixo: p => {
       const q = p.em(18.62, 8.52).map(Math.round); p.elipse(q[0], q[1], 7, 3, "#4d5870"); p.ret(q[0] - 1, q[1] - 20, 3, 20, "#8b96ab"); p.elipse(q[0], q[1] - 19, 12, 5, "#aebad3"); p.elipse(q[0], q[1] - 21, 12, 5, "#f7f9fd");
       p.ret(q[0] - 5, q[1] - 25, 4, 4, "#ffffff"); p.ret(q[0] - 5, q[1] - 25, 4, 1, "#6b4028"); p.ret(q[0] + 3, q[1] - 23, 4, 4, "#f0c04a"); p.ret(q[0] + 3, q[1] - 23, 4, 1, "#6b4028"); } },
-  { caixa: [19.1, 10.8, 19.8, 11.5], ladrilhos: [[19, 11]], fixo: p => vaso(p, 19.45, 11.15) }
+  ...(NATAL ? cantoDeNatal(s) : [{ caixa: [19.1, 10.8, 19.8, 11.5], ladrilhos: [[19, 11]], fixo: p => vaso(p, 19.45, 11.15) }])
 ];
 const luminaria = (p, x, y) => {
   const q = p.em(x, y).map(Math.round);
@@ -1571,6 +1669,7 @@ const luminaria = (p, x, y) => {
 /* mesas das ilhas, com cadeira e posto de cada um */
 const porMesas = (s, lugares, cadeiras, balcao) => Object.entries(MESAS).forEach(([id, m], i) => {
   const [x, y] = lugares ? lugares[id] : m.em, a = m.lado === "a", px = x + (a ? 1.5 : 0.65), py = y + (a ? -0.42 : 1.42), [cor, corS] = cadeiras ? cadeiras[i % cadeiras.length] : m.cadeira;
+  const presente = NATAL, naMesa = !a || !!(balcao && balcao.includes(id));
   s.postos[id] = { lugar: [Math.floor(px), Math.floor(py)], ajuste: [px, py], olhar: a ? 1 : 3, senta: true, faz: m.faz, confere: m.confere };
   s.moveis.push({ caixa: [x + 0.02, y + 0.02, x + 1.98, y + 0.98], ladrilhos: [[x, y], [x + 1, y]], desloca: [x, y], dono: id,
     fixo: p => {
@@ -1578,7 +1677,10 @@ const porMesas = (s, lugares, cadeiras, balcao) => Object.entries(MESAS).forEach
       if (balcao && balcao.includes(id)) frenteDeBalcao(p);
       if (!a) { p.caixa(1.3, 0.15, 0, 1.85, 0.88, 11, CLARO); p.faceE(1.36, 1.79, 0.88, 6.4, 7, "#8b96ab"); p.faceE(1.36, 1.79, 0.88, 3, 3.6, "#8b96ab"); }
       m.fixo(p);
+      if (presente && naMesa) embrulho(p, a ? 0.06 : 1.5, a ? 0.58 : 0.52, 14, 0.36, 7, i);
     }, vivo: m.vivo });
+  /* quem senta atrás dos monitores recebe o presente ao lado da cadeira, para dar para ver */
+  if (presente && !naMesa) s.moveis.push({ caixa: [x + 1.56, y - 1.06, x + 1.94, y - 0.7], fixo: p => embrulho(p, x + 1.57, y - 1.05, 0, 0.36, 9, i) });
   s.moveis.push({ caixa: [px - 0.3, py - 0.3, px + 0.3, py + 0.3], prior: -1, fixo: p => {
     const q = p.em(px, py).map(Math.round);
     p.ret(q[0] - 6, q[1] - 1, 12, 2, "#363f54"); p.ret(q[0] - 1, q[1] - 3, 2, 6, "#363f54"); p.ret(q[0] - 1, q[1] - 7, 2, 6, "#5a6780");
@@ -1854,6 +1956,8 @@ const LAZER_ART = [
   { tipo: "papo", lugar: [17, 8], ajuste: [17.75, 8.45], olhar: 0, pose: "xicara" },
   { tipo: "papo", lugar: [19, 8], ajuste: [19.38, 8.72], olhar: 2, pose: "conversa" }
 ];
+
+if (NATAL) for (const lista of [LAZER_GB, LAZER_ART]) lista.push({ tipo: "arvore", lugar: [18, 11], ajuste: [18.1, 11.4], olhar: 0, pose: "solto" });
 
 /* --------------------------------------------------------------------------
    Os dois andares. Cada um tem a sua equipe, os seus móveis e o seu estado.
@@ -2352,6 +2456,7 @@ const gestoLazer = (b, t) => {
   const v = b.s.lazer[b.vaga];
   if (v.tipo === "sinuca") return b === b.s.sinuca.quem || (parado && b === naVaga(b.s, "sinuca")[0]) ? ["taco", Math.floor(t / 420) % 2] : ["tacoPe", 0];
   if (parado) return [v.pose, 0];
+  if (v.tipo === "arvore") return t % 9000 < 1800 ? ["festa", Math.floor(t / 160) % 2] : ["solto", 0];
   if (v.tipo === "fliper" || v.tipo === "pinball") return ["digita", Math.floor(t / 170 + Math.sin(t / 900)) & 1];
   if (v.pose === "controle") return ["controle", Math.floor(t / 210) % 2];
   if (v.pose === "conversa" && naVaga(b.s, v.tipo).some(o => o !== b && chegou(o))) return ["conversa", t % 5200 < 3200 ? Math.floor(t / 380) % 2 : 0];
@@ -2566,7 +2671,7 @@ const desenhar = agora => {
   const w = modo.predio ? PLX : LARGURA, h = modo.predio ? PLA : ALTURA, inteiro = Number.isInteger(cam.k);
   if (cena.width !== w || cena.height !== h) { cena.width = w; cena.height = h; }
   if (modo.predio) {
-    const noLugar = (s, corrimao) => { cc.save(); cc.translate(s.dx, s.dy); desenharAndar(cc, s, agora); cc.drawImage(corrimao, 0, 0); cc.restore(); };
+    const noLugar = (s, corrimao) => { cc.save(); cc.translate(s.dx, s.dy); desenharAndar(cc, s, agora); cc.drawImage(corrimao, 0, 0); if (NATAL) cordaoDeLuzes(cc, parado ? 0 : agora, s === ART ? ["#ffe9a8", "#fff7dc"] : ["#ff6a58", "#ffd75e", "#7fe0a0", "#8fc4ff"]); cc.restore(); };
     cc.clearRect(0, 0, w, h);
     cc.drawImage(terreo, 0, 0); pintarElevador(cc, agora); noLugar(GB, corrimaoGB);
     cc.drawImage(cobertura, 0, 0); noLugar(ART, corrimaoArt);
@@ -2880,7 +2985,7 @@ $("centro").addEventListener("click", centralizar);
 const pintarRetrato = (tela, a) => {
   const c = tela.getContext("2d");
   c.clearRect(0, 0, 24, 22);
-  c.drawImage(quadroBoneco(a, false, "pe", "solto", 0, false), 4 + FOLGA, a.cabelo === "coque" ? 3 : 7, 24, 22, 0, 0, 24, 22);
+  c.drawImage(quadroBoneco(a, false, "pe", "solto", 0, false), 4 + FOLGA, NATAL || a.cabelo === "coque" ? 3 : 7, 24, 22, 0, 0, 24, 22);
 };
 const retrato = a => { const c = el("canvas", "retrato"); c.width = 24; c.height = 22; c.setAttribute("aria-hidden", "true"); pintarRetrato(c, a); return c; };
 
@@ -3010,6 +3115,8 @@ const mostrarFicha = () => {
   colocar($("ficha-nome"), a.nome); colocar($("ficha-funcao"), a.funcao);
   colocar($("ficha-estado"), s.tipo === "semsinal" ? "Sem sinal há " + duracao(s.min) : ROTULO[s.tipo]);
   $("ficha-estado").className = "estado" + (s.tipo === "esperando" || s.tipo === "problema" ? " chama" : "");
+  $("ficha-titulo-presente").hidden = $("ficha-presente").hidden = !NATAL;
+  if (NATAL) colocar($("ficha-presente"), PRESENTES[a.id]);
   const t = s.ev || p.pronta;
   $("ficha-titulo-tarefa").hidden = $("ficha-tarefa").hidden = false;
   colocar($("ficha-titulo-tarefa"), s.ev ? "Tarefa atual" : p.pronta ? "Última tarefa terminada" : "Tarefa atual");
@@ -3055,7 +3162,7 @@ const mostrarAbas = () => {
 const descreverTela = () => {
   const salas = "dois consultórios, " + ART.placas.join(" e ");
   tela.setAttribute("aria-label", (modo.predio ? "Prédio em pixel art com dois andares. No primeiro, " + GB.titulo + ". No segundo, " + ART.titulo + ", com " + salas + "."
-    : modo.id === "art" ? "Andar da Art Barra em pixel art, com mesas de trabalho, " + salas + ", e área de lazer." : "Escritório da equipe em pixel art, com mesas de trabalho e área de lazer.") + " A mesma informação está nas listas desta página.");
+    : modo.id === "art" ? "Andar da Art Barra em pixel art, com mesas de trabalho, " + salas + ", e área de lazer." : "Escritório da equipe em pixel art, com mesas de trabalho e área de lazer.") + (NATAL ? " Está decorado para o Natal, com árvore, luzes e um presente para cada pessoa." : "") + " A mesma informação está nas listas desta página.");
 };
 const vestirAba = () => {
   document.documentElement.dataset.andar = modo.id;
