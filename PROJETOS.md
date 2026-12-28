@@ -1,6 +1,6 @@
 # Projetos
 
-Mantido pelo Diretor. Última atualização: 27/12/2026.
+Mantido pelo Diretor. Última atualização: 28/12/2026.
 Este repositório é público: aqui entra só o estado de cada trabalho, sem dado de cliente, verba ou preço
 não divulgado.
 
@@ -9,6 +9,8 @@ não divulgado.
 | Trabalho | Estado | Próximo passo |
 |---|---|---|
 | Equipe de 12 especialistas | Pronta. O `direct`, novo, ainda não está na branch principal | Dono autoriza levar para a principal |
+| Escritório virtual ART BARRA GROUP | No ar, privado, ligado aos avisos da equipe | Dono abre e diz o que quer mudar |
+| Calendário do Instagram, primeira quinzena de janeiro | Rascunho entregue ao dono fora do repositório | Dono aprova e responde as pendências |
 | Plano de aulas experimentais | Aprovado em 27/12/2026, em produção | Dono aprova os textos e responde as pendências |
 | Retomada de contatos do direct | Pronta e testada com conversas fictícias | Dono envia a exportação de mensagens do Instagram |
 | Site gbitaguai.netlify.app | No ar, igual ao repositório | Dono decide se quer algum dos ajustes sugeridos |
@@ -16,6 +18,8 @@ não divulgado.
 
 ## Pronto
 
+- **Escritório virtual:** sala em pixel art em `ferramentas/escritorio/index.html`. Mostra o que cada especialista avisa,
+  conforme a regra no `CLAUDE.md`. Aviso testado com o `ti`, falta ver os outros 11 em uso.
 - **Planilha de controle:** entregue ao dono fora do repositório, porque vai receber dado de pessoas.
 - **Leitor do direct:** `ferramentas/direct_sem_resposta.py`, só leitura. Falta testar com a exportação real.
 - **Equipe:** `CLAUDE.md` com as regras do Diretor e o fluxo, e os 12 especialistas em `.claude/agents/`.
