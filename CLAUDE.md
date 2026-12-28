@@ -121,7 +121,7 @@ divergirem, vale o site no ar, e o Diretor corrige aqui. Exceção: o que o dono
 - **Oferta de entrada:** aula experimental gratuita, sem compromisso, agendada pelo WhatsApp.
 - **WhatsApp:** (21) 98628-2251. **Instagram:** @graciebarra.itaguai
 - **Endereço:** Av. Deputado Octávio Cabral, 840, Loja 01, Centro, Itaguaí, RJ. Em frente à Smart Fit.
-- **Instrutor das turmas infantis:** a confirmar com o dono. Até lá, ninguém escreve nome de instrutor em peça nova.
+- **Nome de instrutor:** não colocar no site (decisão do dono em 28/12/2026). Em outra peça, só se ele pedir.
 
 | Turma | Para quem | Horários |
 |---|---|---|

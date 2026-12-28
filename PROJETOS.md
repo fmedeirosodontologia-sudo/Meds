@@ -47,7 +47,6 @@ não divulgado.
 
 ## O que ainda não sabemos
 
-- Quem é o instrutor de cada turma infantil, e se o nome pode aparecer no site.
 - Quantas conversas e aulas experimentais acontecem hoje.
 - Se a turma de adultos das 7h, anunciada em dezembro, continua na grade: ela não está no site.
 - Se quem faltou à aula experimental pode remarcar.
