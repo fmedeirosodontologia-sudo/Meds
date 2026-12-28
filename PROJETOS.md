@@ -29,7 +29,7 @@ não divulgado.
 - **Equipe:** `CLAUDE.md` com as regras do Diretor e o fluxo, e os 12 especialistas em `.claude/agents/`.
 - **Sincronização:** em 27/12/2026 o código do site foi igualado à versão no ar, publicada em 30/09/2026.
 - **Site:** página única com turmas, horários, depoimento, mapa e agendamento da aula
-  experimental pelo WhatsApp.
+  experimental pelo WhatsApp. O vídeo do depoimento fica como está, por decisão do dono em 28/12/2026.
 
 ## Esperando aprovação do dono
 
@@ -38,7 +38,6 @@ não divulgado.
 
 ## Falta
 
-- **Site:** confirmar com o dono se o vídeo do depoimento fica como está.
 - **Página de indicações** (branch `claude/gracie-barra-referral-page-yomrf1`): a imagem de compartilhamento usa um arquivo
   que saiu do site. Trocar antes de publicar.
 - **Concorrentes:** as fontes foram vistas só no resultado de busca, sem abrir as páginas. Confirmar grade, turma
