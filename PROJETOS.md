@@ -15,7 +15,7 @@ não divulgado.
 | Calendário do Instagram, primeira quinzena de janeiro | Rascunho entregue ao dono fora do repositório | Dono aprova e responde as pendências |
 | Plano de aulas experimentais | Aprovado em 27/12/2026, em produção | Dono aprova os textos e responde as pendências |
 | Retomada de contatos do direct | Pausada pelo dono em 28/12/2026. A escola responde direto, uma pessoa por vez | Nenhum. Retomar só se o dono pedir |
-| Site gbitaguai.netlify.app | Correção da grade em preparo: sai o GB Feminino, entra o No-Gi na quarta às 19:00 | Dono aprova a publicação |
+| Site gbitaguai.netlify.app | No ar e igual ao repositório. Grade corrigida e publicada em 28/12/2026 | Dono decide se quer os ajustes sugeridos |
 | Estudo de concorrentes em Itaguaí | Primeira versão entregue, ainda preliminar | Dono envia prints do Google Maps e do Instagram |
 
 ## Pronto
@@ -25,7 +25,7 @@ não divulgado.
 - **Planilha de controle:** entregue ao dono fora do repositório, porque vai receber dado de pessoas.
 - **Leitor do direct:** `ferramentas/direct_sem_resposta.py`, só leitura. Guardado, sem uso por enquanto.
 - **Equipe:** `CLAUDE.md` com as regras do Diretor e o fluxo, e os 12 especialistas em `.claude/agents/`.
-- **Sincronização:** em 27/12/2026 o código do site foi igualado à versão no ar, publicada em 30/09/2026.
+- **Publicação:** em 28/12/2026 foi ao ar, com aprovação do dono, a grade sem GB Feminino e com No-Gi na quarta às 19:00.
 - **Site:** página única com turmas, horários, instrutor, depoimento, mapa e agendamento da aula
   experimental pelo WhatsApp.
 

@@ -108,8 +108,8 @@ mas a regra de aprovação antes de publicar vale sempre.
 
 ## Fatos da marca
 
-Fonte: o site no ar, https://gbitaguai.netlify.app, lido em 27/12/2026. Se o site no ar e este bloco
-divergirem, vale o site no ar, e o Diretor corrige aqui. Exceção: o que o dono informou depois, marcado abaixo. O repositório foi igualado ao site no ar em 27/12/2026.
+Fonte: o site no ar, https://gbitaguai.netlify.app, lido em 28/12/2026. Se o site no ar e este bloco
+divergirem, vale o site no ar, e o Diretor corrige aqui. Exceção: o que o dono informou depois, marcado abaixo. O repositório está igual ao site no ar desde a publicação de 28/12/2026.
 
 - **Negócio:** Gracie Barra Itaguaí, escola oficial de Jiu-Jitsu e defesa pessoal.
 - **Oferta de entrada:** aula experimental gratuita, sem compromisso, agendada pelo WhatsApp.
@@ -127,7 +127,7 @@ divergirem, vale o site no ar, e o Diretor corrige aqui. Exceção: o que o dono
 
 **Mudança informada pelo dono em 28/12/2026:** não existe mais a turma GB Feminino (GBF). As turmas são mistas e
 as mulheres treinam em todas. Na quarta às 19:00 entrou o No-Gi, sem kimono. Ninguém oferece mais turma, horário
-ou aula só para mulheres. O site no ar ainda mostra o GBF até o dono aprovar a publicação da correção.
+ou aula só para mulheres. O site no ar já foi corrigido, em 28/12/2026.
 Não sabemos se quem nunca treinou pode começar pelo No-Gi, nem que roupa usar: não escrever.
 
 Turmas juntas: ter e qui 08:00, Mini Campeões com Pequenos Campeões (3 a 9 anos). Sex 18:15, Pequenos
