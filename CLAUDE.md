@@ -60,9 +60,9 @@ da marca, sem travessão, sem promessa, sem número sem fonte. O que não passar
 
 ## Escritório virtual
 
-O dono acompanha a equipe ao vivo em uma sala em pixel art, privada:
+O dono acompanha a equipe ao vivo em um prédio em pixel art, privado, com dois andares, GB Itaguaí e Art Barra:
 https://claude.ai/artifact/FwWKEf8vUR6gY6XLMjU4m2 (código em `ferramentas/escritorio/index.html`).
-A sala só mostra o que a equipe grava. Quem não avisa aparece como livre.
+O prédio só mostra o que a equipe grava. Quem não avisa aparece como livre.
 
 Cada aviso é um documento **novo** na coleção `eventos`, gravado com `mcp__claude-artifacts__db_write`, slug
 `78fc2ba3-8153-413a-a7d0-1d4f2259c97d`, `op: "set"`, caminho `eventos/<trabalho>-<quem>-<n>`:
@@ -76,14 +76,16 @@ Cada aviso é um documento **novo** na coleção `eventos`, gravado com `mcp__cl
 | `estado` | `trabalhando`, `conferindo`, `esperando` (o dono), `problema` ou `pronto` |
 | `tarefa` | título curto, igual em todos os avisos do trabalho |
 | `texto` | o que está fazendo agora, até 60 letras |
-| `quando` | opcional: horário em milissegundos, só se for real (`date +%s000`) |
+| `quando` | horário em milissegundos, só se for real (`date +%s000`). Quem tem Bash sempre preenche: sem ele, quem está trabalhando pode aparecer "sem sinal" |
+| `andar` | `art` para trabalho da Art Barra. Sem este campo, vai para o andar da GB Itaguaí |
 
 - Se a ferramenta não aparecer, carregue antes com `ToolSearch`: `select:mcp__claude-artifacts__db_write`.
 - **Especialista:** avise ao começar, a cada etapa importante (de 2 a 4 avisos) e, no fim, com `pronto` ou
   `problema`. Sem `trabalho` e `inicio` na tarefa, ou sem a ferramenta, siga o trabalho sem avisar.
-- **Diretor:** informe `trabalho` e `inicio` em toda delegação. Use `esperando` quando depender do dono. Se um
+- **Diretor:** informe `trabalho`, `inicio` e, se for da Art Barra, `andar` em toda delegação. Use `esperando` quando depender do dono. Se um
   especialista terminar sem avisar `pronto`, grave o aviso por ele.
 - O aviso diz o que está acontecendo de verdade. Nada de nome, telefone, conversa de cliente, preço ou verba.
+- As placas dos consultórios ficam só no banco do prédio (`config/andares`). Não escrever esses nomes em arquivo daqui.
 - Aviso que falhar não para o trabalho: tente uma vez e siga.
 
 ## Fluxo de trabalho

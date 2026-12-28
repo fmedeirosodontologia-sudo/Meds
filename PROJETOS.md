@@ -9,7 +9,7 @@ não divulgado.
 | Trabalho | Estado | Próximo passo |
 |---|---|---|
 | Equipe de 12 especialistas | Pronta. O `direct`, novo, ainda não está na branch principal | Dono autoriza levar para a principal |
-| Escritório virtual GESTÃO GB ITAGUAÍ | No ar, privado, ligado aos avisos da equipe. Segundo andar em construção | Diretor confere o segundo andar e atualiza |
+| Escritório virtual GESTÃO GB ITAGUAÍ | No ar, privado. Agora é um prédio com dois andares, GB Itaguaí e Art Barra | Dono diz o que quer mudar e o primeiro trabalho da Art Barra |
 | Peças de fim de ano | Em produção, fora do repositório | Dono aprova peça por peça |
 | Calendário do Instagram, primeira quinzena de janeiro | Rascunho entregue ao dono fora do repositório | Dono aprova e responde as pendências |
 | Plano de aulas experimentais | Aprovado em 27/12/2026, em produção | Dono aprova os textos e responde as pendências |
@@ -19,7 +19,7 @@ não divulgado.
 
 ## Pronto
 
-- **Escritório virtual:** sala em pixel art em `ferramentas/escritorio/index.html`. Mostra o que cada especialista avisa,
+- **Escritório virtual:** prédio em pixel art em `ferramentas/escritorio/index.html`. Mostra o que cada especialista avisa,
   conforme a regra no `CLAUDE.md`. Aviso testado com o `ti`, falta ver os outros 11 em uso.
 - **Planilha de controle:** entregue ao dono fora do repositório, porque vai receber dado de pessoas.
 - **Leitor do direct:** `ferramentas/direct_sem_resposta.py`, só leitura. Guardado, sem uso por enquanto.
