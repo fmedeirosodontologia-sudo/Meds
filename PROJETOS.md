@@ -1,6 +1,6 @@
 # Projetos
 
-Mantido pelo Diretor. Última atualização: 27/12/2026.
+Mantido pelo Diretor. Última atualização: 28/12/2026.
 Este repositório é público: aqui entra só o estado de cada trabalho, sem dado de cliente, verba ou preço
 não divulgado.
 
@@ -21,6 +21,7 @@ não divulgado.
 
 ## Esperando aprovação do dono
 
+- Arte de comunicado aos alunos (feed e stories), entregue na conversa.
 - Tornar o repositório privado no GitHub, para poder guardar planos e rascunhos aqui.
 
 ## Falta
