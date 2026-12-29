@@ -1,6 +1,6 @@
 # Projetos
 
-Mantido pelo Diretor. Última atualização: 28/12/2026.
+Mantido pelo Diretor. Última atualização: 29/12/2026.
 Este repositório é público: aqui entra só o estado de cada trabalho, sem dado de cliente, verba ou preço
 não divulgado.
 
@@ -10,7 +10,6 @@ não divulgado.
 |---|---|---|
 | Equipe de 12 especialistas | Pronta. O `direct`, novo, ainda não está na branch principal | Dono autoriza levar para a principal |
 | Escritório virtual GESTÃO GB ITAGUAÍ | No ar, privado, ligado aos avisos da equipe. Segundo andar interrompido no meio, em outra conversa | Retomar na conversa de origem |
-| Arte da semana de Ano Novo | Rascunho em stories e feed, fora do repositório | Dono aprova |
 | Outras peças de fim de ano | Interrompidas em outra conversa, fora do repositório | Retomar na conversa de origem |
 | Calendário do Instagram, primeira quinzena de janeiro | Rascunho entregue ao dono fora do repositório | Dono aprova e responde as pendências |
 | Plano de aulas experimentais | Aprovado em 27/12/2026, em produção | Dono aprova os textos e responde as pendências |
@@ -25,6 +24,8 @@ não divulgado.
 - **Planilha de controle:** entregue ao dono fora do repositório, porque vai receber dado de pessoas.
 - **Leitor do direct:** `ferramentas/direct_sem_resposta.py`, só leitura. Guardado, sem uso por enquanto.
 - **Equipe:** `CLAUDE.md` com as regras do Diretor e o fluxo, e os 12 especialistas em `.claude/agents/`.
+- **Arte da semana de Ano Novo:** aprovada e postada pelo dono. Stories, feed e versão editável em
+  `trabalhos/2026-12-28-arte-ano-novo/`.
 - **Publicação:** em 28/12/2026 foi ao ar, com aprovação do dono, a grade sem GB Feminino e com No-Gi na quarta às 19:00.
 - **Site:** página única com turmas, horários, instrutor, depoimento, mapa e agendamento da aula
   experimental pelo WhatsApp.

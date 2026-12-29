@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Semana de Ano Novo, Gracie Barra Itaguaí</title>
+<style>
+@font-face{font-family:Archivo;font-weight:700;src:url(../../assets/fonts/archivo-700-latin.woff2)}
+@font-face{font-family:Archivo;font-weight:800;src:url(../../assets/fonts/archivo-800-latin.woff2)}
+@font-face{font-family:"Source Sans 3";font-weight:400;src:url(../../assets/fonts/source-sans-3-400-latin.woff2)}
+@font-face{font-family:"Source Sans 3";font-weight:600;src:url(../../assets/fonts/source-sans-3-600-latin.woff2)}
+:root{--vermelho:#d0382b;--tinta:#12151c;--papel:#fff;--dourado:#f5cd7a}
+*{box-sizing:border-box;margin:0}
+body{background:#888;display:flex;gap:60px;align-items:flex-start;width:2220px}
+.arte{position:relative;width:1080px;flex:none;overflow:hidden;background:var(--vermelho);color:var(--papel);
+ font-family:"Source Sans 3",sans-serif;display:flex;flex-direction:column;align-items:stretch;justify-content:space-between}
+.arte>*{position:relative}
+.arte svg.fogos{position:absolute;inset:0;width:100%;height:100%}
+#stories{height:1920px;padding:250px 72px 304px}
+#feed{height:1350px;padding:60px 72px 58px}
+h1,.data,.hora,.turma,.dia b,.fecho{font-family:Archivo,sans-serif;font-weight:800;letter-spacing:-.02em}
+.marca{display:flex;align-items:center;justify-content:center;gap:20px;font-weight:600;font-size:40px;line-height:1}
+.marca img{width:112px;height:112px}
+h1{text-align:center;line-height:.98;font-size:134px}
+#feed h1{font-size:91px;white-space:nowrap}
+#feed h1 br{display:none}
+.cartao{background:var(--papel);color:var(--tinta);border-radius:40px;padding:34px 52px 14px}
+.topo{display:flex;align-items:center;gap:32px;padding-bottom:28px}
+.data{font-size:150px;line-height:.86;letter-spacing:-.045em}
+.topo p{font-size:42px;line-height:1.12}
+.topo p b{display:block;font-weight:600;font-size:47px;line-height:1.08}
+.linha{display:flex;align-items:center;height:134px;border-top:2px solid #d9dbe0}
+.hora{width:334px;color:var(--vermelho);font-size:104px;line-height:1;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+.turma{font-size:54px;line-height:1.05}
+.turma small{display:block;font:400 40px/1.15 "Source Sans 3";letter-spacing:0}
+.dois{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.dia{border-radius:32px;padding:26px 36px 28px;background:var(--papel);color:var(--tinta)}
+.dia.escuro{background:var(--tinta);color:var(--papel)}
+.dia span{display:flex;align-items:baseline;gap:16px;font-size:38px}
+.dia b{font-size:62px;line-height:1.1}
+.dia p{font-size:44px;font-weight:600;line-height:1.15;margin-top:6px}
+.fecho{text-align:center;font-size:52px;line-height:1.1;font-weight:700}
+</style></head><body>
+<template id="conteudo">
+ <svg class="fogos" fill="none" stroke-linecap="round" aria-hidden="true"></svg>
+ <div class="marca"><img src="../../assets/img/logo-gb-itaguai-claro.png" alt="">Gracie Barra Itaguaí</div>
+ <h1>Semana de <br>Ano Novo</h1>
+ <section class="cartao">
+  <div class="topo"><div class="data">31/12</div><p>Quinta-feira<b>Aulão especial de virada do ano</b></p></div>
+  <div class="linha"><div class="hora">09:00</div><div class="turma">Infantil<small>Todas as idades</small></div></div>
+  <div class="linha"><div class="hora">10:00</div><div class="turma">Adultos<small>GB1 + GB2</small></div></div>
+  <div class="linha"><div class="hora">11:00</div><div class="turma">Treino livre</div></div>
+ </section>
+ <div class="dois">
+  <div class="dia escuro"><span><b>01/01</b>sexta-feira</span><p>Não haverá treino</p></div>
+  <div class="dia"><span><b>02/01</b>sábado</span><p>Horário normal</p></div>
+ </div>
+ <p class="fecho">Feliz Ano Novo, família GB!</p>
+</template>
+<div class="arte" id="stories"></div><div class="arte" id="feed"></div>
+<script>
+// Fogos: [centro x, centro y, raio, número de raios, cor]
+const FOGOS={
+ stories:[[140,150,150,20,'#f5cd7a'],[935,140,185,24,'#f5cd7a'],[540,120,75,14,'#fff'],[170,1775,120,18,'#fff'],[900,1790,155,20,'#f5cd7a']],
+ feed:[[50,60,150,22,'#f5cd7a'],[1025,65,160,24,'#f5cd7a']]};
+for(const id in FOGOS){const a=document.getElementById(id);a.append(document.getElementById('conteudo').content.cloneNode(true));
+ a.querySelector('svg').innerHTML=FOGOS[id].map(([x,y,r,n,c])=>{let s=`<g stroke="${c}" fill="${c}" stroke-width="3.5" opacity=".85">`;
+  for(let i=0;i<n;i++){const t=i/n*2*Math.PI,k=i%2?.72:1,p=q=>`${(x+Math.cos(t)*r*q).toFixed(1)} ${(y+Math.sin(t)*r*q).toFixed(1)}`;
+   const [cx,cy]=p(k).split(' ');s+=`<path d="M${p(.3)}L${p(k*.82)}"/><circle cx="${cx}" cy="${cy}" r="4" stroke="none"/>`}
+  return s+'</g>'}).join('')}
+</script></body></html>
