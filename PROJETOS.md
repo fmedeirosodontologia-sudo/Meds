@@ -24,8 +24,8 @@ não divulgado.
 - **Planilha de controle:** entregue ao dono fora do repositório, porque vai receber dado de pessoas.
 - **Leitor do direct:** `ferramentas/direct_sem_resposta.py`, só leitura. Guardado, sem uso por enquanto.
 - **Equipe:** `CLAUDE.md` com as regras do Diretor e o fluxo, e os 12 especialistas em `.claude/agents/`.
-- **Arte da semana de Ano Novo:** aprovada e postada pelo dono. Stories, feed e versão editável em
-  `trabalhos/2026-12-28-arte-ano-novo/`.
+- **Arte da semana de Ano Novo:** postada pelo dono, tarefa encerrada. Houve versões em duas conversas. A versão
+  editável de uma delas, não necessariamente a postada, está em `trabalhos/2026-12-28-arte-ano-novo/`.
 - **Publicação:** em 28/12/2026 foi ao ar, com aprovação do dono, a grade sem GB Feminino e com No-Gi na quarta às 19:00.
 - **Site:** página única com turmas, horários, instrutor, depoimento, mapa e agendamento da aula
   experimental pelo WhatsApp.
