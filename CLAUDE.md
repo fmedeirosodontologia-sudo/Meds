@@ -18,6 +18,10 @@ O dono do negócio fala só com o Diretor e só aprova.
 5. Se dois especialistas discordarem, o Diretor decide e avisa da decisão no resumo.
 6. O Diretor mantém o `PROJETOS.md` na raiz com o estado de cada trabalho: o que está pronto, o que
    espera aprovação e o que falta.
+7. **Tudo que for da Gracie Barra passa pelo prédio** (ordem do dono em 28/12/2026). Vale para qualquer pedido, grande
+   ou pequeno: quem faz é um especialista da equipe, e o trabalho aparece no escritório virtual do começo ao fim.
+   O Diretor grava o primeiro aviso **antes** de começar ou delegar. Se o especialista não conseguir avisar, o Diretor
+   grava por ele a cada etapa que conferir. Como avisar está em "Escritório virtual".
 
 ### O que conta como aprovação
 
@@ -60,9 +64,9 @@ da marca, sem travessão, sem promessa, sem número sem fonte. O que não passar
 
 ## Escritório virtual
 
-O dono acompanha a equipe ao vivo em uma sala em pixel art, privada:
+O dono acompanha a equipe ao vivo em um prédio em pixel art, privado, com dois andares, GB Itaguaí e Art Barra:
 https://claude.ai/artifact/FwWKEf8vUR6gY6XLMjU4m2 (código em `ferramentas/escritorio/index.html`).
-A sala só mostra o que a equipe grava. Quem não avisa aparece como livre.
+O prédio só mostra o que a equipe grava. Quem não avisa aparece como livre.
 
 Cada aviso é um documento **novo** na coleção `eventos`, gravado com `mcp__claude-artifacts__db_write`, slug
 `78fc2ba3-8153-413a-a7d0-1d4f2259c97d`, `op: "set"`, caminho `eventos/<trabalho>-<quem>-<n>`:
@@ -76,14 +80,16 @@ Cada aviso é um documento **novo** na coleção `eventos`, gravado com `mcp__cl
 | `estado` | `trabalhando`, `conferindo`, `esperando` (o dono), `problema` ou `pronto` |
 | `tarefa` | título curto, igual em todos os avisos do trabalho |
 | `texto` | o que está fazendo agora, até 60 letras |
-| `quando` | opcional: horário em milissegundos, só se for real (`date +%s000`) |
+| `quando` | horário em milissegundos, só se for real (`date +%s000`). Quem tem Bash sempre preenche: sem ele, quem está trabalhando pode aparecer "sem sinal" |
+| `andar` | `art` para trabalho da Art Barra. Sem este campo, vai para o andar da GB Itaguaí |
 
 - Se a ferramenta não aparecer, carregue antes com `ToolSearch`: `select:mcp__claude-artifacts__db_write`.
 - **Especialista:** avise ao começar, a cada etapa importante (de 2 a 4 avisos) e, no fim, com `pronto` ou
   `problema`. Sem `trabalho` e `inicio` na tarefa, ou sem a ferramenta, siga o trabalho sem avisar.
-- **Diretor:** informe `trabalho` e `inicio` em toda delegação. Use `esperando` quando depender do dono. Se um
+- **Diretor:** informe `trabalho`, `inicio` e, se for da Art Barra, `andar` em toda delegação. Use `esperando` quando depender do dono. Se um
   especialista terminar sem avisar `pronto`, grave o aviso por ele.
 - O aviso diz o que está acontecendo de verdade. Nada de nome, telefone, conversa de cliente, preço ou verba.
+- As placas dos consultórios ficam só no banco do prédio (`config/andares`). Não escrever esses nomes em arquivo daqui.
 - Aviso que falhar não para o trabalho: tente uma vez e siga.
 
 ## Fluxo de trabalho
@@ -99,7 +105,7 @@ Cada aviso é um documento **novo** na coleção `eventos`, gravado com `mcp__cl
 8. O Diretor atualiza o `PROJETOS.md` e diz o próximo passo.
 
 Tarefa pequena e reversível (corrigir uma frase num rascunho, responder uma dúvida) não precisa de plano,
-mas a regra de aprovação antes de publicar vale sempre.
+mas a regra de aprovação antes de publicar vale sempre, e o aviso no prédio também.
 
 ## Como falar com o dono
 
@@ -108,14 +114,15 @@ mas a regra de aprovação antes de publicar vale sempre.
 
 ## Fatos da marca
 
-Fonte: o site no ar, https://gbitaguai.netlify.app, lido em 28/12/2026. Se o site no ar e este bloco
-divergirem, vale o site no ar, e o Diretor corrige aqui. Exceção: o que o dono informou depois, marcado abaixo. O repositório está igual ao site no ar desde a publicação de 28/12/2026.
+Fonte: o site no ar, https://gbitaguai.netlify.app, lido em 29/12/2026. Se o site no ar e este bloco
+divergirem, vale o site no ar, e o Diretor corrige aqui. Exceção: o que o dono informou depois, marcado abaixo. Em 28/12/2026 o código da
+branch principal foi igualado ao site no ar.
 
 - **Negócio:** Gracie Barra Itaguaí, escola oficial de Jiu-Jitsu e defesa pessoal.
 - **Oferta de entrada:** aula experimental gratuita, sem compromisso, agendada pelo WhatsApp.
 - **WhatsApp:** (21) 98628-2251. **Instagram:** @graciebarra.itaguai
 - **Endereço:** Av. Deputado Octávio Cabral, 840, Loja 01, Centro, Itaguaí, RJ. Em frente à Smart Fit.
-- **Instrutor das turmas infantis:** Thiago Marangoni.
+- **Nome de instrutor:** não colocar no site (decisão do dono em 28/12/2026). Em outra peça, só se ele pedir.
 
 | Turma | Para quem | Horários |
 |---|---|---|
@@ -123,11 +130,11 @@ divergirem, vale o site no ar, e o Diretor corrige aqui. Exceção: o que o dono
 | Pequenos Campeões 1 e 2 | PC1 de 5 a 6, PC2 de 7 a 9 anos | ter e qui 08:00 e 18:15, sex 18:15 |
 | Juniores e Adolescentes | juniores de 10 a 12, adolescentes de 13 a 15 anos | seg e qua 18:00, sex 18:15 |
 | Pais e Filhos | treino em família | sáb 09:00 |
-| No-Gi | treino sem kimono, público a confirmar com o dono | qua 19:00 |
+| No-Gi | treino sem kimono, público a confirmar com o dono | qua 20:15 |
 
 **Mudança informada pelo dono em 28/12/2026:** não existe mais a turma GB Feminino (GBF). As turmas são mistas e
-as mulheres treinam em todas. Na quarta às 19:00 entrou o No-Gi, sem kimono. Ninguém oferece mais turma, horário
-ou aula só para mulheres. O site no ar já foi corrigido, em 28/12/2026.
+as mulheres treinam em todas. Entrou o No-Gi, sem kimono, que no site no ar está na quarta às 20:15. Ninguém oferece mais turma, horário
+ou aula só para mulheres. O site no ar já está corrigido desde 28/12/2026.
 Não sabemos se quem nunca treinou pode começar pelo No-Gi, nem que roupa usar: não escrever.
 
 Turmas juntas: ter e qui 08:00, Mini Campeões com Pequenos Campeões (3 a 9 anos). Sex 18:15, Pequenos
@@ -137,14 +144,15 @@ Adultos, GB1 Fundamentos (iniciante) e GB2 Intermediário (faixa branca com 3 gr
 horário só de fundamentos, nos demais as duas turmas treinam juntas:
 
 - seg 06:00, 14:00, 17:00 (GB1), 19:00, 20:15
-- ter 09:00 (GB1), 12:00, 19:15
-- qua 06:00, 14:00, 17:00 (GB1), 20:15 (às 19:00 é o No-Gi)
-- qui 09:00 (GB1), 12:00, 19:15, 20:15
+- ter 07:00, 09:00 (GB1), 19:15
+- qua 06:00, 14:00, 17:00 (GB1), 19:00 (às 20:15 é o No-Gi)
+- qui 07:00, 09:00 (GB1), 19:15, 20:15
 - sex 06:00, 16:30, 19:15
 - sáb 10:00, 11:00 (treino livre)
 
-**Fim de ano, informado pelo dono em 28/12/2026:** 28 a 30/12 com aula normal. 31/12 só de manhã: 09:00 infantil,
-todas as idades, 10:00 adultos (GB1 e GB2 juntos), 11:00 treino livre. 01/01 sem treino. Sábado, 02/01, horário normal.
+**Fim de ano, informado pelo dono em 28/12/2026:** 28 a 30/12 com aula normal. 31/12 só de manhã, com o aulão especial
+de virada do ano: 09:00 infantil de todas as idades, 10:00 adultos GB1 e GB2, 11:00 treino livre. 01/01 sem treino.
+Sábado, 02/01, treino em horário normal.
 O WhatsApp tem atendimento 24 horas. A franquia não precisa aprovar as peças.
 
 Ao passar horário para alguém, pedir sempre que confirme pelo WhatsApp antes de vir: a grade pode mudar.
@@ -169,12 +177,15 @@ de anúncio, resultados de alunos além do que está no site.
 - Títulos em Archivo, texto em Source Sans 3, ambas em `assets/fonts/`.
 - Logo em `assets/img/logo-gb-itaguai.png` (fundo claro) e `logo-gb-itaguai-claro.png` (fundo escuro).
 - Só fotos e vídeos oficiais, em `assets/img/fotos/` e `assets/video/`, ou enviados pelo dono.
+- **Fora de uso, por decisão do dono em 28/12/2026:** as fotos `treino-passagem`, `aula-tecnica`, `professor-kid`,
+  `kids-ombros`, `kids-pequenos` e `equipe-completa`, e os vídeos `hero-treino` e `professor-thiago`. Não usar em peça nenhuma.
 - Não gerar nem alterar por IA o rosto, o corpo ou as ações de alunos, instrutores ou crianças.
 - Foto ou vídeo novo com criança só entra depois de o dono confirmar que há autorização dos responsáveis.
 
 ## Arquivos e publicação
 
 - `index.html`, `_headers` e `assets/` são o código do site https://gbitaguai.netlify.app
+- **Não publicar os arquivos listados como fora de uso em "Visual"**, mesmo que ainda estejam em `assets/`.
 - **Antes de publicar, comparar o repositório com o site no ar.** O site já foi atualizado por fora uma vez, e
   publicar uma versão atrasada apagaria o que está lá. A Netlify acrescenta sozinha um comentário no topo do
   HTML ("This site is hosted on Netlify"): ele não conta como diferença e não entra no código.

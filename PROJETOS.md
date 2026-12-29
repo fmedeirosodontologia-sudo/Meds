@@ -8,26 +8,30 @@ não divulgado.
 
 | Trabalho | Estado | Próximo passo |
 |---|---|---|
-| Equipe de 12 especialistas | Pronta. O `direct`, novo, ainda não está na branch principal | Dono autoriza levar para a principal |
-| Escritório virtual GESTÃO GB ITAGUAÍ | No ar, privado, ligado aos avisos da equipe. Segundo andar interrompido no meio, em outra conversa | Retomar na conversa de origem |
-| Outras peças de fim de ano | Interrompidas em outra conversa, fora do repositório | Retomar na conversa de origem |
+| Equipe de 12 especialistas | Pronta. Na branch principal desde 28/12/2026, com o aviso do escritório virtual | Nenhum |
+| Escritório virtual GESTÃO GB ITAGUAÍ | No ar, privado. Prédio com dois andares, GB Itaguaí e Art Barra. Decorado para o Natal até 06/01, sai sozinho | Dono diz o que quer mudar |
+| Primeiro trabalho da Art Barra | Peças prontas e entregues ao dono, fora do repositório. Nada publicado | Dono aprova peça por peça |
+| Peças de fim de ano | Prontas e entregues ao dono, fora do repositório. Nada postado | Dono aprova peça por peça |
 | Calendário do Instagram, primeira quinzena de janeiro | Rascunho entregue ao dono fora do repositório | Dono aprova e responde as pendências |
 | Plano de aulas experimentais | Aprovado em 27/12/2026, em produção | Dono aprova os textos e responde as pendências |
 | Retomada de contatos do direct | Pausada pelo dono em 28/12/2026. A escola responde direto, uma pessoa por vez | Nenhum. Retomar só se o dono pedir |
-| Site gbitaguai.netlify.app | No ar e igual ao repositório. Grade corrigida e publicada em 28/12/2026 | Dono decide se quer os ajustes sugeridos |
+| Site gbitaguai.netlify.app | No ar, com a grade publicada em 29/12/2026. O código dessa versão está na branch `claude/sweet-cerf-8wcfsh`, falta na principal | Dono autoriza levar para a principal |
 | Estudo de concorrentes em Itaguaí | Primeira versão entregue, ainda preliminar | Dono envia prints do Google Maps e do Instagram |
 
 ## Pronto
 
-- **Escritório virtual:** sala em pixel art em `ferramentas/escritorio/index.html`. Mostra o que cada especialista avisa,
+- **Arte da programação de Ano Novo:** três opções de feed entregues ao dono na conversa, em 28/12/2026, fora do repositório.
+  Falta o stories, se ele quiser.
+- **Escritório virtual:** prédio em pixel art em `ferramentas/escritorio/index.html`. Mostra o que cada especialista avisa,
   conforme a regra no `CLAUDE.md`. Aviso testado com o `ti`, falta ver os outros 11 em uso.
 - **Planilha de controle:** entregue ao dono fora do repositório, porque vai receber dado de pessoas.
 - **Leitor do direct:** `ferramentas/direct_sem_resposta.py`, só leitura. Guardado, sem uso por enquanto.
 - **Equipe:** `CLAUDE.md` com as regras do Diretor e o fluxo, e os 12 especialistas em `.claude/agents/`.
+- **Sincronização:** em 29/12/2026 o código do site foi igualado, na branch `claude/sweet-cerf-8wcfsh`, à versão no ar
+  publicada nesse dia, com a grade nova. A branch principal ainda tem a grade anterior.
 - **Arte da semana de Ano Novo:** postada pelo dono, tarefa encerrada. Houve versões em duas conversas. A versão
   editável de uma delas, não necessariamente a postada, está em `trabalhos/2026-12-28-arte-ano-novo/`.
-- **Publicação:** em 28/12/2026 foi ao ar, com aprovação do dono, a grade sem GB Feminino e com No-Gi na quarta às 19:00.
-- **Site:** página única com turmas, horários, instrutor, depoimento, mapa e agendamento da aula
+- **Site:** página única com turmas, horários, depoimento, mapa e agendamento da aula
   experimental pelo WhatsApp.
 
 ## Esperando aprovação do dono
@@ -37,6 +41,9 @@ não divulgado.
 
 ## Falta
 
+- **Site:** confirmar com o dono se o vídeo do depoimento fica como está.
+- **Página de indicações** (branch `claude/gracie-barra-referral-page-yomrf1`): a imagem de compartilhamento usa um arquivo
+  que saiu do site. Trocar antes de publicar.
 - **Concorrentes:** as fontes foram vistas só no resultado de busca, sem abrir as páginas. Confirmar grade, turma
   infantil, turma feminina e avaliações antes de usar em qualquer peça. O relatório ficou só na conversa.
 - **Site:** o formulário abre marcado em "GB1" e "Fim da tarde", então pai ou mãe pode enviar a turma errada sem
@@ -45,9 +52,7 @@ não divulgado.
 
 ## O que ainda não sabemos
 
-- Se o instrutor Thiago também dá a turma Mini Campeões (o site só cita Pequenos Campeões 1 e 2).
 - Quantas conversas e aulas experimentais acontecem hoje.
-- Se a turma de adultos das 7h, anunciada em dezembro, continua na grade: ela não está no site.
 - Se quem faltou à aula experimental pode remarcar.
 - Para qual turma vão os alunos de 16 e 17 anos.
 - No-Gi: quem pode treinar, que roupa usar e desde quando está na grade.

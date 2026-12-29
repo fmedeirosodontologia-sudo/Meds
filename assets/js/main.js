@@ -38,48 +38,6 @@
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') fechar(); });
   }
 
-  /* ---------- vídeo do hero ----------
-     Carrega só depois do primeiro paint, e nunca em conexão limitada,
-     em economia de dados ou com "reduzir movimento" ligado.               */
-  const video = $('#heroVideo');
-  if (video && !semMovimento) {
-    const conexao = navigator.connection || {};
-    const conexaoLenta = conexao.saveData === true ||
-                         /(^|-)2g$/.test(conexao.effectiveType || '');
-    if (!conexaoLenta) {
-      // só observa a visibilidade depois que o vídeo já engatou, senão o
-      // pause() inicial aborta o download e o vídeo nunca começa
-      const economizarBateria = () => {
-        const secaoHero = $('.hero');
-        if (!secaoHero || !('IntersectionObserver' in window)) return;
-        new IntersectionObserver((entradas) => {
-          entradas.forEach((e) => {
-            if (e.isIntersecting) video.play().catch(() => {});
-            else video.pause();
-          });
-        }, { threshold: 0.05 }).observe(secaoHero);
-      };
-
-      const iniciar = () => {
-        video.load(); // as <source> já estão no HTML; preload="none" segura até aqui
-        const tocar = video.play();
-        if (tocar && tocar.then) {
-          tocar.then(() => { video.classList.add('is-playing'); economizarBateria(); })
-               .catch(() => {}); // autoplay bloqueado: fica no poster
-        } else {
-          video.classList.add('is-playing');
-          economizarBateria();
-        }
-      };
-
-      if ('requestIdleCallback' in window) {
-        requestIdleCallback(iniciar, { timeout: 2500 });
-      } else {
-        window.addEventListener('load', () => setTimeout(iniciar, 400));
-      }
-    }
-  }
-
   /* ---------- parallax suave do hero ---------- */
   const heroContent = $('#heroContent');
   const hero = $('.hero');

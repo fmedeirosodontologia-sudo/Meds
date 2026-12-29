@@ -34,7 +34,7 @@ Que bom que você quer treinar! Para marcar a aula, a gente combina com o seu re
 **Atenção ao formulário do site:** quem vem por ele já informou nome, quem vai treinar, turma e período.
 Não pergunte de novo, vá direto para o texto 2. O formulário já abre marcado em "GB1" e "Fim da tarde",
 então, se a turma não combinar com quem vai treinar, confirme a idade.
-Se vier marcado "GB Feminino", essa turma não existe mais: não marque a quarta às 19:00 e responda com o texto 8F,
+Se vier marcado "GB Feminino", essa turma não existe mais: não marque aula nela e responda com o texto 8F,
 sem a parte da demora.
 
 ### 1A. Adulto
@@ -121,7 +121,7 @@ Qual encaixa melhor na sua rotina?
 ```
 
 Horários só de fundamentos: segunda e quarta 17:00, terça e quinta 09:00.
-Outros horários de dia, com iniciantes e intermediários juntos: segunda e quarta 06:00 e 14:00, terça e quinta 12:00,
+Outros horários de dia, com iniciantes e intermediários juntos: segunda e quarta 06:00 e 14:00, terça e quinta 07:00,
 sexta 06:00 e 16:30, sábado 10:00. Sábado às 11:00 é treino livre: não ofereça para aula experimental sem confirmar.
 
 ### 2F. Adulto iniciante, à noite
@@ -132,8 +132,8 @@ Posso marcar para segunda, dia [data], às 19:00, ou terça, dia [data], às 19:
 Qual fica melhor para você?
 ```
 
-Todos os horários da noite: segunda 19:00 e 20:15, terça 19:15, quarta 20:15, quinta 19:15 e 20:15, sexta 19:15.
-Quarta às 19:00 é o No-Gi, treino sem kimono. Não ofereça esse horário para aula experimental até o dono dizer
+Todos os horários da noite: segunda 19:00 e 20:15, terça 19:15, quarta 19:00, quinta 19:15 e 20:15, sexta 19:15.
+Quarta às 20:15 é o No-Gi, treino sem kimono. Não ofereça esse horário para aula experimental até o dono dizer
 quem pode treinar e o que vestir. Se perguntarem sobre ele, use o texto 9H.
 
 ### 2G. Mulher que quer começar
@@ -426,7 +426,7 @@ Informe só o que está no texto. Não diga quem pode treinar, o que vestir nem 
 até o dono confirmar.
 
 ```text
-O No-Gi é o treino sem kimono, [nome]. Ele acontece na quarta, às 19:00.
+O No-Gi é o treino sem kimono, [nome]. Ele acontece na quarta, às 20:15.
 Os detalhes, como quem pode participar e o que vestir, a equipe confirma com você por aqui antes de você vir.
 Você já treina Jiu-Jitsu ou está começando agora?
 ```

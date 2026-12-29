@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GESTÃO GB ITAGUAÍ</title>
-<meta name="claude:search" content="GESTÃO GB ITAGUAÍ, o escritório virtual da equipe de agentes: uma sala de empresa em pixel art, vista de cima, onde cada agente é um personagem que vai até a própria mesa quando recebe uma tarefa. Serve para acompanhar ao vivo quem está trabalhando, quem está livre e quem espera uma resposta. Quem está livre fica na área de lazer, com sinuca, fliperama, sofá e cafeteria. Também conhecido como painel de agentes, sala dos agentes e escritório em pixel art.">
+<meta name="claude:search" content="GESTÃO GB ITAGUAÍ, o prédio virtual da equipe de agentes: um prédio com dois andares em pixel art, um escritório da GB Itaguaí e um da Art Barra, onde cada agente é um personagem que vai até a própria mesa quando recebe uma tarefa. Serve para acompanhar ao vivo quem está trabalhando, quem está livre e quem espera uma resposta em cada andar. Quem está livre fica na área de lazer. Também conhecido como escritório virtual, sala dos agentes, painel de agentes e prédio com dois andares.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+15&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap">
@@ -25,6 +25,15 @@
   --placa:var(--titulo);            /* fonte dos nomes na sala */
   --texto:"Source Sans 3","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
 }
+/* andar da Art Barra: grafite no lugar do azul, dourado escuro nos títulos */
+:root[data-andar="art"]{
+  --fundo:#39464a;
+  --fundo-escuro:#252e31;
+  --azul:#76602c;
+  --suave:#565b57;
+  --papel-2:#f4f1e8;
+  --linha:#d9d1bf;
+}
 *,*::before,*::after{box-sizing:border-box}
 html{background:var(--fundo);-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{
@@ -38,6 +47,25 @@ ul,ol{list-style:none}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid #ffd75e;outline-offset:2px;box-shadow:0 0 0 2px var(--tinta)}
 [hidden]{display:none !important}
+
+/* ---------- abas dos andares ---------- */
+.abas{
+  display:flex;gap:6px;padding:8px 10px 0;background:var(--fundo-escuro);
+  position:sticky;top:0;z-index:20;
+}
+.abas button{
+  flex:1 1 0;min-width:0;min-height:46px;padding:4px 8px 6px;border:0;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  background:transparent;color:#fff;font-family:var(--titulo);font-size:23px;line-height:1;white-space:nowrap;
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.24);
+}
+.abas button:hover{background:rgba(255,255,255,.1)}
+.abas button[aria-selected="true"]{background:var(--fundo);box-shadow:inset 0 4px 0 #ffd75e}
+.abas button:focus-visible{outline-offset:-4px;box-shadow:none}
+.selo{
+  flex:none;min-width:26px;height:26px;padding:0 6px;background:var(--alerta);color:#fff;
+  font-family:var(--texto);font-size:17px;font-weight:700;line-height:26px;text-align:center;box-shadow:0 0 0 2px #fff;
+}
 
 /* ---------- topo ---------- */
 .topo{
@@ -59,6 +87,9 @@ button{font:inherit;color:inherit;cursor:pointer}
   position:relative;overflow:hidden;
   height:clamp(360px,108vw,60vh);
 }
+/* o prédio é mais alto do que largo */
+[data-andar="predio"] .palco{height:clamp(410px,134vw,66vh)}
+.palco{scroll-margin-top:64px}
 .palco canvas{position:absolute;inset:0;display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y}
 .palco canvas.solto{touch-action:none}
 .palco canvas.arrasta{cursor:grabbing}
@@ -107,6 +138,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 .fala.parada .fio{background:#e4e8f0}
 .fala.escolhida{box-shadow:0 -3px 0 #ffd75e,0 3px 0 #ffd75e,-3px 0 0 #ffd75e,3px 0 0 #ffd75e;z-index:3}
 .fala.fora,.haste.fora{visibility:hidden}
+/* no prédio, a borda diz de que andar é o balão */
+.fala.do-art:not(.escolhida){box-shadow:0 -2px 0 #8a6d33,0 2px 0 #8a6d33,-2px 0 0 #8a6d33,2px 0 0 #8a6d33}
+.fala.do-gb:not(.escolhida){box-shadow:0 -2px 0 #1f3f9c,0 2px 0 #1f3f9c,-2px 0 0 #1f3f9c,2px 0 0 #1f3f9c}
+.fala.do-art .fio,.haste[data-andar="art"]{border-color:#8a6d33}
+.fala.do-gb .fio,.haste[data-andar="gb"]{border-color:#1f3f9c}
 
 /* ---------- janelas do painel ---------- */
 .painel{display:grid;gap:20px;padding:16px 15px 24px}
@@ -131,7 +167,7 @@ canvas.retrato{display:block;width:48px;height:44px;image-rendering:pixelated}
 .nome-agente{font-weight:700}
 .estado{color:var(--suave)}
 
-#agora li + li,#equipe li{border-top:2px solid var(--papel-2)}
+#agora li + li,.lista-equipe li{border-top:2px solid var(--papel-2)}
 #agora .linha-agente{align-items:start;padding:10px 12px}
 #agora .cabeca{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 10px}
 #agora .assunto-atual{display:flex;justify-content:space-between;gap:0 10px}
@@ -166,7 +202,15 @@ canvas.retrato{display:block;width:48px;height:44px;image-rendering:pixelated}
   box-shadow:0 0 0 2px var(--tinta);
 }
 
-#equipe{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}
+.lista-equipe{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}
+.nome-grupo{padding:12px 12px 6px;font-size:16px;line-height:1.2}
+.grupo + .grupo .nome-grupo{border-top:2px solid var(--linha);margin-top:4px}
+/* nome do andar nas listas que juntam os dois */
+.andar{display:inline-block;padding:1px 7px 2px;font-size:14px;font-weight:600;line-height:1.25;background:#2b4ba8;color:#fff}
+.andar[data-andar="art"]{background:#f1eee6;color:#3f4a4c;box-shadow:inset 0 0 0 2px #c2a266}
+.nome-grupo .andar{font-size:16px;padding:3px 10px 4px}
+#agora .andar{margin-bottom:3px}
+#conversa .andar{margin-right:3px}
 #equipe .linha-agente{grid-template-columns:48px minmax(0,1fr) auto}
 #equipe .estado{white-space:nowrap}
 #equipe .estado.ativo{color:var(--azul);font-weight:600}
@@ -181,6 +225,7 @@ canvas.retrato{display:block;width:48px;height:44px;image-rendering:pixelated}
 .ficha .fechar:hover{background:#dde4f3}
 .ficha h3{font-size:16px;font-weight:700;margin-top:10px}
 .ficha .funcao{margin-top:8px}
+#ficha-andar{margin-top:8px}
 .ficha .estado{font-weight:600}
 .ficha .estado.chama{color:var(--alerta)}
 .ficha p,.ficha li{overflow-wrap:anywhere}
@@ -191,14 +236,17 @@ canvas.retrato{display:block;width:48px;height:44px;image-rendering:pixelated}
 .so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 @media (min-width:901px){
-  .app{display:grid;grid-template-columns:minmax(0,1fr) clamp(330px,24vw,400px);height:100vh;height:100dvh;min-height:560px}
+  .app{display:grid;grid-template-rows:auto minmax(0,1fr);height:100vh;height:100dvh;min-height:560px}
+  .conteudo{display:grid;grid-template-columns:minmax(0,1fr) clamp(330px,24vw,400px);min-height:0}
+  .abas{position:static;padding:8px 14px 0}
+  .abas button{flex:0 1 auto;min-width:150px;padding:4px 20px 6px;font-size:25px}
   .esquerda{position:relative;min-width:0;min-height:0}
   /* o topo ocupa o canto vazio acima da parede esquerda da sala */
   .topo{position:absolute;left:0;top:0;right:0;z-index:4;padding:16px 20px 0;pointer-events:none;align-items:flex-start}
   .topo > :not(.resumo),.resumo span{background:var(--fundo);-webkit-box-decoration-break:clone;box-decoration-break:clone}
   .sub,.resumo,.aviso{flex:0 1 auto;width:300px;margin-right:calc(100% - 300px)}
   .ligacao{padding:4px 0 4px 8px}
-  .sala,.palco{height:100%}
+  .sala,.palco,[data-andar="predio"] .palco{height:100%}
   .painel{overflow-y:auto;align-content:start;padding:18px 18px 22px 10px;scrollbar-color:#5b78c9 var(--fundo)}
   #conversa{height:clamp(240px,36vh,400px)}
   .controles{position:absolute;right:14px;bottom:14px;padding:0;gap:6px;z-index:3}
@@ -210,25 +258,41 @@ canvas.retrato{display:block;width:48px;height:44px;image-rendering:pixelated}
 }
 @media (max-width:420px){
   .topo h1{font-size:34px}
+  .abas{gap:5px;padding:8px 8px 0}
+  .abas button{font-size:20px;padding:4px 4px 6px;gap:6px}
+  .do-gb,.do-art{font-size:14px;max-width:160px}
+  .do-gb.curta,.do-art.curta{padding:2px 6px 3px}
+  .do-gb .quem,.do-art .quem{font-size:17px}
+  .do-gb .marca,.do-art .marca{min-width:15px;margin-right:4px;font-size:17px;line-height:15px}
   .sub{font-size:16px}
   .fala{font-size:14px;max-width:180px;padding:4px 7px 5px}
   .fala .quem{font-size:18px}
+}
+@media (max-width:359px){
+  .abas button{font-size:17px;gap:4px;padding:4px 2px 6px}
+  .selo{min-width:20px;height:20px;padding:0 4px;font-size:15px;line-height:20px}
 }
 </style>
 </head>
 <body>
 <div class="app">
+  <div class="abas" id="abas" role="tablist" aria-label="Andares">
+    <button type="button" role="tab" id="aba-predio" aria-controls="conteudo" aria-selected="true">Prédio</button>
+    <button type="button" role="tab" id="aba-gb" aria-controls="conteudo" aria-selected="false" tabindex="-1">GB Itaguaí<span class="selo" id="selo-gb" hidden><span></span><span class="so-leitor"></span></span></button>
+    <button type="button" role="tab" id="aba-art" aria-controls="conteudo" aria-selected="false" tabindex="-1">Art Barra<span class="selo" id="selo-art" hidden><span></span><span class="so-leitor"></span></span></button>
+  </div>
+  <div class="conteudo" id="conteudo" role="tabpanel" aria-labelledby="aba-predio">
   <div class="esquerda">
     <header class="topo">
-      <h1>GESTÃO GB ITAGUAÍ</h1>
-      <p class="sub">Escritório da equipe</p>
+      <h1 id="titulo">Prédio</h1>
+      <p class="sub" id="sub">Toque em um andar para entrar</p>
       <p class="resumo"><span id="resumo" role="status">Buscando o estado da equipe</span></p>
       <p class="ligacao" id="ligacao" data-tipo="conectando">Conectando</p>
       <p class="aviso" id="aviso" hidden></p>
     </header>
     <main class="sala">
       <div class="palco" id="palco">
-        <canvas id="tela" role="img" aria-label="Escritório da equipe em pixel art, com mesas de trabalho e área de lazer. A mesma informação está nas listas desta página."></canvas>
+        <canvas id="tela" role="img" aria-label="Prédio em pixel art com dois andares. A mesma informação está nas listas desta página."></canvas>
         <div class="falas" id="falas" aria-hidden="true"></div>
       </div>
       <div class="controles" id="controles">
@@ -245,7 +309,10 @@ canvas.retrato{display:block;width:48px;height:44px;image-rendering:pixelated}
           </div>
           <button type="button" class="fechar" id="ficha-fechar">Fechar</button>
         </div>
+        <p id="ficha-andar" hidden></p>
         <p class="funcao" id="ficha-funcao"></p>
+        <h3 id="ficha-titulo-presente" hidden>Presente de Natal</h3>
+        <p id="ficha-presente" hidden></p>
         <h3 id="ficha-titulo-tarefa"></h3>
         <p id="ficha-tarefa"></p>
         <h3 id="ficha-titulo-passos">Últimos passos</h3>
@@ -268,9 +335,10 @@ canvas.retrato{display:block;width:48px;height:44px;image-rendering:pixelated}
     </section>
     <section class="janela" aria-labelledby="t-equipe">
       <h2 id="t-equipe">Equipe</h2>
-      <ul id="equipe"></ul>
+      <div id="equipe"></div>
     </section>
   </aside>
+  </div>
 </div>
 <script>
 "use strict";
@@ -341,6 +409,55 @@ const EQUIPE = [
     roupa: "camiseta", cores: ["#4d5668", "#383f4f", "#8b96ab"], calca: ["#7b6a50", "#5d4f3a"], sapato: "#2c2f3a" }
 ];
 const POR_ID = new Map(EQUIPE.map(a => [a.id, a]));
+
+/* Natal: de 1º de dezembro a 6 de janeiro o prédio ganha árvore, luzes, gorros e um
+   presente na mesa de cada um. Depois disso tudo volta ao normal sozinho. */
+const NATAL = (d => d.getMonth() === 11 || (d.getMonth() === 0 && d.getDate() <= 6))(new Date());
+const PRESENTES = {
+  "diretor": "Caneta tinteiro, para anotar só o que você aprovou.",
+  "espiao": "Binóculo novo, que enxerga bem mais longe.",
+  "estrategista": "Tabuleiro de xadrez de bolso.",
+  "copywriter": "Caderno de capa dura, com todas as páginas em branco.",
+  "editor-video": "Claquete de madeira, para começar do jeito certo.",
+  "motion-designer": "Luminária de lava, que nunca para de se mexer.",
+  "designer-pagina": "Caixa de lápis de cor com 72 tons.",
+  "designer-carrossel": "Miniatura de carrossel que toca música.",
+  "social-midia": "Tripé de celular, para gravar sem tremer.",
+  "gestor-trafego": "Semáforo de mesa, que só abre quando você aprova.",
+  "comercial": "Caixa de bombons, para dividir com quem chega.",
+  "direct": "Caixa de correio vermelha, para nenhuma mensagem se perder.",
+  "ti": "Teclado mecânico, daqueles bem barulhentos."
+};
+const GORRO = [
+  "........rrrrrr..........",
+  "......rrllrrrrrr........",
+  ".....rllrrrrrrrrrr......",
+  "....rrlrrrrrrrrrrrr.....",
+  "....rlrrrrrrrrRRrrrr....",
+  "...rrlrrrrrrrrrRRRrr....",
+  "...rlrrrrrrrrrrrRwwww...",
+  "...rrrrrrrrrrrrrRwwwww..",
+  "..wwwwwwwwwwwwwwwwwwww..",
+  "..wwwwwwwwwwwwwwwwwwW...",
+  "..WWWWWWWWWWWWWWWW......"];
+
+/* No andar da Art Barra é a mesma equipe, com outra roupa: creme, dourado, grafite
+   e um crachá. Cabelo, rosto e jeito continuam iguais. */
+const ROUPAS_ART = {
+  "diretor": { cores: ["#5a6668", "#424c4e", "#f6f2e8"], gravata: ["#c2a266", "#97793f"], calca: ["#4a5557", "#363f41"] },
+  "espiao": { cores: ["#a3aba8", "#7f8886", "#c4cac6"], calca: ["#4a5557", "#363f41"], acessorio: ["#5a6668", "#3f4a4c", "#7d8a8c", "#c2a266"] },
+  "estrategista": { cores: ["#c9ab70", "#a2854c", "#f4ead2"], calca: ["#5a6668", "#434d4f"], sapato: "#6b5234" },
+  "copywriter": { cores: ["#8fab95", "#6d8a75", "#dfe8dc"], calca: ["#6a5f50", "#4f463b"] },
+  "editor-video": { cores: ["#75837f", "#586562", "#d9c08c"], calca: ["#3f4a4c", "#2e3638"], fone: "#e3c98f" },
+  "motion-designer": { cores: ["#f6f2e8", "#d6d0c0", "#ffffff"], calca: ["#c99a7c", "#a5785c"], sapato: "#f1eee6" },
+  "designer-pagina": { cores: ["#e6dcc6", "#c2b69c", "#4a5557"], calca: ["#5a6668", "#434d4f"] },
+  "designer-carrossel": { cores: ["#dcbf8f", "#b6965f", "#f1e6cb"], calca: ["#5f6c6e", "#475254"] },
+  "social-midia": { cores: ["#e6c3b4", "#c49c8b", "#ffffff"], calca: ["#7d8684", "#5f6866"], listra: "#c2a266" },
+  "gestor-trafego": { cores: ["#eef0ea", "#c6cbc2", "#ffffff"], calca: ["#5a4a3f", "#42352d"], alca: "#a2854c" },
+  "comercial": { cores: ["#a9c0a6", "#869f84", "#fbf8ef"], calca: ["#3f4a4c", "#2e3638"] },
+  "direct": { cores: ["#4f5b5d", "#3a4446", "#f1eee6"], calca: ["#8a8272", "#6b6456"], acessorio: ["#f6f2e8", "#cfc7b4", "#ffffff", "#c2a266"] },
+  "ti": { cores: ["#cbb78c", "#a69165", "#f1eee6"], calca: ["#5a6668", "#434d4f"], acessorio: ["#7d8a8c", "#5a6668", "#a3aeae", "#697577"], oculos: "#5a6668" }
+};
 const CONTORNO = "#1b1626";
 
 /* ==========================================================================
@@ -359,11 +476,13 @@ const novaTela = (w, h) => {
 };
 
 class Pincel {
-  constructor(ctx, ox = OX, oy = OY) { this.c = ctx; this.ox = ox; this.oy = oy; }
+  /* troca: tabela opcional de cores, para o mesmo móvel servir aos dois andares */
+  constructor(ctx, ox = OX, oy = OY, troca = null) { this.c = ctx; this.ox = ox; this.oy = oy; this.t = troca; }
+  tinta(cor) { this.c.fillStyle = this.t && this.t[cor] || cor; }
   em(x, y, z = 0) { return [this.ox + (x - y) * 16, this.oy + (x + y) * 8 - z]; }
   poli(pontos, cor) {
     const c = this.c;
-    c.fillStyle = cor;
+    this.tinta(cor);
     let topo = Infinity, base = -Infinity;
     for (const p of pontos) { topo = Math.min(topo, p[1]); base = Math.max(base, p[1]); }
     for (let l = Math.floor(topo); l < Math.ceil(base); l++) {
@@ -395,18 +514,18 @@ class Pincel {
     if (dir) this.faceD(y0, y1, x1, z0, z1, dir);
     if (topo) this.piso(x0, y0, x1, y1, z1, topo);
   }
-  ret(x, y, w, h, cor) { this.c.fillStyle = cor; this.c.fillRect(Math.round(x), Math.round(y), w, h); }
+  ret(x, y, w, h, cor) { this.tinta(cor); this.c.fillRect(Math.round(x), Math.round(y), w, h); }
   ponto(x, y, z, cor, w = 1, h = 1) { const p = this.em(x, y, z); this.ret(p[0], p[1], w, h, cor); }
   risco(a, b, cor) {
     let [x0, y0] = a.map(Math.round), [x1, y1] = b.map(Math.round);
     const dx = Math.abs(x1 - x0), dy = Math.abs(y1 - y0), n = Math.max(dx, dy, 1);
-    this.c.fillStyle = cor;
+    this.tinta(cor);
     for (let i = 0; i <= n; i++) {
       this.c.fillRect(Math.round(x0 + (x1 - x0) * i / n), Math.round(y0 + (y1 - y0) * i / n), 1, 1);
     }
   }
   elipse(cx, cy, rx, ry, cor) {
-    this.c.fillStyle = cor;
+    this.tinta(cor);
     for (let l = -ry; l <= ry; l++) {
       const m = Math.round(rx * Math.sqrt(Math.max(0, 1 - (l * l) / ((ry + 0.4) * (ry + 0.4)))));
       if (m > 0) this.c.fillRect(Math.round(cx - m), Math.round(cy + l), m * 2, 1);
@@ -682,7 +801,7 @@ const quadros = new Map();
 /* pose: solto, digita, binoculo, telefone, caneta, lupa, prancheta, envelope,
    festa, cabeca, celular, e no lazer: taco, tacoPe, xicara, controle, conversa. perna: pe, anda, senta. */
 const quadroBoneco = (a, costas, perna, pose, q, pisca) => {
-  const chave = a.id + (costas ? "|c|" : "|f|") + perna + "|" + pose + "|" + q + "|" + (pisca ? 1 : 0);
+  const chave = a.chave + (costas ? "|c|" : "|f|") + perna + "|" + pose + "|" + q + "|" + (pisca ? 1 : 0);
   let pronto = quadros.get(chave);
   if (pronto) return pronto;
   const tela = novaTela(BL, BA), ctx = tela.getContext("2d", { willReadFrequently: true });
@@ -692,7 +811,14 @@ const quadroBoneco = (a, costas, perna, pose, q, pisca) => {
   const [cab, cabS, cabL] = a.tons;
   const [r1, r2, r3] = a.cores;
   const [c1, c2] = a.calca;
-  const estilo = CABELOS[a.cabelo];
+  const base = CABELOS[a.cabelo];
+  let estilo = a.acessorio && base.r ? { ...base, r: a.acessorio } : base;
+  if (NATAL) {
+    if (a.cabelo === "chapeu") estilo = { ...estilo, r: [...estilo.r.slice(0, 3), "#d0382b"] };
+    else if (a.cabelo === "gorro") estilo = { ...estilo, r: ["#d0382b", "#f7f3ec", "#ef6a58", "#b02a20"] };
+    else if (a.cabelo === "bone") estilo = { ...estilo, r: ["#d0382b", "#a52a20", "#ef6a58", "#f7f3ec"] };
+    else estilo = { ...estilo, f: base.f.map((l, i) => base.y + i < 12 ? "" : l) };      /* o cabelo de cima fica dentro do gorro */
+  }
   const anda = perna === "anda", senta = perna === "senta";
   const salto = anda && (q === 1 || q === 3) ? -1 : 0;
   const dy = salto + (senta ? 2 : 0);
@@ -753,7 +879,7 @@ const quadroBoneco = (a, costas, perna, pose, q, pisca) => {
     case "blazer":
       if (!costas) {
         R(14, 27, 5, 9, r3);
-        if (a.id === "diretor") { R(16, 28, 2, 7, "#2b4ba8"); R(16, 28, 2, 1, "#1f3a8a"); }
+        if (a.id === "diretor") { const [g1, g2] = a.gravata || ["#2b4ba8", "#1f3a8a"]; R(16, 28, 2, 7, g1); R(16, 28, 2, 1, g2); }
         R(13, 28, 1, 4, r2); R(19, 28, 1, 4, r2); R(14, 33, 1, 4, r2); R(18, 33, 1, 4, r2);
         R(12, 30, 1, 2, "#ffffff");
       } else R(16, 31, 1, 6, r2);
@@ -786,7 +912,7 @@ const quadroBoneco = (a, costas, perna, pose, q, pisca) => {
     case "jaqueta":
       if (!costas) {
         R(14, 27, 5, 10, r3);
-        if (a.id === "social-midia") { R(14, 31, 5, 1, "#53618a"); R(14, 34, 5, 1, "#53618a"); }
+        if (a.id === "social-midia") { const l = a.listra || "#53618a"; R(14, 31, 5, 1, l); R(14, 34, 5, 1, l); }
         R(13, 28, 1, 9, r2); R(19, 28, 1, 9, r2);
       }
       R(11, 36, 3, 2, r2); R(18, 36, 3, 2, r2);
@@ -794,8 +920,8 @@ const quadroBoneco = (a, costas, perna, pose, q, pisca) => {
     case "social":
       if (!costas) {
         R(14, 27, 2, 2, r3); R(17, 27, 2, 2, r3); R(16, 28, 1, 9, r2);
-        R(13, 28, 1, 9, "#8a3b2a"); R(19, 28, 1, 9, "#8a3b2a");
-      } else { p.risco([13, 28 + dy], [18, 36 + dy], "#8a3b2a"); p.risco([18, 28 + dy], [13, 36 + dy], "#8a3b2a"); }
+        R(13, 28, 1, 9, a.alca || "#8a3b2a"); R(19, 28, 1, 9, a.alca || "#8a3b2a");
+      } else { p.risco([13, 28 + dy], [18, 36 + dy], a.alca || "#8a3b2a"); p.risco([18, 28 + dy], [13, 36 + dy], a.alca || "#8a3b2a"); }
       R(11, 36, 10, 1, "#33241a");
       break;
     case "polo":
@@ -804,6 +930,11 @@ const quadroBoneco = (a, costas, perna, pose, q, pisca) => {
       break;
     default:
       if (!costas) { R(14, 27, 5, 1, pele); R(15, 28, 3, 1, peleS); R(15, 31, 3, 3, r3); R(16, 32, 1, 1, r1); }
+  }
+
+  if (a.cracha && !costas) {
+    p.risco([14, 28 + dy], [16, 31 + dy], "#a2854c"); p.risco([18, 28 + dy], [16, 31 + dy], "#a2854c");
+    R(14, 32, 5, 4, "#a2854c"); R(15, 32, 3, 3, "#fffdf4"); R(15, 33, 1, 1, "#5a6668");
   }
 
   /* braços */
@@ -960,6 +1091,11 @@ const quadroBoneco = (a, costas, perna, pose, q, pisca) => {
     }
   }
 
+  if (NATAL) {
+    if (!base.r) pintarMapa(p, GORRO, 6, 4 + dy, { r: "#d0382b", R: "#a52a20", l: "#ef6a58", w: "#fffdf6", W: "#d9d4c8" });
+    else if (a.cabelo === "gorro") { R(14, 4, 4, 4, "#fffdf6"); R(15, 7, 3, 1, "#d9d4c8"); }
+  }
+
   /* objetos na frente do rosto */
   if (!costas) {
     if (pose === "binoculo") {
@@ -993,21 +1129,27 @@ const quadroBoneco = (a, costas, perna, pose, q, pisca) => {
   return pronto;
 };
 /* ==========================================================================
-   4. A sala: escritório à esquerda, área de lazer à direita.
+   4. As salas: escritório à esquerda, área de lazer à direita. O segundo andar
+   parte da mesma planta e ganha dois consultórios, recepção e outra paleta.
    ========================================================================== */
 const MADEIRA = ["#e0a566", "#c08446", "#9c6632"];
 const NOGUEIRA = ["#96613c", "#774a2c", "#5b3720"];
 const CLARO = ["#f7f9fd", "#cfd8e9", "#aebad3"];
 const GRAFITE = ["#4d5870", "#363f54", "#272e40"];
-const AZUL = "#2b4ba8", VERMELHO = "#d0382b", DIVISA = 11;
+const FIO = "#0d1a3d", AZUL = "#2b4ba8", VERMELHO = "#d0382b", DIVISA = 11;
 
 /* letras do letreiro, 7 linhas de altura; o acento ocupa linhas a mais, em cima */
 const LETRAS = {
   A: ["01110", "10001", "10001", "11111", "10001", "10001", "10001"],
   B: ["11110", "10001", "10001", "11110", "10001", "10001", "11110"],
+  C: ["01111", "10000", "10000", "10000", "10000", "10000", "01111"],
+  D: ["11110", "10001", "10001", "10001", "10001", "10001", "11110"],
   E: ["11111", "10000", "10000", "11110", "10000", "10000", "11111"],
+  F: ["11111", "10000", "10000", "11110", "10000", "10000", "10000"],
   G: ["01110", "10001", "10000", "10111", "10001", "10001", "01110"],
   I: ["111", "010", "010", "010", "010", "010", "111"],
+  L: ["10000", "10000", "10000", "10000", "10000", "10000", "11111"],
+  N: ["10001", "11001", "10101", "10101", "10011", "10001", "10001"],
   O: ["01110", "10001", "10001", "10001", "10001", "10001", "01110"],
   P: ["11110", "10001", "10001", "11110", "10000", "10000", "10000"],
   R: ["11110", "10001", "10001", "11110", "10100", "10010", "10001"],
@@ -1016,19 +1158,66 @@ const LETRAS = {
   U: ["10001", "10001", "10001", "10001", "10001", "10001", "01110"],
   "Ã": ["01101", "10010", "00000", "01110", "10001", "10001", "11111", "10001", "10001", "10001"],
   "Í": ["001", "010", "000", "111", "010", "010", "010", "010", "010", "111"],
+  "&": ["01100", "10010", "10100", "01000", "10101", "10010", "01101"],
   " ": ["000", "000", "000", "000", "000", "000", "000"]
 };
-/* área do letreiro na parede do fundo, usada também para nenhum balão cobrir */
-const LETREIRO = { x0: 1, x1: 19.2, z0: 60, z1: 96 };
+/* letras caixa deitadas no plano da parede; vao é o espaço entre as letras */
+const escrever = (p, texto, [bx, by], k, cor, sombra, vao = k) => {
+  for (const [dx, dy, c] of sombra ? [[2, 1, sombra], [1, 1, sombra], [0, 0, cor]] : [[0, 0, cor]]) {
+    let u = 0;
+    for (const ch of texto) {
+      const g = LETRAS[ch], acento = g.length - 7;
+      g.forEach((linha, l) => { for (let i = 0; i < linha.length * k; i++) if (linha[Math.floor(i / k)] === "1") p.ret(bx + u + i + dx, by + (l - acento) * k + ((u + i) >> 1) + dy, 1, k, c); });
+      u += g[0].length * k + vao;
+    }
+  }
+};
 
-const desenharFundo = (ctx, hora) => {
+/* janelão na parede da esquerda, com o céu conforme a hora de quem olha */
+const janela = (p, hora, J0, J1, Z0, Z1, moldura = "#f7f9fd", peitoril = ["#ffffff", "#b8c4dc"]) => {
+  const noite = hora < 6 || hora >= 18.5, tarde = !noite && hora >= 16.5;
+  const ceu = noite ? ["#1a2350", "#2a3870", "#131a3a", "#f6efc4", "#0f1533"] : tarde ? ["#f7a86b", "#fcd08f", "#5d6b57", "#fff0c0", "#b9705a"] : ["#8fd2f4", "#c9ecfb", "#6fae6b", "#ffffff", "#9db8d2"];
+  p.faceD(J0 - 0.12, J1 + 0.12, 0, Z0 - 2, Z1 + 2, CONTORNO); p.faceD(J0 - 0.06, J1 + 0.06, 0, Z0 - 1, Z1 + 1, moldura);
+  p.faceD(J0 + 0.06, J1 - 0.06, 0, Z0 + 1, Z1 - 1, ceu[0]); p.faceD(J0 + 0.06, J1 - 0.06, 0, Z0 + 1, Z0 + 20, ceu[1]);
+  for (let i = 0; i < 65; i++) {
+    const y = J0 + 0.08 + i / 16, h = 9 + 4 * Math.sin(i / 7) + 2 * Math.sin(i / 3.1 + 1), q = p.em(0, y, Z0 + 1 + h);
+    if (y < J1 - 0.08) p.ret(q[0] - 1, q[1], 1, Math.round(h), ceu[2]);
+  }
+  for (const [y, w, h] of [[8.5, 0.35, 17], [8.05, 0.3, 12], [7.3, 0.4, 20], [6.3, 0.35, 14], [5.5, 0.3, 18]]) {
+    p.faceD(y, y + w, 0, Z0 + 1, Z0 + 1 + h, ceu[4]);
+    for (let k = 4; k < h - 2; k += 4) p.ponto(0, y + w - 0.1, Z0 + 1 + k, noite ? "#f6d77a" : "#e8f3fb", 2, 1);
+  }
+  if (noite) {
+    for (const [y, z] of [[5.5, 74], [6.2, 66], [6.7, 77], [7.8, 72], [8.6, 76], [8.3, 63], [5.2, 62]]) p.ponto(0, y, z, "#ffffff");
+    const q = p.em(0, 5.9, 74); p.elipse(q[0], q[1], 4, 4, ceu[3]);
+  } else for (const [y, z, w] of [[8.7, 74, 10], [8.55, 76, 6], [6.6, 69, 9], [6.45, 71, 5]]) p.ponto(0, y, z, ceu[3], w, 2);
+  for (const y of [6.28, 7.66]) p.faceD(y, y + 0.1, 0, Z0, Z1, moldura);
+  p.faceD(J0, J1, 0, 60, 62, moldura);
+  p.poli([p.em(0, J0 - 0.15, Z0 - 2), p.em(0, J1 + 0.15, Z0 - 2), p.em(0.2, J1 + 0.15, Z0 - 2), p.em(0.2, J0 - 0.15, Z0 - 2)], peitoril[0]);
+  p.faceD(J0 - 0.15, J1 + 0.15, 0.2, Z0 - 5, Z0 - 2, peitoril[1]);
+  return noite;
+};
+const disco = (p, y, z, r, cor) => {
+  const pts = [];
+  for (let k = 0; k < 28; k++) { const g = k / 28 * Math.PI * 2; pts.push(p.em(0, y + Math.cos(g) * r / 16, z + Math.sin(g) * r)); }
+  p.poli(pts, cor);
+};
+/* relógio de parede com a hora de verdade */
+const relogioDeParede = (p, hora, RY, RZ, aro) => {
+  for (const [r, cor] of [[10, CONTORNO], [9, aro], [7.2, "#ffffff"]]) disco(p, RY, RZ, r, cor);
+  const ponteiro = (volta, r, cor) => p.risco(p.em(0, RY, RZ), p.em(0, RY - Math.sin(volta * Math.PI * 2) * r / 16, RZ + Math.cos(volta * Math.PI * 2) * r), cor);
+  ponteiro((hora % 12) / 12, 3.6, CONTORNO); ponteiro(hora % 1, 5.6, "#5b6781");
+};
+
+/* No prédio o letreiro vai para a frente da laje e a parede sobe até o andar de cima. */
+const fundoGB = (ctx, hora, noPredio) => {
   const p = new Pincel(ctx);
-  ctx.clearRect(0, 0, LARGURA, ALTURA);
-
+  if (!noPredio) {
   /* laje com espessura */
   p.faceE(0, LX, LY, -9, 0, "#8d97ad"); p.faceD(0, LY, LX, -9, 0, "#a8713c");
   p.faceE(DIVISA, LX, LY, -9, 0, "#b8804a");
   p.faceE(0, LX, LY, -9, -7, "#5f6a83"); p.faceD(0, LY, LX, -9, -7, "#7c5028"); p.faceE(DIVISA, LX, LY, -9, -7, "#8a5a2d");
+  }
 
   /* escritório: carpete em placas */
   for (let x = 0; x < DIVISA; x++) for (let y = 0; y < LY; y++) {
@@ -1062,32 +1251,14 @@ const desenharFundo = (ctx, hora) => {
   p.faceE(DIVISA, LX, 0, 0, 57, "#2f6f80"); p.faceE(DIVISA, LX, 0, 55, 57, "#e9c97a"); p.faceE(DIVISA, LX, 0, 0, 5, "#1f4d5a");
   for (let i = 0; i < 18; i++) p.risco(p.em(DIVISA + 0.5 + i / 2, 0, 54), p.em(DIVISA + 0.5 + i / 2, 0, 5), "#2a6474");
   p.risco(p.em(0, 0, PAREDE), p.em(0, 0, 0), "#c5cfe4");
-  p.poli([p.em(0, 0, PAREDE), p.em(0, LY, PAREDE), p.em(-0.3, LY, PAREDE), p.em(-0.3, -0.3, PAREDE), p.em(LX, -0.3, PAREDE), p.em(LX, 0, PAREDE)], "#ffffff");
-  p.poli([p.em(0, LY, 0), p.em(-0.3, LY, 0), p.em(-0.3, LY, PAREDE), p.em(0, LY, PAREDE)], "#b8c4dc");
-  p.poli([p.em(LX, 0, 0), p.em(LX, -0.3, 0), p.em(LX, -0.3, PAREDE), p.em(LX, 0, PAREDE)], "#c9d3e8");
+  if (!noPredio) {
+    p.poli([p.em(0, 0, PAREDE), p.em(0, LY, PAREDE), p.em(-0.3, LY, PAREDE), p.em(-0.3, -0.3, PAREDE), p.em(LX, -0.3, PAREDE), p.em(LX, 0, PAREDE)], "#ffffff");
+    p.poli([p.em(0, LY, 0), p.em(-0.3, LY, 0), p.em(-0.3, LY, PAREDE), p.em(0, LY, PAREDE)], "#b8c4dc");
+    p.poli([p.em(LX, 0, 0), p.em(LX, -0.3, 0), p.em(LX, -0.3, PAREDE), p.em(LX, 0, PAREDE)], "#c9d3e8");
+  }
 
   /* janelão, com o céu conforme a hora */
-  const noite = hora < 6 || hora >= 18.5, tarde = !noite && hora >= 16.5;
-  const ceu = noite ? ["#1a2350", "#2a3870", "#131a3a", "#f6efc4", "#0f1533"] : tarde ? ["#f7a86b", "#fcd08f", "#5d6b57", "#fff0c0", "#b9705a"] : ["#8fd2f4", "#c9ecfb", "#6fae6b", "#ffffff", "#9db8d2"];
-  const J0 = 4.9, J1 = 9.1, Z0 = 34, Z1 = 82;
-  p.faceD(J0 - 0.12, J1 + 0.12, 0, Z0 - 2, Z1 + 2, CONTORNO); p.faceD(J0 - 0.06, J1 + 0.06, 0, Z0 - 1, Z1 + 1, "#f7f9fd");
-  p.faceD(J0 + 0.06, J1 - 0.06, 0, Z0 + 1, Z1 - 1, ceu[0]); p.faceD(J0 + 0.06, J1 - 0.06, 0, Z0 + 1, Z0 + 20, ceu[1]);
-  for (let i = 0; i < 65; i++) {
-    const y = J0 + 0.08 + i / 16, h = 9 + 4 * Math.sin(i / 7) + 2 * Math.sin(i / 3.1 + 1), q = p.em(0, y, Z0 + 1 + h);
-    if (y < J1 - 0.08) p.ret(q[0] - 1, q[1], 1, Math.round(h), ceu[2]);
-  }
-  for (const [y, w, h] of [[8.5, 0.35, 17], [8.05, 0.3, 12], [7.3, 0.4, 20], [6.3, 0.35, 14], [5.5, 0.3, 18]]) {
-    p.faceD(y, y + w, 0, Z0 + 1, Z0 + 1 + h, ceu[4]);
-    for (let k = 4; k < h - 2; k += 4) p.ponto(0, y + w - 0.1, Z0 + 1 + k, noite ? "#f6d77a" : "#e8f3fb", 2, 1);
-  }
-  if (noite) {
-    for (const [y, z] of [[5.5, 74], [6.2, 66], [6.7, 77], [7.8, 72], [8.6, 76], [8.3, 63], [5.2, 62]]) p.ponto(0, y, z, "#ffffff");
-    const q = p.em(0, 5.9, 74); p.elipse(q[0], q[1], 4, 4, ceu[3]);
-  } else for (const [y, z, w] of [[8.7, 74, 10], [8.55, 76, 6], [6.6, 69, 9], [6.45, 71, 5]]) p.ponto(0, y, z, ceu[3], w, 2);
-  for (const y of [6.28, 7.66]) p.faceD(y, y + 0.1, 0, Z0, Z1, "#f7f9fd");
-  p.faceD(J0, J1, 0, 60, 62, "#f7f9fd");
-  p.poli([p.em(0, J0 - 0.15, Z0 - 2), p.em(0, J1 + 0.15, Z0 - 2), p.em(0.2, J1 + 0.15, Z0 - 2), p.em(0.2, J0 - 0.15, Z0 - 2)], "#ffffff");
-  p.faceD(J0 - 0.15, J1 + 0.15, 0.2, Z0 - 5, Z0 - 2, "#b8c4dc");
+  const noite = janela(p, hora, 4.9, 9.1, 34, 82);
   if (!noite) { ctx.globalAlpha = 0.3; p.piso(0.9, 5.1, 3.2, 6.3, 0, "#fffbe8"); p.piso(0.9, 6.5, 3.2, 7.6, 0, "#fffbe8"); p.piso(0.9, 7.8, 3.2, 9, 0, "#fffbe8"); ctx.globalAlpha = 1; }
 
   /* quadro branco com notas */
@@ -1099,37 +1270,18 @@ const desenharFundo = (ctx, hora) => {
   p.risco(p.em(0, 10.7, 45), p.em(0, 10.05, 52), AZUL); p.risco(p.em(0, 10.7, 44), p.em(0, 10.05, 51), AZUL);
 
   /* relógio de parede, com a hora de verdade, e um quadro abstrato */
-  const RY = 3.9, RZ = 70;
-  for (const [r, cor] of [[10, CONTORNO], [9, AZUL], [7.2, "#ffffff"]]) {
-    const pts = [];
-    for (let k = 0; k < 28; k++) { const g = k / 28 * Math.PI * 2; pts.push(p.em(0, RY + Math.cos(g) * r / 16, RZ + Math.sin(g) * r)); }
-    p.poli(pts, cor);
-  }
-  const ponteiro = (volta, r, cor) => p.risco(p.em(0, RY, RZ), p.em(0, RY - Math.sin(volta * Math.PI * 2) * r / 16, RZ + Math.cos(volta * Math.PI * 2) * r), cor);
-  ponteiro((hora % 12) / 12, 3.6, CONTORNO); ponteiro(hora % 1, 5.6, "#5b6781");
+  relogioDeParede(p, hora, 3.9, 70, AZUL);
   p.faceD(1.0, 2.7, 0, 52, 82, CONTORNO); p.faceD(1.06, 2.64, 0, 53, 81, "#e0a566"); p.faceD(1.16, 2.54, 0, 55, 79, "#f2e3c2");
   p.faceD(1.16, 1.9, 0, 55, 66, "#2b4ba8"); p.faceD(1.6, 2.54, 0, 62, 72, "#f0c04a"); p.faceD(1.3, 1.75, 0, 68, 76, "#5fa7a3");
 
-  /* letreiro, em letras caixa */
-  const escrever = (texto, x, z, k, cor, sombra) => {
-    const b = p.em(x, 0, z);
-    for (const [dx, dy, c] of [[2, 1, sombra], [1, 1, sombra], [0, 0, cor]]) {
-      let u = 0;
-      for (const ch of texto) {
-        const g = LETRAS[ch], acento = g.length - 7;
-        g.forEach((linha, l) => { for (let i = 0; i < linha.length * k; i++) if (linha[Math.floor(i / k)] === "1") p.ret(b[0] + u + i + dx, b[1] + (l - acento) * k + ((u + i) >> 1) + dy, 1, k, c); });
-        u += g[0].length * k + k;
-      }
-    }
-  };
-  escrever("GESTÃO GB ITAGUAÍ", 1.3, 85, 3, "#1b3271", "#e0b04e");
+  if (!noPredio) escrever(p, "GESTÃO GB ITAGUAÍ", p.em(1.3, 0, 85), 3, "#1b3271", "#e0b04e");
 
   /* cardápio da cafeteria */
   p.faceE(17.0, 19.0, 0, 37, 53, CONTORNO); p.faceE(17.06, 18.94, 0, 38, 52, "#22303a");
   p.faceE(17.2, 17.62, 0, 42, 49, "#f3f5f9"); p.faceE(17.62, 17.76, 0, 43, 47, "#f3f5f9"); p.faceE(17.26, 17.56, 0, 47, 48, "#8a5a38");
   for (let i = 0; i < 3; i++) { p.risco(p.em(17.95, 0, 48 - i * 3), p.em(18.5 - (i % 2) * 0.15, 0, 48 - i * 3), "#e9c97a"); p.risco(p.em(18.65, 0, 48 - i * 3), p.em(18.8, 0, 48 - i * 3), "#f3f5f9"); }
 
-  contornar(ctx, LARGURA, ALTURA, "#0d1a3d");
+  if (!noPredio) contornar(ctx, LARGURA, ALTURA, FIO);
 };
 
 /* Superfície de tela: (u, v) de 0 a 1, com u da esquerda para a direita de quem olha. */
@@ -1162,6 +1314,59 @@ const monitor = (p, x0, x1, y, z1 = 34) => {
 };
 /* notebook visto por trás, de quem trabalha virado para nós */
 const notebook = (p, x0, x1) => { p.caixa(x0, 0.2, 14, x1, 0.52, 15, CLARO); p.caixa(x0, 0.52, 15, x1, 0.58, 24, CLARO); p.ponto((x0 + x1) / 2, 0.58, 20, "#8492b0", 2, 2); };
+
+/* embrulho com fita e laço; [topo, frente, lado] do papel e a cor da fita */
+const PAPEIS = [[["#ef6a58", "#d0382b", "#a52a20"], "#ffe08a"], [["#4f79d6", "#2f55b5", "#223f8c"], "#fffdf6"], [["#58b878", "#2f8f55", "#226c40"], "#f2594a"], [["#fffdf6", "#e9e4d8", "#cfc8b8"], "#d0382b"], [["#f6cf6a", "#deac35", "#b58722"], "#2f55b5"]];
+const embrulho = (p, x, y, z, l, h, n) => {
+  const [c, f] = PAPEIS[n % PAPEIS.length], m = l / 2, e = Math.max(0.05, l * 0.13);
+  p.caixa(x, y, z, x + l, y + l, z + h, c);
+  p.faceE(x + m - e, x + m + e, y + l, z, z + h, f); p.faceD(y + m - e, y + m + e, x + l, z, z + h, f);
+  p.piso(x + m - e, y, x + m + e, y + l, z + h, f); p.piso(x, y + m - e, x + l, y + m + e, z + h, f);
+  const q = p.em(x + m, y + m, z + h).map(Math.round);
+  p.ret(q[0] - 4, q[1] - 4, 3, 3, f); p.ret(q[0] + 1, q[1] - 4, 3, 3, f); p.ret(q[0] - 1, q[1] - 3, 2, 3, f); p.ret(q[0] - 3, q[1] - 3, 1, 1, c[2]); p.ret(q[0] + 2, q[1] - 3, 1, 1, c[2]);
+};
+/* pinheiro de Natal em quatro saias, com bolas e estrela */
+const LUZES_DA_ARVORE = [[-12, -15], [-4, -13], [6, -16], [13, -13], [-8, -24], [2, -23], [9, -27], [-5, -34], [5, -36], [-2, -43], [3, -47]];
+const pinheiro = (p, x, y, bolas) => {
+  const [a, b] = p.em(x, y).map(Math.round);
+  p.elipse(a, b - 1, 8, 3, "#7a2a1f"); p.ret(a - 7, b - 9, 14, 8, "#b5402f"); p.ret(a + 3, b - 9, 4, 8, "#8f2f22"); p.ret(a - 8, b - 10, 16, 2, "#e0b04e"); p.ret(a - 2, b - 13, 4, 4, "#6d4429");
+  for (const [base, alto, l0, l1] of [[-11, 18, 5, 19], [-23, 16, 4, 15], [-34, 14, 3, 11], [-44, 12, 1, 7]]) {
+    for (let i = 0; i < alto; i++) {
+      const l = Math.round(l1 + (l0 - l1) * i / (alto - 1)), yy = b + base - i;
+      p.ret(a - l, yy, l * 2, 1, "#2f8a4c"); p.ret(a + Math.round(l * 0.35), yy, l - Math.round(l * 0.35), 1, "#226c3b");
+      if (i > 2 && i % 4 === 1) p.ret(a - l + 2, yy, Math.max(2, Math.round(l * 0.5)), 1, "#58b46c");
+    }
+    for (let k = -l1; k < l1; k += 4) p.ret(a + k, b + base + 1, 2, 1, k > l1 * 0.35 ? "#226c3b" : "#2f8a4c");
+    p.ret(a - l1 + 1, b + base, l1 * 2 - 2, 1, "#1b5a30");
+  }
+  [[-14, -13], [0, -17], [10, -20], [-9, -26], [5, -28], [-4, -37], [6, -39], [0, -49]].forEach(([dx, dy], i) => { p.ret(a + dx, b + dy, 3, 3, bolas[i % bolas.length]); p.ret(a + dx, b + dy, 1, 1, "#ffffff"); });
+  p.ret(a - 1, b - 62, 2, 8, "#ffd75e"); p.ret(a - 4, b - 59, 8, 2, "#ffd75e"); p.ret(a - 2, b - 60, 4, 4, "#fff0a8");
+};
+const piscaDaArvore = (p, t, x, y, cores) => {
+  const [a, b] = p.em(x, y).map(Math.round), k = Math.floor(t / 520);
+  LUZES_DA_ARVORE.forEach(([dx, dy], i) => { if ((i + k) % 3) p.ret(a + dx, b + dy, 2, 2, cores[(i * 2 + 1) % cores.length]); });
+  if (k % 4 === 0) { p.ret(a - 6, b - 58, 2, 1, "#fff7cf"); p.ret(a + 4, b - 58, 2, 1, "#fff7cf"); p.ret(a, b - 65, 1, 2, "#fff7cf"); }
+};
+const cantoDeNatal = s => {
+  const art = s.id === "art", bolas = art ? ["#dcc592", "#fbf9f3", "#d9917a"] : ["#d0382b", "#4f79d6", "#ffd75e"], luzes = art ? ["#fff3c4", "#ffe08a"] : ["#ff7a66", "#ffe27a", "#9fd0ff", "#ffffff"];
+  return [
+    { cru: true, caixa: [19.05, 10.75, 19.85, 11.55], ladrilhos: [[19, 11]], fixo: p => pinheiro(p, 19.45, 11.15, bolas), vivo: (p, t) => piscaDaArvore(p, t, 19.45, 11.15, luzes) },
+    { cru: true, caixa: [18.3, 11.85, 19.92, 12.85], ladrilhos: [[18, 12], [19, 12]], fixo: p => {
+      embrulho(p, 19.32, 11.85, 0, 0.5, 11, 1); embrulho(p, 18.62, 11.95, 0, 0.42, 7, 2); embrulho(p, 19.4, 12.42, 0, 0.36, 6, 4); embrulho(p, 18.95, 12.38, 0, 0.4, 9, 0); embrulho(p, 18.4, 12.45, 0, 0.32, 5, 3); } }
+  ];
+};
+/* cordão de luzes no guarda-corpo do prédio */
+const cordaoDeLuzes = (ctx, t, cores) => {
+  const p = new Pincel(ctx), k = Math.floor(t / 640);
+  for (const [n, em] of [[LX, (u, z) => p.em(u, LY, z)], [LY, (u, z) => p.em(LX, u, z)]]) for (let i = 0; i <= n * 4; i++) {
+    const u = i / 4, q = em(u, 11 - 5 * Math.sin((u / 2.5 % 1) * Math.PI)).map(Math.round);
+    p.ret(q[0] - 2, q[1], 4, 1, "#2b5a3a");
+    if (i % 3 === 1) {
+      const v = i / 3 | 0, acesa = (v + k) % 4;
+      p.ret(q[0] - 3, q[1], 6, 6, "#1d3326"); p.ret(q[0] - 2, q[1] + 1, 4, 4, acesa ? cores[v % cores.length] : "#7d7a68"); if (acesa) p.ret(q[0] - 2, q[1] + 1, 2, 1, "#ffffff");
+    }
+  }
+};
 
 /* Direções: 0 desce à direita, 1 desce à esquerda, 2 sobe à esquerda, 3 sobe à direita. */
 const PASSO = [[1, 0], [0, 1], [-1, 0], [0, -1]];
@@ -1296,65 +1501,10 @@ const MESAS = {
 };
 
 /* lugar: ladrilho de chegada. ajuste: posição exata. olhar: direção. */
-const POSTOS = { "diretor": { lugar: [1, 2], ajuste: [1.42, 2.55], olhar: 0, senta: true, faz: "caneta", confere: "prancheta" } };
+const POSTO_DIRETOR = { lugar: [1, 2], ajuste: [1.42, 2.55], olhar: 0, senta: true, faz: "caneta", confere: "prancheta" };
 
-/* Cada móvel: caixa no piso, ladrilhos que bloqueia, parte fixa e parte viva. */
-const MOVEIS = [
-  /* canto do Diretor */
-  { caixa: [0.95, 2.05, 1.16, 3.05], prior: -1, fixo: p => {
-      p.caixa(1.02, 2.12, 5, 1.14, 2.98, 34, ["#8a5a38", "#6d4429", "#54331e"]); p.faceD(2.2, 2.9, 1.14, 12, 31, "#7d4f31");
-      p.caixa(1.14, 2.15, 6, 1.75, 2.95, 10, ["#8a5a38", "#6d4429", "#54331e"]); p.caixa(1.38, 2.5, 0, 1.5, 2.62, 6, GRAFITE); } },
-  { caixa: [2.05, 1.0, 3.0, 4.1], ladrilhos: [[2, 1], [2, 2], [2, 3]], dono: "diretor", fixo: p => {
-      p.caixa(2.12, 1.08, 0, 2.92, 4.02, 13, [NOGUEIRA[1], NOGUEIRA[1], NOGUEIRA[2]]);
-      p.faceD(1.3, 3.8, 2.92, 3, 10, "#4b2c18"); p.faceD(1.4, 3.7, 2.92, 4, 9, "#6d4429"); p.faceD(2.35, 2.75, 2.92, 5, 8, "#e9c97a");
-      p.caixa(2.02, 1.0, 13, 3.0, 4.1, 16, NOGUEIRA); p.risco(p.em(3.0, 1.0, 16), p.em(3.0, 4.1, 16), "rgba(255,255,255,.3)");
-      /* luminária de mesa, computador e papéis */
-      const q = p.em(2.35, 1.25, 16).map(Math.round); p.ret(q[0] - 3, q[1] - 2, 7, 2, "#c9963a"); p.ret(q[0], q[1] - 10, 1, 9, "#c9963a"); p.ret(q[0] - 4, q[1] - 15, 9, 3, "#2f7d4f"); p.ret(q[0] - 3, q[1] - 17, 7, 2, "#3b9a63"); p.ret(q[0] - 3, q[1] - 12, 7, 1, "#fff3b0");
-      p.caixa(2.3, 3.35, 16, 2.62, 3.85, 17, CLARO); p.caixa(2.62, 3.35, 17, 2.68, 3.85, 26, CLARO); p.faceD(3.56, 3.66, 2.68, 20, 22, "#8492b0");
-      caneca(p, 2.75, 1.75, 16, "#4f79d6"); },
-    vivo: (p, t, uso) => {
-      if (uso === "confere") return;
-      p.piso(2.3, 2.3, 2.84, 2.9, 16.5, CONTORNO); p.piso(2.34, 2.34, 2.8, 2.86, 17, "#c98d4a"); p.piso(2.39, 2.4, 2.75, 2.8, 17, "#fffdf4");
-      const n = uso ? 1 + Math.floor(t / 700) % 3 : 2;
-      for (let i = 0; i < n; i++) p.risco(p.em(2.46 + i * 0.1, 2.7, 17), p.em(2.46 + i * 0.1, 2.48, 17), "#8b96ab"); } },
-  { caixa: [0.1, 0.1, 0.8, 0.8], ladrilhos: [[0, 0]], fixo: p => luminaria(p, 0.45, 0.45) },
-  { caixa: [0.1, 4.45, 0.75, 5.15], ladrilhos: [[0, 4]], fixo: p => vaso(p, 0.45, 4.8) },
-
-  /* parede da esquerda: armário com impressora, planta */
-  { caixa: [0.05, 6, 0.95, 8], ladrilhos: [[0, 6], [0, 7]], fixo: p => {
-      p.caixa(0.08, 6.04, 0, 0.9, 7.96, 14, CLARO);
-      for (let i = 0; i < 3; i++) { p.faceD(6.1 + i * 0.63, 6.66 + i * 0.63, 0.9, 2, 12, "#c3cde0"); p.faceD(6.3 + i * 0.63, 6.46 + i * 0.63, 0.9, 9, 10, "#5b6781"); }
-      p.caixa(0.15, 6.7, 14, 0.8, 7.7, 24, ["#5a6780", "#434c61", "#363f54"]); p.caixa(0.25, 6.85, 24, 0.7, 7.55, 27, GRAFITE);
-      p.faceD(6.85, 7.55, 0.8, 16, 18, "#161b28"); p.piso(0.8, 6.95, 1.02, 7.45, 16, "#ffffff"); p.faceD(6.8, 7.0, 0.8, 20, 22, "#7fe08d"); } },
-  { caixa: [0.1, 12.1, 0.8, 12.8], ladrilhos: [[0, 12]], fixo: p => vaso(p, 0.5, 12.4) },
-
-  /* parede do fundo: estante, bebedouro, planta */
-  { caixa: [5, 0.05, 7.4, 0.65], ladrilhos: [[5, 0], [6, 0], [7, 0]], fixo: p => {
-      p.caixa(5.02, 0.06, 0, 7.4, 0.6, 46, MADEIRA); p.faceE(5.1, 7.32, 0.6, 3, 44, "#7c5028");
-      const livros = ["#2b4ba8", "#f0c04a", "#5fa7a3", "#e8925a", "#f3f5f9", "#7a55c7", "#8fd0a5", "#4f79d6"];
-      for (let n = 0; n < 3; n++) {
-        const z = 4 + n * 13.5; p.faceE(5.1, 7.32, 0.6, z - 1.5, z, MADEIRA[0]);
-        for (let i = 0; i < 17; i++) { if ((i + n * 5) % 7 === 6) continue; p.faceE(5.16 + i * 0.125, 5.27 + i * 0.125, 0.6, z, z + 7 + ((i * 5 + n * 3) % 4), livros[(i * 3 + n) % 8]); }
-      }
-      p.faceE(6.1, 6.4, 0.6, 31, 39, "#7c5028"); const q = p.em(6.25, 0.6, 31).map(Math.round); p.ret(q[0] - 2, q[1] - 7, 5, 4, "#f0c04a"); p.ret(q[0], q[1] - 3, 1, 2, "#c9963a"); p.ret(q[0] - 1, q[1] - 1, 3, 1, "#c9963a"); } },
-  { caixa: [8.15, 0.1, 8.75, 0.7], ladrilhos: [[8, 0]], fixo: p => {
-      p.caixa(8.18, 0.12, 0, 8.7, 0.64, 24, CLARO); p.faceE(8.26, 8.62, 0.64, 13, 19, "#8b96ab"); p.faceE(8.3, 8.4, 0.64, 15, 17, "#4f79d6"); p.faceE(8.48, 8.58, 0.64, 15, 17, "#e8743b");
-      const q = p.em(8.44, 0.38, 24).map(Math.round); p.ret(q[0] - 3, q[1] - 2, 6, 2, "#6fb7e0"); p.ret(q[0] - 5, q[1] - 13, 10, 11, "#a9dcf2"); p.ret(q[0] - 4, q[1] - 14, 8, 1, "#c9ecfb"); p.ret(q[0] - 5, q[1] - 9, 10, 7, "#6fb7e0"); p.ret(q[0] - 4, q[1] - 12, 2, 8, "#e6f7fe"); } },
-  { caixa: [9.6, 0.1, 10.3, 0.8], ladrilhos: [[9, 0]], fixo: p => vaso(p, 9.95, 0.5) },
-
-  /* divisória baixa com plantas */
-  ...[[0.1, 3], [5, 10.9]].map(([y0, y1]) => ({
-    caixa: [11, y0, 11.3, y1], ladrilhos: Array.from({ length: Math.ceil(y1) - Math.floor(y0) }, (_, i) => [11, Math.floor(y0) + i]), fixo: p => {
-      p.caixa(11, y0, 0, 11.28, y1, 10, CLARO); p.piso(11.04, y0 + 0.05, 11.24, y1 - 0.05, 10, "#6d4a28");
-      for (let i = 0, y = y0 + 0.2; y < y1 - 0.1; i++, y += 0.24) {
-        const q = p.em(11.14, y, 10).map(Math.round), h = 4 + (i * 7) % 4;
-        p.ret(q[0] - 3, q[1] - h, 6, h, "#3f9a56"); p.ret(q[0] - 3, q[1] - 2, 6, 2, "#2b7341"); p.ret(q[0] - 1 + (i % 3) - 1, q[1] - h - 1, 2, 2, "#74c983");
-      } } })),
-
-  /* fliperamas */
-  ...[["#d9559c", "#ab3777", "#7a2355", "#7fd1e8"], ["#f0b93a", "#c98f1f", "#94671a", "#d9559c"], ["#4f79d6", "#2b4ba8", "#1f3a8a", "#f0c04a"]].map((c, k) => {
-    const x = 11.75 + k * 1.45;
-    return { caixa: [x, 0.05, x + 0.95, 0.95], ladrilhos: [[Math.floor(x), 0], [Math.floor(x + 0.9), 0]], jogo: k, fixo: p => {
+/* fliperama k na posição x, com as cores do gabinete */
+const fliperama = (k, x, c) => ({ nome: "fliperama " + k, caixa: [x, 0.05, x + 0.95, 0.95], ladrilhos: [[Math.floor(x), 0], [Math.floor(x + 0.9), 0]], fixo: p => {
       p.caixa(x, 0.1, 0, x + 0.92, 0.8, 19, c); p.caixa(x, 0.1, 19, x + 0.92, 0.52, 48, c); p.caixa(x, 0.1, 40, x + 0.92, 0.78, 48, c);
       p.faceE(x + 0.08, x + 0.84, 0.52, 21, 40, "#161b28");
       p.caixa(x, 0.52, 17, x + 0.92, 0.94, 20, ["#363f54", c[1], c[2]]);
@@ -1375,8 +1525,64 @@ const MOVEIS = [
           s(0, 0, 1, 1, "#8fd2f4"); s(0, 0, 1, 0.6, "#3b9a63"); s(0.26, 0, 0.74, 0.4, "#5a6780"); s(0.36, 0.4, 0.64, 0.6, "#5a6780");
           for (let i = 0; i < 3; i++) { const v = ((i / 3 + 1 - (t / 900) % 1) % 1) * 0.6; s(0.47, v, 0.53, v + 0.08, "#ffffff"); }
           const n = 0.5 + Math.sin(t / 600) * 0.14; s(n - 0.11, 0.06, n + 0.11, 0.2, "#e8743b");
-        } } };
-  }),
+        } } });
+
+/* Cada móvel: caixa no piso, ladrilhos que bloqueia, parte fixa e parte viva.
+   O nome só existe no que o segundo andar troca por outra coisa. */
+const moveisBase = s => [
+  /* canto do Diretor */
+  { caixa: [0.95, 2.05, 1.16, 3.05], prior: -1, fixo: p => {
+      p.caixa(1.02, 2.12, 5, 1.14, 2.98, 34, ["#8a5a38", "#6d4429", "#54331e"]); p.faceD(2.2, 2.9, 1.14, 12, 31, "#7d4f31");
+      p.caixa(1.14, 2.15, 6, 1.75, 2.95, 10, ["#8a5a38", "#6d4429", "#54331e"]); p.caixa(1.38, 2.5, 0, 1.5, 2.62, 6, GRAFITE); } },
+  { caixa: [2.05, 1.0, 3.0, 4.1], ladrilhos: [[2, 1], [2, 2], [2, 3]], dono: "diretor", fixo: p => {
+      p.caixa(2.12, 1.08, 0, 2.92, 4.02, 13, [NOGUEIRA[1], NOGUEIRA[1], NOGUEIRA[2]]);
+      p.faceD(1.3, 3.8, 2.92, 3, 10, "#4b2c18"); p.faceD(1.4, 3.7, 2.92, 4, 9, "#6d4429"); p.faceD(2.35, 2.75, 2.92, 5, 8, "#e9c97a");
+      p.caixa(2.02, 1.0, 13, 3.0, 4.1, 16, NOGUEIRA); p.risco(p.em(3.0, 1.0, 16), p.em(3.0, 4.1, 16), "rgba(255,255,255,.3)");
+      /* luminária de mesa, computador e papéis */
+      const q = p.em(2.35, 1.25, 16).map(Math.round); p.ret(q[0] - 3, q[1] - 2, 7, 2, "#c9963a"); p.ret(q[0], q[1] - 10, 1, 9, "#c9963a"); p.ret(q[0] - 4, q[1] - 15, 9, 3, "#2f7d4f"); p.ret(q[0] - 3, q[1] - 17, 7, 2, "#3b9a63"); p.ret(q[0] - 3, q[1] - 12, 7, 1, "#fff3b0");
+      p.caixa(2.3, 3.35, 16, 2.62, 3.85, 17, CLARO); p.caixa(2.62, 3.35, 17, 2.68, 3.85, 26, CLARO); p.faceD(3.56, 3.66, 2.68, 20, 22, "#8492b0");
+      caneca(p, 2.75, 1.75, 16, "#4f79d6"); if (NATAL) embrulho(p, 2.5, 2.96, 16, 0.36, 7, 0); },
+    vivo: (p, t, uso) => {
+      if (uso === "confere") return;
+      p.piso(2.3, 2.3, 2.84, 2.9, 16.5, CONTORNO); p.piso(2.34, 2.34, 2.8, 2.86, 17, "#c98d4a"); p.piso(2.39, 2.4, 2.75, 2.8, 17, "#fffdf4");
+      const n = uso ? 1 + Math.floor(t / 700) % 3 : 2;
+      for (let i = 0; i < n; i++) p.risco(p.em(2.46 + i * 0.1, 2.7, 17), p.em(2.46 + i * 0.1, 2.48, 17), "#8b96ab"); } },
+  { caixa: [0.1, 0.1, 0.8, 0.8], ladrilhos: [[0, 0]], fixo: p => luminaria(p, 0.45, 0.45) },
+  { caixa: [0.1, 4.45, 0.75, 5.15], ladrilhos: [[0, 4]], fixo: p => vaso(p, 0.45, 4.8) },
+
+  /* parede da esquerda: armário com impressora, planta */
+  { nome: "armário", caixa: [0.05, 6, 0.95, 8], ladrilhos: [[0, 6], [0, 7]], fixo: p => {
+      p.caixa(0.08, 6.04, 0, 0.9, 7.96, 14, CLARO);
+      for (let i = 0; i < 3; i++) { p.faceD(6.1 + i * 0.63, 6.66 + i * 0.63, 0.9, 2, 12, "#c3cde0"); p.faceD(6.3 + i * 0.63, 6.46 + i * 0.63, 0.9, 9, 10, "#5b6781"); }
+      p.caixa(0.15, 6.7, 14, 0.8, 7.7, 24, ["#5a6780", "#434c61", "#363f54"]); p.caixa(0.25, 6.85, 24, 0.7, 7.55, 27, GRAFITE);
+      p.faceD(6.85, 7.55, 0.8, 16, 18, "#161b28"); p.piso(0.8, 6.95, 1.02, 7.45, 16, "#ffffff"); p.faceD(6.8, 7.0, 0.8, 20, 22, "#7fe08d"); } },
+  { caixa: [0.1, 12.1, 0.8, 12.8], ladrilhos: [[0, 12]], fixo: p => vaso(p, 0.5, 12.4) },
+
+  /* parede do fundo: estante, bebedouro, planta */
+  { nome: "estante", caixa: [5, 0.05, 7.4, 0.65], ladrilhos: [[5, 0], [6, 0], [7, 0]], fixo: p => {
+      p.caixa(5.02, 0.06, 0, 7.4, 0.6, 46, MADEIRA); p.faceE(5.1, 7.32, 0.6, 3, 44, "#7c5028");
+      const livros = ["#2b4ba8", "#f0c04a", "#5fa7a3", "#e8925a", "#f3f5f9", "#7a55c7", "#8fd0a5", "#4f79d6"];
+      for (let n = 0; n < 3; n++) {
+        const z = 4 + n * 13.5; p.faceE(5.1, 7.32, 0.6, z - 1.5, z, MADEIRA[0]);
+        for (let i = 0; i < 17; i++) { if ((i + n * 5) % 7 === 6) continue; p.faceE(5.16 + i * 0.125, 5.27 + i * 0.125, 0.6, z, z + 7 + ((i * 5 + n * 3) % 4), livros[(i * 3 + n) % 8]); }
+      }
+      p.faceE(6.1, 6.4, 0.6, 31, 39, "#7c5028"); const q = p.em(6.25, 0.6, 31).map(Math.round); p.ret(q[0] - 2, q[1] - 7, 5, 4, "#f0c04a"); p.ret(q[0], q[1] - 3, 1, 2, "#c9963a"); p.ret(q[0] - 1, q[1] - 1, 3, 1, "#c9963a"); } },
+  { nome: "bebedouro", caixa: [8.15, 0.1, 8.75, 0.7], ladrilhos: [[8, 0]], fixo: p => {
+      p.caixa(8.18, 0.12, 0, 8.7, 0.64, 24, CLARO); p.faceE(8.26, 8.62, 0.64, 13, 19, "#8b96ab"); p.faceE(8.3, 8.4, 0.64, 15, 17, "#4f79d6"); p.faceE(8.48, 8.58, 0.64, 15, 17, "#e8743b");
+      const q = p.em(8.44, 0.38, 24).map(Math.round); p.ret(q[0] - 3, q[1] - 2, 6, 2, "#6fb7e0"); p.ret(q[0] - 5, q[1] - 13, 10, 11, "#a9dcf2"); p.ret(q[0] - 4, q[1] - 14, 8, 1, "#c9ecfb"); p.ret(q[0] - 5, q[1] - 9, 10, 7, "#6fb7e0"); p.ret(q[0] - 4, q[1] - 12, 2, 8, "#e6f7fe"); } },
+  { nome: "planta do fundo", caixa: [9.6, 0.1, 10.3, 0.8], ladrilhos: [[9, 0]], fixo: p => vaso(p, 9.95, 0.5) },
+
+  /* divisória baixa com plantas */
+  ...[[0.1, 3], [5, 10.9]].map(([y0, y1], i) => ({
+    nome: "divisória " + i, caixa: [11, y0, 11.3, y1], ladrilhos: Array.from({ length: Math.ceil(y1) - Math.floor(y0) }, (_, i) => [11, Math.floor(y0) + i]), fixo: p => {
+      p.caixa(11, y0, 0, 11.28, y1, 10, CLARO); p.piso(11.04, y0 + 0.05, 11.24, y1 - 0.05, 10, "#6d4a28");
+      for (let i = 0, y = y0 + 0.2; y < y1 - 0.1; i++, y += 0.24) {
+        const q = p.em(11.14, y, 10).map(Math.round), h = 4 + (i * 7) % 4;
+        p.ret(q[0] - 3, q[1] - h, 6, h, "#3f9a56"); p.ret(q[0] - 3, q[1] - 2, 6, 2, "#2b7341"); p.ret(q[0] - 1 + (i % 3) - 1, q[1] - h - 1, 2, 2, "#74c983");
+      } } })),
+
+  /* fliperamas */
+  ...[["#d9559c", "#ab3777", "#7a2355", "#7fd1e8"], ["#f0b93a", "#c98f1f", "#94671a", "#d9559c"], ["#4f79d6", "#2b4ba8", "#1f3a8a", "#f0c04a"]].map((c, k) => fliperama(k, 11.75 + k * 1.45, c)),
 
   /* cafeteria: balcão do fundo, geladeira, balcão da frente e banquetas */
   { caixa: [16.2, 0.05, 18.85, 0.9], ladrilhos: [[16, 0], [17, 0], [18, 0]], fixo: p => {
@@ -1403,7 +1609,7 @@ const MOVEIS = [
       const q = p.em(x, 3.4).map(Math.round); p.ret(q[0] - 5, q[1] - 1, 10, 3, "#4d5870"); p.ret(q[0] - 1, q[1] - 12, 2, 12, "#8b96ab"); p.ret(q[0] - 4, q[1] - 6, 8, 1, "#8b96ab"); p.elipse(q[0], q[1] - 13, 7, 3, "#5fa7a3"); p.elipse(q[0], q[1] - 14, 6, 2, "#7fc4bf"); } })),
 
   /* mesa de sinuca */
-  { caixa: [13, 5.05, 16.6, 7], ladrilhos: [[13, 5], [14, 5], [15, 5], [16, 5], [13, 6], [14, 6], [15, 6], [16, 6]], sinuca: true, fixo: p => {
+  { caixa: [13, 5.05, 16.6, 7], ladrilhos: [[13, 5], [14, 5], [15, 5], [16, 5], [13, 6], [14, 6], [15, 6], [16, 6]], fixo: p => {
       for (const [x, y] of [[13.12, 5.17], [16.18, 5.17], [13.12, 6.58], [16.18, 6.58]]) p.caixa(x, y, 0, x + 0.3, y + 0.3, 9, NOGUEIRA);
       p.caixa(13.03, 5.08, 8, 16.57, 6.97, 15, NOGUEIRA); p.caixa(13, 5.05, 13, 16.6, 7, 16, ["#a8703f", "#8a5530", "#6d4024"]);
       p.piso(13.2, 5.25, 16.4, 6.8, 16, "#17704a"); p.piso(13.28, 5.33, 16.32, 6.72, 15, "#23935f");
@@ -1411,15 +1617,15 @@ const MOVEIS = [
       for (const x of [13.24, 14.8, 16.36]) for (const y of [5.29, 6.76]) { const q = p.em(x, y, 16); p.elipse(q[0], q[1], 3, 1, "#0f1a18"); p.ret(q[0] - 2, q[1] - 1, 4, 3, "#0f1a18"); }
       for (let i = 0; i < 6; i++) { p.ponto(13.6 + i * 0.5, 6.97, 15, "#f3dfaf", 1, 1); } },
     vivo: p => {
-      if (!sinuca.gente) { p.risco(p.em(13.5, 6.5, 16), p.em(15.6, 5.75, 16), "#17704a"); p.risco(p.em(13.5, 6.5, 17), p.em(15.6, 5.75, 17), "#e9c48a"); p.risco(p.em(13.5, 6.5, 17), p.em(14.1, 6.28, 17), "#8a4a2a"); }
-      for (const b of sinuca.bolas.slice().sort((a, b) => a.x + a.y - b.x - b.y)) { const q = p.em(b.x, b.y, 15).map(Math.round); p.ret(q[0] - 1, q[1], 3, 1, "#17704a"); p.ret(q[0] - 1, q[1] - 3, 3, 3, b.cor); p.ret(q[0], q[1] - 3, 1, 1, "#ffffff"); }
-      if (sinuca.mira) {
-        const b = sinuca.bolas[0], [ax, ay] = sinuca.mira, d = Math.hypot(b.x - ax, b.y - ay), ux = (b.x - ax) / d, uy = (b.y - ay) / d;
-        const fim = Math.min(d - 0.2, 2.3) - sinuca.recuo, ini = fim - 2.4, z = f => 19 - 2.5 * Math.max(0, Math.min(1, f / Math.max(0.5, d)));
+      if (!s.sinuca.gente) { p.risco(p.em(13.5, 6.5, 16), p.em(15.6, 5.75, 16), "#17704a"); p.risco(p.em(13.5, 6.5, 17), p.em(15.6, 5.75, 17), "#e9c48a"); p.risco(p.em(13.5, 6.5, 17), p.em(14.1, 6.28, 17), "#8a4a2a"); }
+      for (const b of s.sinuca.bolas.slice().sort((a, b) => a.x + a.y - b.x - b.y)) { const q = p.em(b.x, b.y, 15).map(Math.round); p.ret(q[0] - 1, q[1], 3, 1, "#17704a"); p.ret(q[0] - 1, q[1] - 3, 3, 3, b.cor); p.ret(q[0], q[1] - 3, 1, 1, "#ffffff"); }
+      if (s.sinuca.mira) {
+        const b = s.sinuca.bolas[0], [ax, ay] = s.sinuca.mira, d = Math.hypot(b.x - ax, b.y - ay), ux = (b.x - ax) / d, uy = (b.y - ay) / d;
+        const fim = Math.min(d - 0.2, 2.3) - s.sinuca.recuo, ini = fim - 2.4, z = f => 19 - 2.5 * Math.max(0, Math.min(1, f / Math.max(0.5, d)));
         const ponto = (f, dz) => p.em(ax + ux * f, ay + uy * f, z(f) + dz);
         p.risco(ponto(Math.max(ini, -0.2), -1), ponto(fim, -1), CONTORNO); p.risco(ponto(Math.max(ini, -0.2), 0), ponto(fim, 0), "#f0cf98"); p.risco(ponto(Math.max(ini, -0.2), 0), ponto(ini + 0.9, 0), "#8a4a2a");
       } } },
-  { caixa: [19.35, 6.2, 19.8, 7.6], ladrilhos: [[19, 7.6], [19, 7]], fixo: p => {
+  { nome: "taqueira", caixa: [19.35, 6.2, 19.8, 7.6], ladrilhos: [[19, 6], [19, 7]], fixo: p => {
       p.caixa(19.4, 6.22, 0, 19.75, 7.55, 4, NOGUEIRA); p.caixa(19.4, 6.22, 28, 19.75, 7.55, 31, NOGUEIRA); p.caixa(19.4, 6.22, 4, 19.5, 6.34, 28, NOGUEIRA); p.caixa(19.4, 7.43, 4, 19.5, 7.55, 28, NOGUEIRA);
       for (let i = 0; i < 4; i++) { p.risco(p.em(19.6, 6.5 + i * 0.24, 40), p.em(19.6, 6.5 + i * 0.24, 18), "#e9c48a"); p.risco(p.em(19.6, 6.5 + i * 0.24, 18), p.em(19.6, 6.5 + i * 0.24, 4), "#8a4a2a"); } } },
 
@@ -1438,7 +1644,7 @@ const MOVEIS = [
   { caixa: [14.72, 11.75, 14.9, 12.3], fixo: p => p.caixa(14.74, 11.75, 3, 14.9, 12.36, 15, ["#f39a6a", "#d0733f", "#a8552a"]) },
   { caixa: [13.85, 9.95, 15.45, 10.85], ladrilhos: [[14, 10], [15, 10]], fixo: p => {
       mesaAberta(p, 13.9, 10.0, 15.4, 10.8, 9, MADEIRA, NOGUEIRA); p.caixa(14.1, 10.2, 9, 14.6, 10.55, 10, ["#4f79d6", "#2b4ba8", "#1f3a8a"]); p.caixa(14.14, 10.24, 10, 14.56, 10.5, 11, ["#f3f5f9", "#c3cde0", "#aebad3"]); caneca(p, 15.0, 10.4, 9, "#ffffff"); } },
-  { caixa: [11.35, 9.2, 11.9, 11.9], ladrilhos: [[11, 11]], fixo: p => {
+  { nome: "televisão", caixa: [11.35, 9.2, 11.9, 11.9], ladrilhos: [[11, 11]], fixo: p => {
       p.caixa(11.36, 9.25, 0, 11.88, 11.85, 9, NOGUEIRA); p.faceD(9.35, 10.5, 11.88, 2, 7, NOGUEIRA[1]); p.faceD(10.6, 11.75, 11.88, 2, 7, NOGUEIRA[1]);
       p.caixa(11.5, 10.35, 9, 11.7, 10.75, 12, GRAFITE); p.caixa(11.56, 9.4, 12, 11.66, 11.7, 37, ["#363f54", "#272e40", "#161b28"]); },
     vivo: (p, t) => {
@@ -1451,7 +1657,7 @@ const MOVEIS = [
   { caixa: [18.3, 8.2, 18.95, 8.85], ladrilhos: [[18, 8]], fixo: p => {
       const q = p.em(18.62, 8.52).map(Math.round); p.elipse(q[0], q[1], 7, 3, "#4d5870"); p.ret(q[0] - 1, q[1] - 20, 3, 20, "#8b96ab"); p.elipse(q[0], q[1] - 19, 12, 5, "#aebad3"); p.elipse(q[0], q[1] - 21, 12, 5, "#f7f9fd");
       p.ret(q[0] - 5, q[1] - 25, 4, 4, "#ffffff"); p.ret(q[0] - 5, q[1] - 25, 4, 1, "#6b4028"); p.ret(q[0] + 3, q[1] - 23, 4, 4, "#f0c04a"); p.ret(q[0] + 3, q[1] - 23, 4, 1, "#6b4028"); } },
-  { caixa: [19.1, 10.8, 19.8, 11.5], ladrilhos: [[19, 11]], fixo: p => vaso(p, 19.45, 11.15) }
+  ...(NATAL ? cantoDeNatal(s) : [{ caixa: [19.1, 10.8, 19.8, 11.5], ladrilhos: [[19, 11]], fixo: p => vaso(p, 19.45, 11.15) }])
 ];
 const luminaria = (p, x, y) => {
   const q = p.em(x, y).map(Math.round);
@@ -1461,28 +1667,33 @@ const luminaria = (p, x, y) => {
 };
 
 /* mesas das ilhas, com cadeira e posto de cada um */
-for (const [id, m] of Object.entries(MESAS)) {
-  const [x, y] = m.em, a = m.lado === "a", px = x + (a ? 1.5 : 0.65), py = y + (a ? -0.42 : 1.42), [cor, corS] = m.cadeira;
-  POSTOS[id] = { lugar: [Math.floor(px), Math.floor(py)], ajuste: [px, py], olhar: a ? 1 : 3, senta: true, faz: m.faz, confere: m.confere };
-  MOVEIS.push({ caixa: [x + 0.02, y + 0.02, x + 1.98, y + 0.98], ladrilhos: [[x, y], [x + 1, y]], desloca: [x, y], dono: id,
+const porMesas = (s, lugares, cadeiras, balcao) => Object.entries(MESAS).forEach(([id, m], i) => {
+  const [x, y] = lugares ? lugares[id] : m.em, a = m.lado === "a", px = x + (a ? 1.5 : 0.65), py = y + (a ? -0.42 : 1.42), [cor, corS] = cadeiras ? cadeiras[i % cadeiras.length] : m.cadeira;
+  const presente = NATAL, naMesa = !a || !!(balcao && balcao.includes(id));
+  s.postos[id] = { lugar: [Math.floor(px), Math.floor(py)], ajuste: [px, py], olhar: a ? 1 : 3, senta: true, faz: m.faz, confere: m.confere };
+  s.moveis.push({ caixa: [x + 0.02, y + 0.02, x + 1.98, y + 0.98], ladrilhos: [[x, y], [x + 1, y]], desloca: [x, y], dono: id,
     fixo: p => {
       mesaAberta(p, 0.03, 0.05, 1.97, 0.95, 14, ["#f6f1e7", "#d9cfbd", "#bfb39d"]);
+      if (balcao && balcao.includes(id)) frenteDeBalcao(p);
       if (!a) { p.caixa(1.3, 0.15, 0, 1.85, 0.88, 11, CLARO); p.faceE(1.36, 1.79, 0.88, 6.4, 7, "#8b96ab"); p.faceE(1.36, 1.79, 0.88, 3, 3.6, "#8b96ab"); }
       m.fixo(p);
+      if (presente && naMesa) embrulho(p, a ? 0.06 : 1.5, a ? 0.58 : 0.52, 14, 0.36, 7, i);
     }, vivo: m.vivo });
-  MOVEIS.push({ caixa: [px - 0.3, py - 0.3, px + 0.3, py + 0.3], prior: -1, fixo: p => {
+  /* quem senta atrás dos monitores recebe o presente ao lado da cadeira, para dar para ver */
+  if (presente && !naMesa) s.moveis.push({ caixa: [x + 1.56, y - 1.06, x + 1.94, y - 0.7], fixo: p => embrulho(p, x + 1.57, y - 1.05, 0, 0.36, 9, i) });
+  s.moveis.push({ caixa: [px - 0.3, py - 0.3, px + 0.3, py + 0.3], prior: -1, fixo: p => {
     const q = p.em(px, py).map(Math.round);
     p.ret(q[0] - 6, q[1] - 1, 12, 2, "#363f54"); p.ret(q[0] - 1, q[1] - 3, 2, 6, "#363f54"); p.ret(q[0] - 1, q[1] - 7, 2, 6, "#5a6780");
     p.caixa(px - 0.28, py - 0.28, 7, px + 0.28, py + 0.28, 9, [cor, corS, corS]);
     if (a) p.caixa(px - 0.26, py - 0.34, 11, px + 0.26, py - 0.26, 25, [cor, corS, corS]);
   } });
-  if (!a) MOVEIS.push({ caixa: [px - 0.28, py + 0.27, px + 0.28, py + 0.4], fixo: p => p.caixa(px - 0.26, py + 0.29, 10, px + 0.26, py + 0.37, 22, [cor, corS, corS]) });
-}
+  if (!a) s.moveis.push({ caixa: [px - 0.28, py + 0.27, px + 0.28, py + 0.4], fixo: p => p.caixa(px - 0.26, py + 0.29, 10, px + 0.26, py + 0.37, 22, [cor, corS, corS]) });
+});
 
 /* --------------------------------------------------------------------------
    O que fazer quando se está livre. É só cenário: não vira dado nem texto.
    -------------------------------------------------------------------------- */
-const LAZER = [
+const LAZER_GB = [
   { tipo: "sinuca", lugar: [14, 4], ajuste: [14.35, 4.62], olhar: 1 },
   { tipo: "sinuca", lugar: [12, 6], ajuste: [12.55, 6.05], olhar: 0 },
   { tipo: "sinuca", lugar: [15, 7], ajuste: [15.9, 7.42], olhar: 3 },
@@ -1502,40 +1713,449 @@ const LAZER = [
   { tipo: "papo", lugar: [18, 7], ajuste: [18.8, 7.6], olhar: 1, pose: "conversa" }
 ];
 
-/* bolas da sinuca: a cada tacada, algumas rolam para outro ponto da mesa */
-const sinuca = { bolas: [], gente: 0, mira: null, recuo: 0, vez: 0, ate: 0, bateu: false };
-const arrumarBolas = () => {
-  const cores = ["#f0c04a", "#e8743b", "#7a55c7", "#4f79d6", "#d9559c", "#1b1626"];
-  sinuca.bolas = [{ x: 13.8, y: 6.02, cor: "#ffffff" }];
-  let n = 0;
-  for (let f = 0; f < 3; f++) for (let k = 0; k <= f; k++) sinuca.bolas.push({ x: 15.1 + f * 0.24, y: 6.02 + (k - f / 2) * 0.28, cor: cores[n++] });
-  for (const b of sinuca.bolas) { b.ax = b.x; b.ay = b.y; }
+/* --------------------------------------------------------------------------
+   Segundo andar: Art Barra. Papel creme, fio dourado e letras em grafite.
+   -------------------------------------------------------------------------- */
+const OURO = "#c2a266", OURO_E = "#97793f", OURO_C = "#dcc592", CREME = "#f1eee6", GRAFITE_ART = "#3f4a4c", FIO_ART = "#232b2d";
+const MARMORE = ["#fbf9f3", "#e2dccd", "#c9c2b1"], CREMOSO = ["#fbf9f3", "#efeadd", "#d9d2c1"];
+/* os móveis comuns aos dois andares trocam de cor por esta tabela */
+const TROCA_ART = {
+  "#e0a566": "#e9d8b6", "#c08446": "#d2bd92", "#9c6632": "#b39b6c",
+  "#96613c": "#dccaa3", "#774a2c": "#c0a878", "#5b3720": "#9a8355",
+  "#f7f9fd": "#fbf9f3", "#cfd8e9": "#e2dccd", "#aebad3": "#c9c2b1", "#c3cde0": "#ddd6c6", "#f3f5f9": "#f8f5ec", "#dfe5f0": "#ece7da", "#8492b0": "#a79f8d", "#8b96ab": "#a39c8c",
+  "#4d5870": "#667375", "#363f54": "#4a5658", "#272e40": "#343e40", "#5a6780": "#74807f", "#434c61": "#556163",
+  "#8a5a38": "#5d696b", "#6d4429": "#465153", "#54331e": "#343e40", "#7d4f31": "#515d5f", "#4b2c18": "#a68f5f",
+  "#2f7d4f": "#c2a266", "#3b9a63": "#d6bd84", "#c9963a": "#97793f", "#c98d4a": "#c2a266",
+  "#f0b93a": "#f4eee0", "#cf9726": "#d9cfb9", "#a87718": "#bcb097", "#f9cc62": "#fffcf4", "#e3a92e": "#e9e1cf",
+  "#7fc4bf": "#b3c5b5", "#3f8f8a": "#8aa190", "#2f6f6b": "#6b8371", "#5fa7a3": "#c2a266",
+  "#f39a6a": "#ead0c1", "#d0733f": "#cbab99", "#a8552a": "#ab8a78",
+  "#17704a": "#4d5a5c", "#23935f": "#64737a", "#37ab75": "#84928f", "#0f1a18": "#262e30",
+  "#a8703f": "#dcc592", "#8a5530": "#b3945a", "#6d4024": "#8d713f",
+  "#d9559c": "#a9bfae", "#ab3777": "#869f8c", "#7a2355": "#667f6d", "#c98f1f": "#d8ccb0", "#94671a": "#b3a583",
+  "#4f79d6": "#8a9b9c", "#2b4ba8": "#5d6b6d", "#1f3a8a": "#465153", "#1b3271": "#3f4a4c", "#1d2436": "#2b3436", "#27304a": "#38434a",
+  "#12234f": "#2b383b", "#22387a": "#46565a", "#5b8df0": "#c2a266", "#a9c0ee": "#c9d3cf",
+  "#7fd1e8": "#dfe9e2", "#f0c04a": "#d8bc7e", "#e8743b": "#c98f72", "#d0382b": "#b9785c",
+  "#4a3226": "#4f5b5d", "#38251b": "#3a4446", "#e9743b": "#dcc592", "#c95a24": "#b3945a", "#9c4218": "#8d713f",
+  "#7c5028": "#cfc2a2", "#a86f3d": "#f1ebdc", "#8a5a2d": "#dcd3bd", "#6fb7e0": "#b9cbc6",
+  "#e08a5a": "#f8f5ec", "#c86f43": "#e6dfcf", "#a5552f": "#c4b99f",
+  "#f6f1e7": "#fbf8ef", "#d9cfbd": "#e6dfce", "#bfb39d": "#cbc2ae"
 };
-arrumarBolas();
+
+/* tampo das placas dos dois consultórios, na parede do fundo; o texto vem do banco */
+const PLACAS = [[4.65, 8.45], [8.95, 12.75]].map(([x0, x1]) => ({ x0, x1, z0: 33, z1: 58 }));
+
+const fundoArt = (ctx, hora, noPredio) => {
+  const p = new Pincel(ctx);
+  if (!noPredio) {
+    p.faceE(0, LX, LY, -9, 0, "#d9d2c1"); p.faceD(0, LY, LX, -9, 0, "#c4bba6");
+    p.faceE(0, LX, LY, -4, -2, OURO); p.faceD(0, LY, LX, -4, -2, OURO_E);
+  }
+  /* clínica: porcelanato claro em placas grandes, com veios discretos */
+  for (let x = 0; x < 13; x++) for (let y = 0; y < LY; y++) {
+    if (x >= DIVISA && y >= 4) continue;
+    p.piso(x, y, x + 1, y + 1, 0, (x >> 1) + (y >> 1) & 1 ? "#ebe6d9" : "#f1ede2");
+    if ((x * 7 + y * 5) % 6 === 0) p.risco(p.em(x + 0.15, y + 0.8), p.em(x + 0.75, y + 0.35), "#e3dccb");
+  }
+  for (let i = 2; i < 13; i += 2) p.risco(p.em(i, 0), p.em(i, i > DIVISA ? 4 : LY), "#d9d1be");
+  for (let i = 2; i < LY; i += 2) p.risco(p.em(0, i), p.em(i < 4 ? 13 : DIVISA, i), "#d9d1be");
+  /* convivência: madeira clara */
+  const tabuas = ["#e4d0a8", "#dfc99d", "#e9d7b3", "#dac294"];
+  for (let i = 0; i < LY * 2; i++) {
+    const y = i / 2, x0 = y < 4 ? 13 : DIVISA;
+    p.piso(x0, y, LX, y + 0.5, 0, tabuas[(i * 7 + 3) % 4]);
+    for (let k = 0; k < 3; k++) { const x = DIVISA + ((i * 5 + k * 7) % 18) / 2; if (x > x0) p.risco(p.em(x, y), p.em(x, y + 0.45), "#c9b07f"); }
+    if (i) p.risco(p.em(x0, y), p.em(LX, y), "#d0b98a");
+  }
+  /* cafeteria: ladrilho creme e areia */
+  for (let x = 32; x < LX * 2; x++) for (let y = 0; y < 8; y++) p.piso(x / 2, y / 2, x / 2 + 0.5, y / 2 + 0.5, 0, (x + y) % 2 ? "#fbf8f0" : "#d5cbb4");
+  p.risco(p.em(16, 0), p.em(16, 4), OURO_E); p.risco(p.em(16, 4), p.em(LX, 4), OURO_E);
+  p.risco(p.em(DIVISA, 4), p.em(DIVISA, LY), OURO); p.risco(p.em(DIVISA, 4), p.em(13, 4), OURO); p.risco(p.em(13, 0), p.em(13, 4), OURO);
+  /* consultórios: piso liso, cinza bem claro */
+  p.piso(4.4, 0, 13, 3.9, 0, "#dfe3de"); p.risco(p.em(8.7, 0), p.em(8.7, 3.9), "#c8cfc9");
+  for (const x of [5.9, 7.3, 10.2, 11.6]) p.risco(p.em(x, 0), p.em(x, 3.9), "#d3d9d3");
+  for (const y of [1.3, 2.6]) p.risco(p.em(4.4, y), p.em(13, y), "#d3d9d3");
+
+  /* tapetes: Diretor, recepção e convivência */
+  p.piso(0.5, 0.55, 3.75, 4.5, 0, GRAFITE_ART); p.piso(0.62, 0.67, 3.63, 4.38, 0, OURO); p.piso(0.74, 0.79, 3.51, 4.26, 0, "#e9e2d2"); p.piso(1, 1.05, 3.25, 4, 0, "#dfd6c2");
+  p.piso(1, 7.12, 5.1, 8.1, 0, "#d5cab0"); p.piso(1.1, 7.22, 5.0, 8.0, 0, "#e9e1cf");
+  p.piso(12.3, 8.7, 18.1, 12.7, 0, "#8aa190"); p.piso(12.45, 8.85, 17.95, 12.55, 0, "#f4efe2"); p.piso(12.6, 9, 17.8, 12.4, 0, "#c3d0c2");
+  for (let i = 0; i < 6; i++) p.piso(12.9 + i * 0.85, 9.3, 13.25 + i * 0.85, 12.1, 0, "#cfdacd");
+
+  /* paredes: creme, com ripado de madeira clara na convivência */
+  p.faceD(0, LY, 0, 0, PAREDE, "#e6e1d4"); p.faceE(0, LX, 0, 0, PAREDE, "#f5f2ea");
+  p.faceD(0, LY, 0, 0, 5, "#c9bfa6"); p.faceE(0, 13, 0, 0, 5, "#d8cfb9");
+  p.faceE(13, LX, 0, 0, 57, "#dcc79c"); for (let i = 0; i < 28; i++) p.faceE(13.06 + i * 0.25, 13.14 + i * 0.25, 0, 5, 55, "#c2ab7c");
+  p.faceE(13, LX, 0, 55, 57, OURO); p.faceE(13, LX, 0, 0, 5, "#b39b6c");
+  p.risco(p.em(0, 0, PAREDE), p.em(0, 0, 0), "#cfc8b7");
+  if (!noPredio) {
+    p.poli([p.em(0, 0, PAREDE), p.em(0, LY, PAREDE), p.em(-0.3, LY, PAREDE), p.em(-0.3, -0.3, PAREDE), p.em(LX, -0.3, PAREDE), p.em(LX, 0, PAREDE)], "#fffdf6");
+    p.poli([p.em(0, LY, 0), p.em(-0.3, LY, 0), p.em(-0.3, LY, PAREDE), p.em(0, LY, PAREDE)], "#cbc2ac");
+    p.poli([p.em(LX, 0, 0), p.em(LX, -0.3, 0), p.em(LX, -0.3, PAREDE), p.em(LX, 0, PAREDE)], "#d6cdb8");
+  }
+  const noite = janela(p, hora, 4.9, 9.1, 34, 82, OURO, [OURO_C, OURO_E]);
+  if (!noite) { ctx.globalAlpha = 0.45; p.piso(0.9, 5.1, 3.2, 5.95, 0, "#fffdf2"); p.piso(0.9, 8.1, 3.2, 8.95, 0, "#fffdf2"); ctx.globalAlpha = 1; }
+
+  /* espelho redondo com moldura dourada */
+  for (const [r, cor] of [[20, FIO_ART], [19, OURO], [17, OURO_E], [16, "#d5e2df"]]) disco(p, 11.1, 58, r, cor);
+  for (const [d, cor] of [[-3, "#e9f1ef"], [-2, "#e9f1ef"], [-1, "#e9f1ef"], [3, "#f4f8f6"]]) p.risco(p.em(0, 11.55 + d * 0.06, 48 + d), p.em(0, 10.75 + d * 0.06, 65 + d), cor);
+  relogioDeParede(p, hora, 3.9, 70, OURO);
+  /* quadro: um ramo desenhado a traço */
+  p.faceD(1.0, 2.7, 0, 50, 82, FIO_ART); p.faceD(1.06, 2.64, 0, 51, 81, OURO); p.faceD(1.16, 2.54, 0, 53, 79, "#fbf9f3");
+  p.risco(p.em(0, 1.9, 56), p.em(0, 1.75, 75), GRAFITE_ART);
+  for (const [z, d] of [[60, 1], [64, -1], [68, 1], [72, -1]]) { const q = p.em(0, 1.82, z).map(Math.round); p.ret(q[0] + (d > 0 ? 1 : -4), q[1] - 1, 4, 2, "#8aa190"); p.ret(q[0] + (d > 0 ? 2 : -4), q[1] - 2, 3, 1, "#b3c5b5"); }
+
+  /* letreiro e assinatura */
+  escrever(p, "ART BARRA", p.em(3.55, 0, 96), 3, GRAFITE_ART, OURO_C, 6);
+  escrever(p, "ODONTOLOGIA & FACE", p.em(3.65, 0, 69), 1, "#7a6231", null, 5);
+
+  /* placas dos consultórios: moldura dupla dourada, papel creme */
+  for (const { x0, x1, z0, z1 } of PLACAS) {
+    p.faceE(x0 - 0.12, x1 + 0.12, 0, z0 - 2, z1 + 2, FIO_ART); p.faceE(x0 - 0.06, x1 + 0.06, 0, z0 - 1, z1 + 1, OURO); p.faceE(x0, x1, 0, z0, z1, "#fbf9f3");
+  }
+  /* cardápio do café */
+  p.faceE(17.0, 19.0, 0, 36, 54, FIO_ART); p.faceE(17.06, 18.94, 0, 37, 53, OURO); p.faceE(17.12, 18.88, 0, 38, 52, CREME);
+  p.faceE(17.3, 17.68, 0, 42, 48, GRAFITE_ART); p.faceE(17.68, 17.8, 0, 43, 46, GRAFITE_ART); p.faceE(17.4, 17.58, 0, 49, 51, "#cfc6b2");
+  for (let i = 0; i < 3; i++) { p.risco(p.em(17.98, 0, 48 - i * 3), p.em(18.45 - (i % 2) * 0.12, 0, 48 - i * 3), "#7d8684"); p.risco(p.em(18.6, 0, 48 - i * 3), p.em(18.74, 0, 48 - i * 3), OURO_E); }
+  if (!noPredio) contornar(ctx, LARGURA, ALTURA, FIO_ART);
+};
+
+/* vidro: véu claro, reflexos inclinados e corrimão dourado */
+const vidro = (p, lado, a0, a1, fixo, z0, z1) => {
+  const c = p.c, face = (u0, u1, zz0, zz1, cor) => lado === "E" ? p.faceE(u0, u1, fixo, zz0, zz1, cor) : p.faceD(u0, u1, fixo, zz0, zz1, cor);
+  const em = (u, z) => lado === "E" ? p.em(u, fixo, z) : p.em(fixo, u, z);
+  c.globalAlpha = 0.2; face(a0, a1, z0, z1, "#cfe6e4");
+  c.globalAlpha = 0.38;
+  for (let u = a0 + 0.35; u < a1 - 0.45; u += 1.15) for (const d of [0, 0.07, 0.22]) p.risco(em(u + d, z0 + 3), em(u + d + (lado === "E" ? 0.42 : -0.42), z1 - 3), "#ffffff");
+  c.globalAlpha = 1;
+};
+const corrimao = (p, x0, y0, x1, y1, z) => p.caixa(x0, y0, z, x1, y1, z + 1, ["#ecdcb4", OURO, OURO_E]);
+
+/* consultório odontológico: parede de vidro à meia altura, bancada com pia,
+   cadeira, refletor, mocho e equipo */
+const consultorio = (x0, primeiro, est) => {
+  const x1 = x0 + 4.3, X = v => x0 + v, ladrilhos = [];
+  for (let x = Math.floor(x0); x < x1; x++) for (let y = 0; y < 4; y++) ladrilhos.push([x, y]);
+  return { caixa: [x0, 0.02, x1 - 0.02, 3.96], ladrilhos, prior: 0, fixo: p => {
+    if (primeiro) { p.caixa(x0 - 0.05, 0, 0, x0 + 0.05, 3.9, 9, CREMOSO); vidro(p, "D", 0.05, 3.9, x0 + 0.05, 9, 32); corrimao(p, x0 - 0.05, 0, x0 + 0.05, 3.9, 32); }
+    /* bancada, pia e torneira */
+    p.caixa(X(0.35), 0.06, 0, X(3.95), 0.76, 15, CREMOSO);
+    for (let i = 1; i < 5; i++) p.risco(p.em(X(0.35 + i * 0.72), 0.76, 14), p.em(X(0.35 + i * 0.72), 0.76, 1), "#cfc6b2");
+    for (let i = 0; i < 5; i++) p.faceE(X(0.58 + i * 0.72), X(0.86 + i * 0.72), 0.76, 11, 12, OURO_E);
+    p.caixa(X(0.3), 0.04, 15, X(4.0), 0.84, 17, ["#fffdf6", "#d8d0bd", "#c4bba6"]);
+    p.piso(X(0.62), 0.2, X(1.5), 0.68, 17, "#a9b5b3"); p.piso(X(0.7), 0.26, X(1.42), 0.62, 17, "#d5e2df");
+    { const q = p.em(X(1.05), 0.16, 17).map(Math.round); p.ret(q[0], q[1] - 8, 2, 8, OURO_E); p.ret(q[0] - 4, q[1] - 8, 5, 2, OURO); p.ret(q[0] - 4, q[1] - 7, 1, 3, OURO); }
+    /* frascos, luvas e tela com a imagem de um dente */
+    p.ponto(X(1.72), 0.34, 23, est.cor[1], 3, 6); p.ponto(X(1.72), 0.34, 25, OURO_E, 2, 2); p.ponto(X(1.95), 0.36, 21, "#fffdf6", 3, 5); p.ponto(X(1.95), 0.36, 23, OURO, 2, 2);
+    p.caixa(X(2.5), 0.28, 17, X(2.7), 0.38, 20, GRAFITE.map(c => TROCA_ART[c])); p.caixa(X(2.1), 0.26, 19, X(3.1), 0.36, 32, ["#667375", "#3f4a4c", "#2b3436"]); p.faceE(X(2.17), X(3.03), 0.36, 20, 31, "#22383d");
+    { const q = p.em(X(2.6), 0.36, 30).map(Math.round); ["11.11", "11111", "11111", ".111.", ".1.1.", ".1.1."].forEach((l, i) => { for (let k = 0; k < 5; k++) if (l[k] === "1") p.ret(q[0] - 3 + k, q[1] + 1 + i + (k >> 1), 1, 1, "#eaf4f2"); }); p.ret(q[0] + 4, q[1] + 6, 3, 1, "#8aa190"); p.ret(q[0] + 4, q[1] + 8, 2, 1, "#8aa190"); }
+    p.caixa(X(3.3), 0.2, 17, X(3.75), 0.55, 22, [est.cor[0], est.cor[1], est.cor[2]]); p.piso(X(3.42), 0.3, X(3.63), 0.45, 22, "#fffdf6");
+    /* coluna do refletor, atrás da cadeira */
+    { const q = p.em(X(0.62), 1.3).map(Math.round); p.elipse(q[0], q[1], 6, 3, "#a79f8d"); p.ret(q[0] - 1, q[1] - 50, 2, 50, "#d8d0bd"); p.ret(q[0] + 1, q[1] - 50, 1, 50, "#a79f8d");
+      const h = p.em(X(1.75), 1.95, 47).map(Math.round), m = [q[0] + 12, q[1] - 56]; p.risco([q[0], q[1] - 50], m, OURO_E); p.risco([q[0], q[1] - 51], [m[0], m[1] - 1], OURO); p.risco(m, [h[0], h[1] - 7], OURO_E); p.risco([m[0], m[1] - 1], [h[0], h[1] - 8], OURO); p.ret(h[0] - 1, h[1] - 8, 2, 5, OURO_E); }
+    /* cadeira odontológica: perfil esticado ao longo da sala */
+    const y0 = 1.72, y1 = 2.42, [c1, c2, c3] = est.cor;
+    { const q = p.em(X(2.2), 2.1).map(Math.round); p.elipse(q[0], q[1], 15, 6, "#a79f8d"); p.elipse(q[0], q[1] - 2, 14, 5, "#e2dccd"); }
+    p.caixa(X(1.95), 1.95, 2, X(2.45), 2.3, 9, ["#e2dccd", "#c9c2b1", "#a79f8d"]);
+    const placa = (xa, za, xb, zb, ya, yb, e) => {
+      p.poli([p.em(X(xa), yb, za), p.em(X(xb), yb, zb), p.em(X(xb), yb, zb - e), p.em(X(xa), yb, za - e)], c3);
+      p.poli([p.em(X(xa), ya, za), p.em(X(xb), ya, zb), p.em(X(xb), yb, zb), p.em(X(xa), yb, za)], c2);
+      p.poli([p.em(X(xa), ya + 0.12, za), p.em(X(xb), ya + 0.12, zb), p.em(X(xb), yb - 0.12, zb), p.em(X(xa), yb - 0.12, za)], c1);
+    };
+    placa(0.5, 33, 0.78, 27, y0 + 0.16, y1 - 0.16, 4); placa(0.78, 27, 1.62, 14, y0, y1, 5); placa(1.62, 14, 2.6, 13, y0, y1, 5); placa(2.6, 13, 3.55, 9, y0 + 0.05, y1 - 0.05, 4);
+    p.faceD(y0 + 0.05, y1 - 0.05, X(3.55), 5, 9, c3);
+    p.risco(p.em(X(0.78), y0, 27), p.em(X(0.78), y1, 27), c3); p.risco(p.em(X(1.62), y0, 14), p.em(X(1.62), y1, 14), c3); p.risco(p.em(X(2.6), y0, 13), p.em(X(2.6), y1, 13), c3);
+    p.caixa(X(1.55), y1 - 0.02, 13, X(1.68), y1 + 0.1, 19, ["#e2dccd", "#c9c2b1", "#a79f8d"]); p.caixa(X(1.5), y1 - 0.04, 19, X(2.3), y1 + 0.12, 21, ["#fffdf6", "#d8d0bd", "#c4bba6"]);
+    /* equipo com bandeja de instrumentos */
+    p.caixa(X(3.3), 1.2, 0, X(3.7), 1.55, 15, CREMOSO); { const q = p.em(X(3.5), 1.38, 15).map(Math.round); p.elipse(q[0], q[1], 5, 2, "#a9b5b3"); p.elipse(q[0], q[1], 3, 1, "#eef4f3"); }
+    p.caixa(X(2.62), 1.52, 20, X(3.42), 1.98, 21, ["#eef2ef", "#c3ccc9", "#9aa5a2"]); p.risco(p.em(X(3.5), 1.4, 15), p.em(X(3.3), 1.6, 20), "#a79f8d");
+    for (let i = 0; i < 4; i++) p.risco(p.em(X(2.76 + i * 0.16), 1.6, 21), p.em(X(2.76 + i * 0.16), 1.86, 21), i % 2 ? OURO_E : "#6f7c7b");
+    /* cabeça do refletor */
+    p.caixa(X(1.5), 1.75, 39, X(2.12), 2.25, 44, ["#8a9b9c", "#5d6b6d", "#465153"]); p.faceE(X(1.56), X(2.06), 2.25, 39, 41, "#fff3b0"); p.faceD(1.8, 2.2, X(2.12), 39, 41, "#f3dd8a");
+    /* mocho */
+    { const q = p.em(X(1.15), 3.12).map(Math.round); p.ret(q[0] - 6, q[1] - 1, 12, 2, "#667375"); p.ret(q[0] - 1, q[1] - 3, 2, 6, "#667375"); p.ret(q[0] - 1, q[1] - 11, 2, 10, "#a79f8d"); p.elipse(q[0], q[1] - 12, 7, 3, c2); p.elipse(q[0], q[1] - 13, 6, 2, c1); }
+    /* frente de vidro, com porta de correr */
+    p.caixa(x0 - 0.05, 3.86, 0, X(2.95), 3.94, 9, CREMOSO); p.caixa(X(3.85), 3.86, 0, x1 + 0.05, 3.94, 9, CREMOSO);
+    p.faceE(x0 - 0.05, X(2.95), 3.94, 8, 9, OURO); p.faceE(X(3.85), x1 + 0.05, 3.94, 8, 9, OURO);
+    vidro(p, "E", x0, X(2.95), 3.94, 9, 32); vidro(p, "E", X(2.95), X(3.85), 3.94, 1, 32); vidro(p, "E", X(3.85), x1, 3.94, 9, 32);
+    p.faceE(X(2.95), X(3.85), 3.94, 0, 1, OURO); p.faceE(X(3.66), X(3.72), 3.94, 13, 20, OURO_E);
+    p.caixa(x1 - 0.05, 0, 0, x1 + 0.05, 3.94, 9, CREMOSO); p.faceD(0, 3.94, x1 + 0.05, 8, 9, OURO_E); vidro(p, "D", 0, 3.94, x1 + 0.05, 9, 32);
+    corrimao(p, x1 - 0.05, 0, x1 + 0.05, 3.94, 32); corrimao(p, x0 - 0.05, 3.86, x1 + 0.05, 3.94, 32);
+    for (const x of [x0 - 0.05, x1 - 0.02]) p.caixa(x, 3.86, 0, x + 0.07, 3.95, 33, ["#ecdcb4", OURO, OURO_E]);
+    for (const x of [X(2.93), X(3.85)]) p.faceE(x, x + 0.06, 3.94, 0, 32, OURO);
+  },
+  vivo: (p, t) => {
+    /* luz do refletor sobre a cadeira */
+    p.c.globalAlpha = 0.16 + 0.03 * Math.sin(t / 1300 + x0);
+    p.poli([p.em(X(1.56), 2.25, 39), p.em(X(2.06), 2.25, 39), p.em(X(2.5), 2.42, 14), p.em(X(1.2), 2.42, 21)], "#fff3b0");
+    p.c.globalAlpha = 1;
+  } };
+};
+
+/* painel ripado que transforma a mesa em balcão de recepção */
+const frenteDeBalcao = p => {
+  p.faceE(0.03, 1.97, 0.96, 0, 13, CREME); for (let i = 0; i < 10; i++) p.risco(p.em(0.14 + i * 0.19, 0.96, 12), p.em(0.14 + i * 0.19, 0.96, 2), "#d8cfb9");
+  p.faceE(0.03, 1.97, 0.96, 0, 2, OURO); p.faceD(0.05, 0.96, 1.97, 0, 13, "#d3c9b2"); p.faceD(0.05, 0.96, 1.97, 0, 2, OURO_E);
+};
+
+const moveisArt = s => {
+  const fora = new Set(["estante", "bebedouro", "planta do fundo", "divisória 0", "fliperama 0", "fliperama 1", "fliperama 2", "taqueira", "televisão"]);
+  const sage = ["#c4d3c5", "#a3b8a6", "#7d9482"], rosa = ["#efd9cc", "#d9b9a8", "#b8917e"];
+  return [...moveisBase(s).filter(m => !fora.has(m.nome)),
+    { ...consultorio(4.4, true, { cor: sage }), cru: true }, { ...consultorio(8.7, false, { cor: rosa }), cru: true },
+    fliperama(0, 13.3, ["#d9559c", "#ab3777", "#7a2355", "#f0c04a"]), fliperama(1, 14.72, ["#4f79d6", "#2b4ba8", "#1f3a8a", "#f0c04a"]),
+    /* aparador sob o espelho, com orquídea e frascos */
+    { cru: true, caixa: [0.05, 10.2, 0.62, 12.0], ladrilhos: [[0, 10], [0, 11]], fixo: p => {
+      for (const y of [10.26, 11.86]) p.caixa(0.48, y, 0, 0.56, y + 0.08, 15, [OURO_C, OURO, OURO_E]);
+      p.caixa(0.06, 10.22, 6, 0.56, 11.96, 8, [OURO_C, OURO, OURO_E]); p.caixa(0.06, 10.22, 15, 0.6, 12.0, 18, MARMORE);
+      const q = p.em(0.32, 11.5, 18).map(Math.round); p.ret(q[0] - 3, q[1] - 6, 7, 6, "#fffdf6"); p.ret(q[0] + 2, q[1] - 6, 2, 6, "#d8d0bd");
+      p.risco([q[0], q[1] - 6], [q[0] - 3, q[1] - 20], "#5f7f64"); p.risco([q[0] + 1, q[1] - 6], [q[0] + 6, q[1] - 17], "#5f7f64"); p.ret(q[0] - 6, q[1] - 9, 5, 2, "#6b8371"); p.ret(q[0] + 2, q[1] - 9, 5, 2, "#8aa190");
+      for (const [dx, dy] of [[-5, -23], [-1, -20], [-7, -18], [5, -20], [8, -16], [3, -15]]) { p.ret(q[0] + dx, q[1] + dy, 4, 3, "#ffffff"); p.ret(q[0] + dx + 1, q[1] + dy + 1, 1, 1, "#d9b9a8"); }
+      for (const [y, h, cor] of [[10.5, 7, "#a3b8a6"], [10.72, 5, OURO], [10.94, 8, "#efd9cc"]]) { const e = p.em(0.34, y, 18).map(Math.round); p.ret(e[0] - 2, e[1] - h, 4, h, cor); p.ret(e[0] - 1, e[1] - h - 2, 2, 2, GRAFITE_ART); } } },
+    /* aquário no lugar da televisão */
+    { cru: true, caixa: [11.35, 9.2, 11.9, 11.9], ladrilhos: [[11, 11]], fixo: p => {
+      p.caixa(11.36, 9.25, 0, 11.88, 11.85, 10, CREMOSO); p.faceD(9.25, 11.85, 11.88, 0, 2, OURO_E); p.risco(p.em(11.88, 10.55, 9), p.em(11.88, 10.55, 3), "#c4bba6");
+      p.caixa(11.4, 9.3, 10, 11.84, 11.8, 34, ["#9ec9c6", "#6fa9a8", "#7fb8b6"]); p.piso(11.4, 9.3, 11.84, 11.8, 34, "#cfe6e4"); p.caixa(11.38, 9.28, 34, 11.86, 11.82, 36, [OURO_C, OURO, OURO_E]);
+      p.faceD(9.3, 11.8, 11.84, 10, 13, "#e6d3ae"); p.faceE(11.4, 11.84, 11.8, 10, 13, "#d2bd92"); },
+    vivo: (p, t) => {
+      const b = visor(p, "D", 9.36, 11.74, 11.84, 12, 33);
+      for (const [u, h, cor] of [[0.08, 0.5, "#5f8f74"], [0.13, 0.36, "#7fae8f"], [0.84, 0.62, "#5f8f74"], [0.9, 0.42, "#7fae8f"], [0.5, 0.26, "#7fae8f"]]) b(u + Math.sin(t / 900 + u * 9) * 0.008, 0, u + 0.035 + Math.sin(t / 900 + u * 9) * 0.008, h, cor);
+      for (let i = 0; i < 4; i++) {
+        const f = t / (2600 + i * 700) + i * 1.7, u = 0.5 + Math.sin(f) * 0.36, v = 0.3 + i * 0.15 + Math.sin(f * 2.3) * 0.04, d = Math.cos(f) > 0 ? 1 : -1, cor = ["#e0a35c", "#fffdf6", OURO, "#d9917a"][i];
+        b(u - 0.045, v - 0.045, u + 0.045, v + 0.045, cor); b(u - d * 0.045 - 0.018, v - 0.07, u - d * 0.045 + 0.018, v + 0.07, cor);
+      }
+      for (let i = 0; i < 3; i++) { const v = (t / 3400 + i / 3) % 1; b(0.7 + i * 0.02, 0.1 + v * 0.8, 0.715 + i * 0.02, 0.13 + v * 0.8, "#e9f6f4"); } } },
+    /* pinball no canto, no lugar dos tacos */
+    { cru: true, caixa: [19.02, 5.02, 19.85, 6.62], ladrilhos: [[19, 5], [19, 6]], fixo: p => {
+      for (const [x, y] of [[19.08, 5.1], [19.7, 5.1], [19.08, 6.46], [19.7, 6.46]]) p.caixa(x, y, 0, x + 0.09, y + 0.09, 11, [OURO_C, OURO, OURO_E]);
+      p.caixa(19.05, 5.05, 9, 19.82, 5.3, 44, ["#74807f", "#4a5658", "#343e40"]); p.faceE(19.1, 19.77, 5.3, 24, 42, "#2b3436");
+      p.poli([p.em(19.05, 6.6, 10), p.em(19.82, 6.6, 10), p.em(19.82, 6.6, 16), p.em(19.05, 6.6, 16)], "#4a5658"); p.poli([p.em(19.82, 5.3, 10), p.em(19.82, 6.6, 10), p.em(19.82, 6.6, 16), p.em(19.82, 5.3, 22)], "#343e40");
+      p.poli([p.em(19.05, 5.3, 22), p.em(19.82, 5.3, 22), p.em(19.82, 6.6, 16), p.em(19.05, 6.6, 16)], OURO); p.poli([p.em(19.12, 5.36, 21.8), p.em(19.75, 5.36, 21.8), p.em(19.75, 6.54, 16.2), p.em(19.12, 6.54, 16.2)], "#e9e2d2");
+      p.faceE(19.3, 19.56, 6.6, 11, 14, OURO); },
+    vivo: (p, t) => {
+      const v = visor(p, "E", 19.1, 19.77, 5.3, 24, 42), f = Math.floor(t / 300), zz = y => 21.8 - (y - 5.36) * 4.75;
+      v(0.08, 0.08, 0.92, 0.92, "#3f4a4c"); v(0.2, 0.55, 0.8, 0.8, f % 4 < 2 ? OURO_C : CREME); for (let i = 0; i < 4; i++) v(0.16 + i * 0.18, 0.2, 0.28 + i * 0.18, 0.4, (f + i) % 4 ? "#7d8c8b" : "#fff3b0");
+      for (const [x, y, k] of [[19.3, 5.6, 0], [19.55, 5.72, 1], [19.4, 5.92, 2]]) { const q = p.em(x, y, zz(y)); p.elipse(q[0], q[1], 3, 1, (f + k) % 3 ? "#d9917a" : "#fff3b0"); }
+      p.risco(p.em(19.24, 6.3, zz(6.3)), p.em(19.38, 6.38, zz(6.38)), GRAFITE_ART); p.risco(p.em(19.64, 6.3, zz(6.3)), p.em(19.5, 6.38, zz(6.38)), GRAFITE_ART);
+      const y = 5.85 + Math.abs(Math.sin(t / 700)) * 0.42, x = 19.43 + Math.sin(t / 430) * 0.22; p.ponto(x, y, zz(y) + 1, "#ffffff", 2, 2); } }
+  ];
+};
+const LUGARES_ART = {
+  "comercial": [1, 6], "direct": [3, 6], "motion-designer": [6, 5], "designer-carrossel": [8, 5],
+  "estrategista": [1, 9], "copywriter": [3, 9], "editor-video": [1, 10], "designer-pagina": [3, 10],
+  "social-midia": [6, 9], "espiao": [8, 9], "gestor-trafego": [6, 10], "ti": [8, 10]
+};
+const CADEIRAS_ART = [["#c4d3c5", "#8aa190"], ["#efd9cc", "#c9a592"], ["#e6d3ae", "#b3945a"], ["#f4eee0", "#c4b99f"], ["#8a9b9c", "#5d6b6d"]];
+
+const LAZER_ART = [
+  ...LAZER_GB.filter(v => v.tipo === "sinuca"),
+  { tipo: "fliper", lugar: [13, 1], ajuste: [13.75, 1.32], olhar: 3, pose: "digita" },
+  { tipo: "fliper", lugar: [15, 1], ajuste: [15.17, 1.32], olhar: 3, pose: "digita" },
+  { tipo: "pinball", lugar: [19, 7], ajuste: [19.42, 7.02], olhar: 3, pose: "digita" },
+  { tipo: "aquario", lugar: [12, 10], ajuste: [12.55, 10.5], olhar: 2, pose: "solto" },
+  ...LAZER_GB.filter(v => ["sofa", "poltrona", "balcao", "cafe"].includes(v.tipo)).map(v => v.pose === "controle" ? { ...v, pose: "conversa" } : v),
+  { tipo: "papo", lugar: [17, 8], ajuste: [17.75, 8.45], olhar: 0, pose: "xicara" },
+  { tipo: "papo", lugar: [19, 8], ajuste: [19.38, 8.72], olhar: 2, pose: "conversa" }
+];
+
+if (NATAL) for (const lista of [LAZER_GB, LAZER_ART]) lista.push({ tipo: "arvore", lugar: [18, 11], ajuste: [18.1, 11.4], olhar: 0, pose: "solto" });
+
+/* --------------------------------------------------------------------------
+   Os dois andares. Cada um tem a sua equipe, os seus móveis e o seu estado.
+   -------------------------------------------------------------------------- */
+const criarAndar = (id, dados) => {
+  const s = { id, troca: null, ...dados, postos: { "diretor": POSTO_DIRETOR }, moveis: [], itens: [], bloqueado: null, bonecos: [],
+    sinuca: { bolas: [], gente: 0, mira: null, recuo: 0, vez: 0, ate: 0, quem: null },
+    eventos: [], pessoas: new Map(), dx: 0, dy: 0, folga: 0, pronta: false, fundo: novaTela(LARGURA, ALTURA) };
+  s.cf = s.fundo.getContext("2d", { willReadFrequently: true });
+  s.elenco = EQUIPE.map(a => ({ ...a, ...dados.roupas && dados.roupas[a.id], chave: id + ":" + a.id }));
+  arrumarBolas(s);
+  return s;
+};
+const arrumarBolas = s => {
+  const cores = s.coresDasBolas;
+  s.sinuca.bolas = [{ x: 13.8, y: 6.02, cor: "#ffffff" }];
+  let n = 0;
+  for (let f = 0; f < 3; f++) for (let k = 0; k <= f; k++) s.sinuca.bolas.push({ x: 15.1 + f * 0.24, y: 6.02 + (k - f / 2) * 0.28, cor: cores[n++] });
+};
+const GB = criarAndar("gb", {
+  nome: "GB Itaguaí", titulo: "GESTÃO GB ITAGUAÍ", pintar: fundoGB, lazer: LAZER_GB, foco: [15.4, 5.4, 12], placas: [],
+  coresDasBolas: ["#f0c04a", "#e8743b", "#7a55c7", "#4f79d6", "#d9559c", "#1b1626"],
+  letreiro: { y: 0, x0: 1, x1: 19.2, z0: 60, z1: 96 },
+  /* onde fica quem espera o dono: na frente da sala, virado para quem olha */
+  espera: [[8, 12], [6, 12], [4, 12], [2, 12], [10, 11], [4, 6], [10, 6], [5, 11], [7, 11], [3, 11], [1, 11], [9, 10], [3, 5]],
+  /* ordem de ocupação do lazer ao abrir a página, para a turma já aparecer espalhada */
+  prefere: [0, 1, 4, 15, 16, 6, 12, 3, 8, 14, 10, 2, 13, 5, 11, 7, 9]
+});
+const NOMES_ART = ["#3f4a4c", "#7a5c1e", "#46604c", "#87503c"];
+const ART = criarAndar("art", {
+  nome: "Art Barra", titulo: "ART BARRA", pintar: fundoArt, lazer: LAZER_ART, foco: [9.6, 2.9, 24], placas: ["Sala 1", "Sala 2"], troca: TROCA_ART,
+  roupas: Object.fromEntries(EQUIPE.map((a, i) => [a.id, { ...ROUPAS_ART[a.id], cor: NOMES_ART[i % 4], cracha: true }])),
+  coresDasBolas: ["#d8bc7e", "#c98f72", "#a9bfae", "#8a9b9c", "#efd9cc", "#262e30"],
+  letreiro: { y: 0, x0: 3.4, x1: 14.8, z0: 60, z1: 98 },
+  espera: [[8, 12], [6, 12], [4, 12], [2, 12], [10, 11], [6, 8], [10, 8], [5, 7], [9, 7], [3, 7], [7, 7], [10, 4], [5, 4]],
+  prefere: [15, 6, 8, 1, 5, 16, 17, 12, 3, 0, 10, 9, 4, 13, 7, 2, 14, 11]
+});
+const ANDARES = [GB, ART], andares = { gb: GB, art: ART };
+GB.moveis.push(...moveisBase(GB)); porMesas(GB);
+ART.moveis.push(...moveisArt(ART)); porMesas(ART, LUGARES_ART, CADEIRAS_ART, ["comercial", "direct"]);
 
 /* a parte fixa de cada móvel vira uma imagem recortada, com contorno */
-const prepararMoveis = () => {
-  const t = novaTela(LARGURA, ALTURA), ctx = t.getContext("2d", { willReadFrequently: true });
-  for (const m of MOVEIS) {
+const prepararMoveis = s => {
+  for (const m of s.moveis) {
     m.prior = m.prior || 0;
-    ctx.clearRect(0, 0, LARGURA, ALTURA);
-    const [dx, dy] = m.desloca || [0, 0];
-    m.dox = OX + (dx - dy) * 16; m.doy = OY + (dx + dy) * 8;
-    m.fixo(new Pincel(ctx, m.dox, m.doy));
-    contornar(ctx, LARGURA, ALTURA);
-    const d = ctx.getImageData(0, 0, LARGURA, ALTURA).data;
-    let x0 = LARGURA, y0 = ALTURA, x1 = 0, y1 = 0;
-    for (let y = 0; y < ALTURA; y++) for (let x = 0; x < LARGURA; x++) if (d[(y * LARGURA + x) * 4 + 3]) {
-      if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
-    }
-    const w = x1 - x0 + 1, h = y1 - y0 + 1, img = novaTela(w, h);
-    img.getContext("2d").drawImage(t, x0, y0, w, h, 0, 0, w, h);
-    m.img = img; m.ix = x0; m.iy = y0;
+    const [dx, dy] = m.desloca || [0, 0], [x0, y0, x1, y1] = m.caixa, base = new Pincel(null), folga = 34;
+    m.dox = OX + (dx - dy) * 16; m.doy = OY + (dx + dy) * 8; m.troca = m.cru ? null : s.troca;
+    /* só o pedaço da sala onde o móvel pode aparecer */
+    const e = Math.max(0, Math.floor(base.em(x0, y1)[0]) - folga), d = Math.min(LARGURA, Math.ceil(base.em(x1, y0)[0]) + folga);
+    const c = Math.max(0, Math.floor(base.em(x0, y0, 66)[1])), b = Math.min(ALTURA, Math.ceil(base.em(x1, y1)[1]) + 16);
+    const t = novaTela(d - e, b - c), ctx = t.getContext("2d", { willReadFrequently: true });
+    m.fixo(new Pincel(ctx, m.dox - e, m.doy - c, m.troca));
+    contornar(ctx, t.width, t.height);
+    m.img = t; m.ix = e; m.iy = c;
+    s.itens.push({ c: m.caixa, prior: m.prior, m });
   }
 };
+/* --------------------------------------------------------------------------
+   O prédio: os dois andares empilhados, em corte, com laje, elevador, telhado
+   e um pedaço da rua. O que não se mexe é pintado uma vez por minuto.
+   -------------------------------------------------------------------------- */
+const VAO = 246, LAJE = 30, CHAO = -38, TETO = VAO - LAJE;          /* altura de um andar ao outro, laje, rua e pé-direito */
+const PLX = 720, PLA = 794, PX = 340, PY = 176;                     /* tamanho da cena e ponto (0, 0, 0) do segundo andar */
+const CAIXA_PREDIO = [PX - 246, 10, 574, 738];                      /* o que precisa caber na tela */
+const noAndar = { gb: [PX - OX, PY + VAO - OY], art: [PX - OX, PY - OY] };
 
+const arvore = (p, x, y, k) => {
+  const q = p.em(x, y, CHAO).map(Math.round);
+  p.elipse(q[0], q[1], 9, 4, "#4f8f55"); p.ret(q[0] - 2, q[1] - 14, 4, 14, "#8a5a38"); p.ret(q[0] + 1, q[1] - 14, 1, 14, "#6d4429");
+  for (const [dx, dy, rx, ry, c] of [[0, -20, 13, 8, 0], [-5, -27, 9, 7, 1], [6, -27, 9, 7, 0], [0, -34, 9, 7, 1], [-3, -37, 5, 3, 2], [-7, -29, 4, 2, 2]])
+    p.elipse(q[0] + dx * k, q[1] + dy * k, Math.round(rx * k), Math.round(ry * k), ["#3f9a56", "#55b06a", "#7fcb8b"][c]);
+};
+const poste = (p, x, y, noite) => {
+  const q = p.em(x, y, CHAO).map(Math.round);
+  p.elipse(q[0], q[1], 4, 2, "#363f54"); p.ret(q[0] - 1, q[1] - 54, 2, 54, "#4d5870"); p.ret(q[0] - 1, q[1] - 55, 11, 2, "#4d5870"); p.ret(q[0] + 5, q[1] - 53, 7, 3, noite ? "#fff3b0" : "#dfe5f0");
+};
+
+/* camada de trás: rua, elevador e primeiro andar */
+const pintarTerreo = (ctx, hora) => {
+  const p = new Pincel(ctx, PX, PY + VAO), noite = hora < 6 || hora >= 18.5;
+  ctx.clearRect(0, 0, PLX, PLA);
+  /* quarteirão: calçada, jardim do lado e a rua */
+  const X0 = -2.6, X1 = 22.6, Y0 = -0.6, Y1 = 17.3;
+  p.piso(X0, Y0, X1, Y1, CHAO, "#cdd5e4");
+  for (let i = -2; i < 23; i++) p.risco(p.em(i, 13, CHAO), p.em(i, 14.7, CHAO), "#b9c3d8");
+  p.risco(p.em(X0, 13.85, CHAO), p.em(X1, 13.85, CHAO), "#b9c3d8");
+  p.piso(20.9, Y0, X1, 13.4, CHAO, "#6fb574"); for (let i = 0; i < 22; i++) p.ponto(21.05 + (i * 7 % 11) / 8, 0.2 + i * 0.59, CHAO, "#8fcc90", 3, 1);
+  p.piso(20, 6.6, X1, 9, CHAO, "#dfe5f0"); for (let i = 7; i < 9; i++) p.risco(p.em(20, i, CHAO), p.em(X1, i, CHAO), "#b9c3d8");
+  p.piso(X0, 14.75, X1, 14.95, CHAO, "#eef2fa"); p.piso(X0, 14.95, X1, Y1, CHAO, "#4a5470");
+  for (let x = -2.2; x < 16.6; x += 1.9) p.piso(x, 16.05, x + 1, 16.17, CHAO, "#f0c04a");
+  for (let i = 0; i < 5; i++) p.piso(17.4, 15.15 + i * 0.44, 19.2, 15.37 + i * 0.44, CHAO, "#eef2fa");
+  p.faceE(X0, X1, Y1, CHAO - 9, CHAO, "#39435c"); p.faceD(Y0, Y1, X1, CHAO - 9, CHAO, "#2f3850"); p.faceD(Y0, 13.4, X1, CHAO - 9, CHAO - 3, "#8a5a38"); p.faceD(Y0, 13.4, X1, CHAO - 3, CHAO, "#55965b");
+
+  /* torre do elevador, encostada na parede da esquerda */
+  const A = [-1.95, 11.2, -0.32, 13], alto = VAO + 78;
+  p.caixa(A[0], A[1], CHAO, A[2], A[3], alto, ["#eef2fa", "#aebad3", "#8492b0"]);
+  p.faceE(A[0] + 0.14, A[2] - 0.14, 13, CHAO, alto - 6, "#22305c"); p.faceE(A[0] + 0.2, A[2] - 0.2, 13, CHAO, alto - 8, "#5f7fc0");
+  for (let z = CHAO + 6; z < alto - 12; z += 22) p.faceE(A[0] + 0.2, A[2] - 0.2, 13, z, z + 1, "#7f9ad2");
+  p.caixa(A[0] - 0.08, A[1], alto, A[2] + 0.08, A[3] + 0.06, alto + 5, ["#ffffff", "#cfd8e9", "#aebad3"]);
+  p.caixa(A[0] + 0.35, A[1] + 0.4, alto + 5, A[2] - 0.35, A[3] - 0.5, alto + 14, ["#dfe5f0", "#aebad3", "#8492b0"]);
+  for (const z of [0, VAO]) { p.faceE(A[0], A[2], 13, z - 3, z, "#f7f9fd"); }
+
+  /* embasamento azul com o nome do primeiro andar */
+  p.faceE(-0.3, LX, LY, CHAO, 0, AZUL); p.faceD(0, LY, LX, CHAO, 0, "#1f3a8a");
+  p.faceE(-0.3, LX, LY, CHAO, CHAO + 3, "#1b3271"); p.faceD(0, LY, LX, CHAO, CHAO + 3, "#162a60");
+  p.faceE(-0.3, LX, LY, -2, 0, "#e0b04e"); p.faceD(0, LY, LX, -2, 0, "#c08f34");
+  escrever(p, "GESTÃO GB ITAGUAÍ", p.em(1.25, LY, -12), 3, "#ffffff", "#17295c");
+
+  /* o andar e a continuação das paredes até a laje, com janelas altas */
+  ctx.save(); ctx.translate(...noAndar.gb); GB.pintar(ctx, hora, true); ctx.restore();
+  p.faceD(0, LY, 0, PAREDE, TETO, "#dfe5f2"); p.faceE(0, LX, 0, PAREDE, TETO, "#f1f4fb");
+  p.faceD(0, LY, 0, PAREDE, PAREDE + 3, AZUL); p.faceE(0, LX, 0, PAREDE, PAREDE + 3, AZUL);
+  const ceu = noite ? ["#1a2350", "#2a3870"] : hora >= 16.5 ? ["#f7a86b", "#fcd08f"] : ["#8fd2f4", "#c9ecfb"];
+  for (const x of [13.2, 15.45, 17.7]) { p.faceE(x - 0.08, x + 1.98, 0, 124, 190, CONTORNO); p.faceE(x, x + 1.9, 0, 125, 189, "#ffffff"); p.faceE(x + 0.12, x + 1.78, 0, 127, 187, ceu[0]); p.faceE(x + 0.12, x + 1.78, 0, 127, 148, ceu[1]); p.faceE(x + 0.9, x + 1, 0, 127, 187, "#ffffff"); }
+  for (const y of [7.2, 9.1, 11]) { p.faceD(y - 0.08, y + 1.68, 0, 124, 190, CONTORNO); p.faceD(y, y + 1.6, 0, 125, 189, "#ffffff"); p.faceD(y + 0.12, y + 1.48, 0, 127, 187, ceu[0]); p.faceD(y + 0.12, y + 1.48, 0, 127, 148, ceu[1]); }
+  p.poli([p.em(0, LY, 0), p.em(-0.3, LY, 0), p.em(-0.3, LY, TETO), p.em(0, LY, TETO)], "#b8c4dc");
+  p.poli([p.em(LX, 0, 0), p.em(LX, -0.3, 0), p.em(LX, -0.3, TETO), p.em(LX, 0, TETO)], "#c9d3e8");
+  contornar(ctx, PLX, PLA, FIO);
+
+  /* céu discreto, atrás de tudo */
+  ctx.globalCompositeOperation = "destination-over";
+  for (const [x, y, k] of [[610, 70, 1.2], [668, 188, 0.8], [40, 330, 0.9]]) for (const [dx, dy, w, h] of [[0, 0, 44, 8], [8, -7, 26, 8], [18, -12, 12, 6], [-8, 3, 22, 5]]) p.ret(x + dx * k, y + dy * k, Math.round(w * k), Math.round(h * k), noite ? "#24407f" : "#2f4f9b");
+  if (noite) for (const [x, y] of [[560, 30], [640, 120], [700, 40], [590, 150], [30, 260], [70, 390], [690, 260], [16, 420]]) p.ret(x, y, 2, 2, "#b9c8f2");
+  ctx.globalCompositeOperation = "source-over";
+};
+
+/* camada do meio: o que fica na frente do primeiro andar, a laje e o segundo andar */
+const pintarCobertura = (ctx, hora) => {
+  const t = new Pincel(ctx, PX, PY + VAO), p = new Pincel(ctx, PX, PY), noite = hora < 6 || hora >= 18.5;
+  ctx.clearRect(0, 0, PLX, PLA);
+  /* pilar da quina, escada de entrada, árvores e postes */
+  t.caixa(LX - 0.24, LY - 0.24, 0, LX, LY, TETO, ["#ffffff", "#e4e9f4", "#c3cde0"]);
+  for (let i = 0; i < 5; i++) t.caixa(LX + i * 0.42, 6.8, CHAO, LX + (i + 1) * 0.42, 8.8, CHAO + (5 - i) * 7.6, ["#ffffff", "#aebad3", "#c9d2e4"]);
+  arvore(t, 21.7, 1.6, 0.9); arvore(t, 21.75, 4.4, 1); arvore(t, 21.7, 11.6, 1.05);
+  for (const y of [9.7, 10.4]) { const q = t.em(21.3, y, CHAO).map(Math.round); t.elipse(q[0], q[1] - 3, 7, 5, "#3f9a56"); t.elipse(q[0] - 2, q[1] - 5, 3, 2, "#7fcb8b"); }
+  poste(t, -1.9, 14.5, noite); poste(t, 20.6, 14.4, noite);
+
+  /* laje e fachada da Art Barra */
+  p.faceE(-0.3, LX, LY, -LAJE, 0, CREME); p.faceD(0, LY, LX, -LAJE, 0, "#d3cab4");
+  for (const [z0, z1] of [[-3, -1], [2 - LAJE - 1, 4 - LAJE - 1]]) { p.faceE(-0.3, LX, LY, z0, z1, OURO); p.faceD(0, LY, LX, z0, z1, OURO_E); }
+  escrever(p, "ART BARRA", p.em(4.5, LY, -5), 3, GRAFITE_ART, OURO_C, 6);
+
+  /* telhado: beiral atrás das paredes, com caixa d'água, antena e aparelhos de ar */
+  const T = PAREDE, F = -2.1;
+  p.poli([p.em(F, LY, T), p.em(F, F, T), p.em(LX, F, T), p.em(LX, -0.25, T), p.em(-0.25, -0.25, T), p.em(-0.25, LY, T)], "#cfc7b4");
+  p.poli([p.em(F, LY, T), p.em(F, F, T), p.em(LX, F, T), p.em(LX, F + 0.25, T), p.em(F + 0.25, F + 0.25, T), p.em(F + 0.25, LY, T)], "#fbf9f3");
+  p.faceE(F, -0.3, LY, T - 10, T, "#e2dccd"); p.faceD(F, -0.3, LX, T - 10, T, "#c4bba6");
+  for (const x of [3.2, 5.3]) { p.caixa(x, -1.65, T, x + 1.4, -0.75, T + 10, ["#fbf9f3", "#e2dccd", "#c9c2b1"]); const q = p.em(x + 0.7, -1.2, T + 10).map(Math.round); p.elipse(q[0], q[1], 8, 4, "#a79f8d"); p.elipse(q[0], q[1], 6, 3, "#667375"); }
+  { const q = p.em(9.6, -1.15, T).map(Math.round); p.ret(q[0] - 14, q[1] - 16, 28, 16, "#e2dccd"); p.ret(q[0] + 6, q[1] - 16, 8, 16, "#c9c2b1"); p.elipse(q[0], q[1], 14, 6, "#d5cdbb"); p.elipse(q[0], q[1] - 16, 15, 6, "#fbf9f3"); p.elipse(q[0], q[1] - 19, 9, 3, "#e2dccd"); p.ret(q[0] - 15, q[1] - 11, 29, 1, "#c9c2b1"); }
+  { const q = p.em(13.6, -1.2, T).map(Math.round); p.ret(q[0], q[1] - 34, 2, 34, "#667375"); for (const [dy, w] of [[-31, 14], [-26, 11], [-21, 8]]) p.ret(q[0] - w / 2 + 1, q[1] + dy, w, 1, "#667375"); }
+  for (let i = 0; i < 3; i++) { const y = 3 + i * 2.2; p.poli([p.em(-1.85, y, T + 2), p.em(-1.85, y + 1.8, T + 2), p.em(-0.6, y + 1.8, T + 8), p.em(-0.6, y, T + 8)], "#4a5658"); p.risco(p.em(-1.2, y, T + 5), p.em(-1.2, y + 1.8, T + 5), "#8a9b9c"); p.risco(p.em(-1.85, y + 0.9, T + 2), p.em(-0.6, y + 0.9, T + 8), "#8a9b9c"); }
+  for (const x of [16.4, 17.5, 18.6]) { const q = p.em(x, -1.1, T).map(Math.round); p.ret(q[0] - 5, q[1] - 5, 10, 6, "#fbf9f3"); p.elipse(q[0], q[1] - 9, 7, 5, "#5f9a6c"); p.elipse(q[0] - 2, q[1] - 11, 3, 2, "#9cc7a2"); }
+
+  ctx.save(); ctx.translate(...noAndar.art); ART.pintar(ctx, hora, true); ctx.restore();
+  p.poli([p.em(0, 0, T), p.em(0, LY, T), p.em(-0.3, LY, T), p.em(-0.3, -0.3, T), p.em(LX, -0.3, T), p.em(LX, 0, T)], "#fffdf6");
+  p.poli([p.em(0, LY, 0), p.em(-0.3, LY, 0), p.em(-0.3, LY, T), p.em(0, LY, T)], "#cbc2ac");
+  p.poli([p.em(LX, 0, 0), p.em(LX, -0.3, 0), p.em(LX, -0.3, T), p.em(LX, 0, T)], "#d6cdb8");
+  contornar(ctx, PLX, PLA, FIO);
+};
+
+/* guarda-corpo de vidro na beira de cada andar */
+const pintarGuardaCorpo = (ctx, cor, luz) => {
+  const p = new Pincel(ctx, OX, OY), c = ctx;
+  c.globalAlpha = 0.16; p.faceE(0, LX, LY, 0, 11, "#e8f4ff"); p.faceD(0, LY, LX, 0, 11, "#e8f4ff");
+  c.globalAlpha = 0.85; p.faceE(0, LX, LY, 11, 12.5, luz); p.faceD(0, LY, LX, 11, 12.5, cor);
+  for (let x = 0; x <= LX; x += 2.5) p.faceE(x, x + 0.08, LY, 0, 11, cor); for (let y = 0; y < LY; y += 2.6) p.faceD(y, y + 0.08, LX, 0, 11, cor);
+  c.globalAlpha = 1;
+};
+
+/* carro que passa na rua, recortado nas pontas do quarteirão */
+const carro = novaTela(80, 60);
+{
+  const p = new Pincel(carro.getContext("2d", { willReadFrequently: true }), 24, 24), c = ["#ffd97a", "#f0b93a", "#c98f1f"];
+  p.elipse(p.em(1.5, 0.6)[0], p.em(1.5, 0.6)[1], 26, 10, "rgba(18,16,34,.22)");
+  for (const x of [0.45, 2.05]) p.caixa(x, 0.1, 0, x + 0.45, 1.16, 6, ["#272e40", "#1b1626", "#1b1626"]);
+  p.caixa(0, 0.1, 3, 2.9, 1.1, 11, c); p.caixa(0.5, 0.18, 11, 2.1, 1.02, 19, ["#fff0c4", "#5f7fc0", "#8fb0e6"]); p.faceE(1.25, 1.35, 1.02, 11, 19, c[1]);
+  p.faceD(0.2, 0.4, 2.9, 7, 9, "#fffdf0"); p.faceD(0.8, 1.0, 2.9, 7, 9, "#fffdf0"); p.faceE(1.2, 1.5, 1.1, 8, 9, "#94671a");
+  contornar(p.c, 80, 60);
+}
+const pintarCarro = (ctx, t) => {
+  const p = new Pincel(ctx, PX, PY + VAO), x = parado ? 4.5 : (t / 260) % 78 - 4;
+  if (x > 23) return;
+  const q = p.em(x, 15.25, CHAO).map(Math.round), a = p.em(-2.6, 14.9, CHAO), b = p.em(22.6, 14.9, CHAO), c = p.em(22.6, 17.3, CHAO), d = p.em(-2.6, 17.3, CHAO);
+  ctx.save(); ctx.beginPath();
+  ctx.moveTo(a[0], a[1] - 24); ctx.lineTo(b[0], b[1] - 24); ctx.lineTo(b[0], b[1]); ctx.lineTo(c[0], c[1]); ctx.lineTo(d[0], d[1]); ctx.lineTo(d[0], d[1] - 24); ctx.closePath(); ctx.clip();
+  ctx.drawImage(carro, q[0] - 24, q[1] - 24); ctx.restore();
+};
+/* a cabine sobe e desce entre os dois andares, com uma pausa em cada um */
+const pintarElevador = (ctx, t) => {
+  const p = new Pincel(ctx, PX, PY + VAO), u = parado ? 0 : (t / 1000) % 22, suave = v => v * v * (3 - 2 * v);
+  const f = u < 7 ? 0 : u < 11 ? suave((u - 7) / 4) : u < 18 ? 1 : 1 - suave((u - 18) / 4), z = Math.round(f * VAO), parada = f === 0 || f === 1;
+  p.faceE(-1.75, -0.52, LY, z, z + 40, "#17295c"); p.faceE(-1.69, -0.58, LY, z + 1, z + 39, "#ffe9b0"); p.faceE(-1.69, -0.58, LY, z + 34, z + 39, "#fffdf0");
+  if (parada) p.faceE(-1.2, -1.07, LY, z + 1, z + 39, "#c9a95c"); else p.faceE(-1.18, -1.09, LY, z + 1, z + 39, "#e0c27c");
+  p.faceE(-1.24, -1.04, LY, z + 41, z + 43, parada ? "#7fe08d" : "#f0c04a");
+};
 /* ==========================================================================
-   5. Dados: leitura segura dos eventos e estado atual de cada pessoa.
+   5. Dados: leitura segura dos eventos e estado atual de cada pessoa em cada
+   andar. Evento sem andar, ou com um andar que não existe, é do primeiro.
    Tudo que vem do banco é tratado como texto comum, nunca como HTML.
    ========================================================================== */
 const ESTADOS = new Set(["trabalhando", "conferindo", "esperando", "problema", "pronto"]);
@@ -1545,7 +2165,7 @@ const ROTULO = {
 };
 const MINUTO = 60000, SEM_SINAL = 45, LIMITE = 300;
 
-let eventos = [];               /* eventos válidos, já em ordem de conversa */
+let eventos = [];               /* eventos válidos dos dois andares, já em ordem de conversa */
 const chegadas = new Map();     /* hora de chegada dos eventos ao vivo, só na memória */
 let vistos = null;              /* o que já veio na leitura anterior: id e assinatura */
 let confirmado = false;         /* já houve resposta confirmada do banco */
@@ -1574,6 +2194,7 @@ const lerDocumento = doc => {
     if (!trabalho) return null;
     return {
       id: String(doc.id), trabalho, inicio: d.inicio, n: d.n, quem: d.quem, estado: d.estado,
+      andar: d.andar === "art" ? "art" : "gb",
       tarefa: limpar(d.tarefa, 120) || "Tarefa sem título",
       texto: limpar(d.texto, 400) || ROTULO[d.estado] || "Tarefa concluída",
       quando: horaValida(d.quando) ? d.quando : null
@@ -1581,13 +2202,11 @@ const lerDocumento = doc => {
   } catch (e) { return null; }
 };
 
-const porPessoa = new Map();    /* id: { atual, passos, pronta } */
-
 const organizar = lista => {
   const grupos = new Map();
   for (const e of lista) {
     e.hora = e.quando ?? chegadas.get(e.id) ?? null;
-    const g = e.quem + "\n" + e.trabalho;
+    const g = e.andar + "\n" + e.quem + "\n" + e.trabalho;
     if (!grupos.has(g)) grupos.set(g, []);
     grupos.get(g).push(e);
   }
@@ -1601,10 +2220,13 @@ const organizar = lista => {
     }
   }
   lista.sort((a, b) => a.chave - b.chave || a.n - b.n);
-  porPessoa.clear();
-  for (const a of EQUIPE) porPessoa.set(a.id, { atual: null, passos: [], pronta: null });
+  /* pessoas, em cada andar: id: { atual, passos, pronta } */
+  for (const s of ANDARES) {
+    s.eventos = lista.filter(e => e.andar === s.id);
+    for (const a of EQUIPE) s.pessoas.set(a.id, { atual: null, passos: [], pronta: null });
+  }
   for (const e of lista) {
-    const p = porPessoa.get(e.quem);
+    const p = andares[e.andar].pessoas.get(e.quem);
     p.passos.push(e);
     const c = p.atual;
     if (!c || e.inicio > c.inicio || (e.inicio === c.inicio && e.n >= c.n)) p.atual = e;
@@ -1614,8 +2236,8 @@ const organizar = lista => {
 };
 organizar([]);
 
-const situacao = id => {
-  const e = porPessoa.get(id).atual;
+const situacao = (s, id) => {
+  const e = s.pessoas.get(id).atual;
   if (!e) return { tipo: confirmado || eventos.length ? "livre" : "desconhecido", ev: null };
   if (e.estado === "pronto") return { tipo: "livre", ev: null };
   if (e.estado === "trabalhando" || e.estado === "conferindo") {
@@ -1638,13 +2260,15 @@ const relogio = ms => {
 const menosMovimento = matchMedia("(prefers-reduced-motion: reduce)");
 let parado = menosMovimento.matches;
 
-const bloqueado = Array.from({ length: LX }, () => new Uint8Array(LY));
-for (const m of MOVEIS) for (const [x, y] of m.ladrilhos || []) bloqueado[x][y] = 1;
-for (const a of EQUIPE) { const [x, y] = POSTOS[a.id].lugar; bloqueado[x][y] = 1; }
-for (const v of LAZER) if (v.tipo === "balcao") bloqueado[v.lugar[0]][v.lugar[1]] = 1;
+for (const s of ANDARES) {
+  s.bloqueado = Array.from({ length: LX }, () => new Uint8Array(LY));
+  for (const m of s.moveis) for (const [x, y] of m.ladrilhos || []) s.bloqueado[x][y] = 1;
+  for (const a of EQUIPE) { const [x, y] = s.postos[a.id].lugar; s.bloqueado[x][y] = 1; }
+  for (const v of s.lazer) if (v.tipo === "balcao") s.bloqueado[v.lugar[0]][v.lugar[1]] = 1;
+}
 
 /* busca em largura; origem e destino podem ser ladrilhos ocupados por assento */
-const caminhoAte = (x0, y0, x1, y1) => {
+const caminhoAte = (s, x0, y0, x1, y1) => {
   if (x0 === x1 && y0 === y1) return [];
   const veio = new Int16Array(LX * LY).fill(-1), fila = [x0 * LY + y0];
   veio[fila[0]] = fila[0];
@@ -1654,7 +2278,7 @@ const caminhoAte = (x0, y0, x1, y1) => {
     for (const [dx, dy] of PASSO) {
       const a = x + dx, b = y + dy, k = a * LY + b;
       if (a < 0 || b < 0 || a >= LX || b >= LY || veio[k] >= 0) continue;
-      if (bloqueado[a][b] && !(a === x1 && b === y1)) continue;
+      if (s.bloqueado[a][b] && !(a === x1 && b === y1)) continue;
       veio[k] = fila[i]; fila.push(k);
     }
   }
@@ -1665,16 +2289,15 @@ const caminhoAte = (x0, y0, x1, y1) => {
   return rota.reverse();
 };
 
-/* onde fica quem espera o dono: na frente da sala, virado para quem olha */
-const ESPERA = [[8, 12], [6, 12], [4, 12], [2, 12], [10, 11], [4, 6], [10, 6], [5, 11], [7, 11], [3, 11], [1, 11], [9, 10], [3, 5]];
 const sorte = (a, b) => a + Math.random() * (b - a);
 
-/* vaga: posição na lista LAZER, ou -1. porta: ladrilho por onde se entra e sai do lugar atual. */
-const bonecos = EQUIPE.map(a => ({
-  a, x: 15.5, y: 4.5, dir: 0, rota: [], fim: null, porta: [15, 4], vaga: -1,
+/* vaga: posição na lista de lazer do andar, ou -1. porta: ladrilho por onde se entra e sai do lugar atual. */
+for (const s of ANDARES) s.bonecos = s.elenco.map(a => ({
+  a, s, x: 15.5, y: 4.5, dir: 0, rota: [], fim: null, porta: [15, 4], vaga: -1,
   tipo: "livre", senta: false, noPosto: false, descanso: 0, fase: sorte(0, 9000), festa: 0, falaAte: 0, passo: 0
 }));
-const boneco = new Map(bonecos.map(b => [b.a.id, b]));
+const todos = ANDARES.flatMap(s => s.bonecos);
+const boneco = (s, id) => s.bonecos.find(b => b.a.id === id);
 
 const acomodar = (b, f) => {
   b.x = f.x; b.y = f.y; b.rota = []; b.fim = null;
@@ -1686,7 +2309,7 @@ const mandar = (b, lugar, fim, andando) => {
   const chegar = { x: lugar[0] + 0.5, y: lugar[1] + 0.5, dir: null, senta: false, ...fim };
   /* parado, ou no último passo, sai pela mesma porta por onde entrou */
   const saida = b.rota.length <= 1 ? b.porta : [Math.floor(b.x), Math.floor(b.y)];
-  const rota = andando ? caminhoAte(saida[0], saida[1], lugar[0], lugar[1]) : null;
+  const rota = andando ? caminhoAte(b.s, saida[0], saida[1], lugar[0], lugar[1]) : null;
   b.noPosto = false; b.senta = false; b.porta = lugar;
   if (!rota) return acomodar(b, chegar);
   rota.unshift([saida[0] + 0.5, saida[1] + 0.5]);
@@ -1694,42 +2317,40 @@ const mandar = (b, lugar, fim, andando) => {
   b.rota = rota; b.fim = chegar;
 };
 const irAoPosto = (b, andando) => {
-  const p = POSTOS[b.a.id];
+  const p = b.s.postos[b.a.id];
   b.vaga = -1;
   mandar(b, p.lugar, { x: p.ajuste[0], y: p.ajuste[1], dir: p.olhar, senta: !!p.senta, posto: true }, andando);
 };
 const irEsperar = (b, andando) => {
   b.vaga = -1;
-  const v = ESPERA.find(([x, y]) => !bonecos.some(o => o !== b && o.tipo === "esperando" && o.porta[0] === x && o.porta[1] === y)) || ESPERA[0];
+  const { espera, bonecos } = b.s, v = espera.find(([x, y]) => !bonecos.some(o => o !== b && o.tipo === "esperando" && o.porta[0] === x && o.porta[1] === y)) || espera[0];
   mandar(b, v, { dir: v[0] - v[1] < -5 ? 0 : 1 }, andando);
 };
 
 /* lazer: escolhe uma vaga, vai andando e fica ali um tempo, cada um no seu ritmo */
 const chegou = b => !b.rota.length && b.vaga >= 0;
-const naVaga = tipo => bonecos.filter(b => b.vaga >= 0 && LAZER[b.vaga].tipo === tipo);
-/* ordem de ocupação ao abrir a página, para a turma já aparecer espalhada */
-const PREFERE = [0, 1, 4, 15, 16, 6, 12, 3, 8, 14, 10, 2, 13, 5, 11, 7, 9];
+const naVaga = (s, tipo) => s.bonecos.filter(b => b.vaga >= 0 && s.lazer[b.vaga].tipo === tipo);
 const divertir = (b, andando) => {
-  const antes = b.vaga >= 0 ? LAZER[b.vaga].tipo : "", livres = [];
-  LAZER.forEach((v, i) => { if (!bonecos.some(o => o.vaga === i)) livres.push(i); });
+  const { lazer, prefere, bonecos } = b.s, antes = b.vaga >= 0 ? lazer[b.vaga].tipo : "", livres = [];
+  lazer.forEach((v, i) => { if (!bonecos.some(o => o.vaga === i)) livres.push(i); });
   if (!livres.length) { b.descanso = 5000; return; }
   let melhor = livres[0], maior = -Infinity;
   for (const i of livres) {
-    const tipo = LAZER[i].tipo, juntos = naVaga(tipo).filter(o => o !== b).length;
+    const tipo = lazer[i].tipo, juntos = naVaga(b.s, tipo).filter(o => o !== b).length;
     const nota = andando
       ? Math.random() * 10 + (tipo === antes ? -8 : 0) + ((tipo === "sinuca" || tipo === "papo") && juntos === 1 ? 5 : 0)
-      : -PREFERE.indexOf(i);
+      : -prefere.indexOf(i);
     if (nota > maior) { maior = nota; melhor = i; }
   }
-  const v = LAZER[melhor];
+  const v = lazer[melhor];
   b.vaga = melhor;
   b.descanso = sorte(25000, 60000) * (andando ? 1 : sorte(0.3, 1));
   mandar(b, v.lugar, { x: v.ajuste[0], y: v.ajuste[1], dir: v.olhar, senta: !!v.senta }, andando);
 };
 
 /* partida de sinuca: mira, tacada e bolas que batem e rolam de verdade */
-const jogarSinuca = (dt, agora) => {
-  const jogam = naVaga("sinuca").filter(chegou), j = sinuca;
+const jogarSinuca = (s, dt, agora) => {
+  const jogam = naVaga(s, "sinuca").filter(chegou), j = s.sinuca;
   j.gente = jogam.length; j.mira = null; j.recuo = 0; j.quem = null;
   const rolando = j.bolas.some(b => b.vx || b.vy);
   if (rolando) {
@@ -1745,8 +2366,8 @@ const jogarSinuca = (dt, agora) => {
       for (let a = 0; a < j.bolas.length; a++) for (let c = a + 1; c < j.bolas.length; c++) {
         const p = j.bolas[a], q = j.bolas[c], dx = q.x - p.x, dy = q.y - p.y, d = Math.hypot(dx, dy) || 0.01;
         if (d >= 0.2) continue;
-        const nx = dx / d, ny = dy / d, r = (p.vx - q.vx) * nx + (p.vy - q.vy) * ny, s = (0.2 - d) / 2;
-        p.x -= nx * s; p.y -= ny * s; q.x += nx * s; q.y += ny * s;
+        const nx = dx / d, ny = dy / d, r = (p.vx - q.vx) * nx + (p.vy - q.vy) * ny, m = (0.2 - d) / 2;
+        p.x -= nx * m; p.y -= ny * m; q.x += nx * m; q.y += ny * m;
         if (r > 0) { p.vx -= r * nx; p.vy -= r * ny; q.vx += r * nx; q.vy += r * ny; }
       }
       /* caçapas nos cantos: bola colorida cai, a branca volta para a marca */
@@ -1759,7 +2380,7 @@ const jogarSinuca = (dt, agora) => {
     return;
   }
   if (!jogam.length) return;
-  if (j.bolas.length < 3) arrumarBolas();
+  if (j.bolas.length < 3) arrumarBolas(s);
   const b = j.bolas[0], quem = jogam[j.vez % jogam.length], falta = j.ate - agora;
   j.quem = quem; j.mira = [quem.x, quem.y];
   j.recuo = falta > 500 ? 0.12 + Math.sin(agora / 260) * 0.1 : 0.4 * Math.max(0, falta / 500);
@@ -1771,35 +2392,38 @@ const jogarSinuca = (dt, agora) => {
 };
 
 const noPosto = t => t === "trabalhando" || t === "conferindo" || t === "problema" || t === "semsinal";
-let salaMontada = false;
 
-/* aplica os estados na sala. aoVivo faz caminhar; senão, já aparece no lugar. */
-const atualizarSala = aoVivo => {
-  const andando = aoVivo && salaMontada && !parado;
+/* aplica os estados em um andar. aoVivo faz caminhar; senão, já aparece no lugar. */
+const atualizarAndar = (s, aoVivo) => {
+  const andando = aoVivo && s.pronta && !parado;
   const agora = performance.now();
   const mudou = [];
-  for (const b of bonecos) {
-    const s = situacao(b.a.id), antes = b.tipo;
-    b.tipo = s.tipo === "desconhecido" ? "livre" : s.tipo;
-    b.texto = s.ev ? (s.tipo === "semsinal" ? "sem sinal há " + duracao(s.min) : s.ev.texto) : "";
-    if (!salaMontada || antes !== b.tipo) mudou.push([b, antes]);
+  for (const b of s.bonecos) {
+    const e = situacao(s, b.a.id), antes = b.tipo;
+    b.tipo = e.tipo === "desconhecido" ? "livre" : e.tipo;
+    b.texto = e.ev ? (e.tipo === "semsinal" ? "sem sinal há " + duracao(e.min) : e.ev.texto) : "";
+    if (!s.pronta || antes !== b.tipo) mudou.push([b, antes]);
   }
-  for (const [b, antes] of mudou) if (noPosto(b.tipo) && (!salaMontada || !noPosto(antes))) irAoPosto(b, andando);
+  for (const [b, antes] of mudou) if (noPosto(b.tipo) && (!s.pronta || !noPosto(antes))) irAoPosto(b, andando);
   for (const [b] of mudou) if (b.tipo === "esperando") irEsperar(b, andando);
-  for (const [b, antes] of mudou) if (b.tipo === "livre" && (!salaMontada || antes !== "livre")) {
+  for (const [b, antes] of mudou) if (b.tipo === "livre" && (!s.pronta || antes !== "livre")) {
     if (andando) {
-      const fim = porPessoa.get(b.a.id).atual;
+      const fim = s.pessoas.get(b.a.id).atual;
       b.festa = agora + 1700; b.descanso = 1700; b.vaga = -1;
       if (fim) { b.texto = fim.texto; b.falaAte = agora + 7000; }
     } else { b.falaAte = 0; b.vaga = -1; divertir(b, false); }
   }
-  salaMontada = true;
-  if (mudou.length) focar(aoVivo && !parado);
+  s.pronta = true;
+  return mudou.length > 0;
+};
+const atualizarSala = aoVivo => {
+  const mudou = ANDARES.map(s => atualizarAndar(s, aoVivo));
+  if (ANDARES.some((s, i) => mudou[i] && modo.andares.includes(s))) focar(aoVivo && !parado);
   sujo = true;
 };
 
-const mover = (dt, agora) => {
-  for (const b of bonecos) {
+const mover = (s, dt, agora) => {
+  for (const b of s.bonecos) {
     b.fase += dt;
     if (b.falaAte && agora > b.falaAte) b.falaAte = 0;
     if (b.rota.length) {
@@ -1816,24 +2440,33 @@ const mover = (dt, agora) => {
       if (b.descanso <= 0) divertir(b, true);
     }
   }
-  jogarSinuca(dt, agora);
+  jogarSinuca(s, dt, agora);
+};
+/* o andar que não está na tela continua vivo, em passos mais largos */
+const moverTudo = (dt, agora) => {
+  for (const s of ANDARES) {
+    if (modo.andares.includes(s)) { s.folga = 0; mover(s, dt, agora); continue; }
+    s.folga += dt;
+    for (; s.folga >= 120; s.folga -= 120) mover(s, 120, agora);
+  }
 };
 
 /* gesto de quem está na área de lazer */
 const gestoLazer = (b, t) => {
-  const v = LAZER[b.vaga];
-  if (v.tipo === "sinuca") return b === sinuca.quem || (parado && b === naVaga("sinuca")[0]) ? ["taco", Math.floor(t / 420) % 2] : ["tacoPe", 0];
+  const v = b.s.lazer[b.vaga];
+  if (v.tipo === "sinuca") return b === b.s.sinuca.quem || (parado && b === naVaga(b.s, "sinuca")[0]) ? ["taco", Math.floor(t / 420) % 2] : ["tacoPe", 0];
   if (parado) return [v.pose, 0];
-  if (v.tipo === "fliper") return ["digita", Math.floor(t / 170 + Math.sin(t / 900)) & 1];
+  if (v.tipo === "arvore") return t % 9000 < 1800 ? ["festa", Math.floor(t / 160) % 2] : ["solto", 0];
+  if (v.tipo === "fliper" || v.tipo === "pinball") return ["digita", Math.floor(t / 170 + Math.sin(t / 900)) & 1];
   if (v.pose === "controle") return ["controle", Math.floor(t / 210) % 2];
-  if (v.pose === "conversa" && naVaga(v.tipo).some(o => o !== b && chegou(o))) return ["conversa", t % 5200 < 3200 ? Math.floor(t / 380) % 2 : 0];
+  if (v.pose === "conversa" && naVaga(b.s, v.tipo).some(o => o !== b && chegou(o))) return ["conversa", t % 5200 < 3200 ? Math.floor(t / 380) % 2 : 0];
   if (v.pose === "conversa" || v.pose === "xicara") return ["xicara", t % 5600 < 1100 ? 1 : 0];
   return t % 16000 < 7000 ? ["celular", Math.floor(t / 260) % 2] : ["solto", 0];
 };
 
 /* quadro que cada boneco mostra neste instante */
 const pintarBoneco = (ctx, b, agora) => {
-  const t = parado ? 0 : b.fase, posto = POSTOS[b.a.id];
+  const t = parado ? 0 : b.fase, posto = b.s.postos[b.a.id];
   const costas = b.dir > 1, espelho = b.dir === 1 || b.dir === 2;
   let perna = b.senta ? "senta" : "pe", pose = "solto", q = 0, sobe = 0;
   if (b.rota.length) { perna = "anda"; q = Math.floor(b.passo / 130) % 4; }
@@ -1850,7 +2483,7 @@ const pintarBoneco = (ctx, b, agora) => {
   const pisca = b.tipo === "semsinal" || (!parado && t % 3700 < 140);
   const img = quadroBoneco(b.a, costas, perna, pose, q, pisca && !costas);
   const e = new Pincel(ctx).em(b.x, b.y), x = Math.round(e[0]);
-  const alto = chegou(b) ? LAZER[b.vaga].alto || 0 : 0, y = Math.round(e[1]) - alto;
+  const alto = chegou(b) ? b.s.lazer[b.vaga].alto || 0 : 0, y = Math.round(e[1]) - alto;
   if (!b.senta || perna !== "senta") {
     ctx.fillStyle = "rgba(18,16,34,.26)";
     ctx.fillRect(x - 8, y - 2, 16, 4); ctx.fillRect(x - 6, y - 3, 12, 6);
@@ -1866,41 +2499,82 @@ const pintarBoneco = (ctx, b, agora) => {
 
 /* ==========================================================================
    7. Câmera e desenho. A cena é pequena e ampliada em múltiplos inteiros.
+   Só o prédio, para caber inteiro na tela, aceita um tamanho quebrado.
    ========================================================================== */
 const $ = id => document.getElementById(id);
 const palco = $("palco"), tela = $("tela"), falas = $("falas");
 const vista = tela.getContext("2d");
-const cena = novaTela(LARGURA, ALTURA), cc = cena.getContext("2d");
-const fundo = novaTela(LARGURA, ALTURA), cf = fundo.getContext("2d", { willReadFrequently: true });
-let sujo = true, escolhido = null, minutoDoFundo = -1;
-const cam = { k: 2, kBase: 2, kMin: 1, kMax: 4, x: 0, y: 0, l: 0, a: 0, dpr: 1, mexeu: false, alvo: null };
 
+/* as três abas: caixa é o pedaço da cena que a câmera precisa mostrar */
+const PLACAS_NA_PAREDE = { y: 0, x0: 4.5, x1: 12.9, z0: 31, z1: 60 };
+const SALA_INTEIRA = [0, 0, LARGURA, ALTURA];
+const MODOS = {
+  predio: { id: "predio", predio: true, andares: ANDARES, caixa: CAIXA_PREDIO, titulo: "Prédio", sub: "Toque em um andar para entrar",
+    letreiros: [[GB, { y: LY, x0: 1, x1: 19, z0: -36, z1: -2 }], [ART, { y: LY, x0: 4.3, x1: 15.7, z0: -28, z1: -3 }], [ART, ART.letreiro]] },
+  gb: { id: "gb", predio: false, andares: [GB], caixa: SALA_INTEIRA, titulo: GB.titulo, sub: "Escritório da equipe", letreiros: [[GB, GB.letreiro]] },
+  art: { id: "art", predio: false, andares: [ART], caixa: SALA_INTEIRA, titulo: ART.titulo, sub: "Escritório da equipe", letreiros: [[ART, ART.letreiro], [ART, PLACAS_NA_PAREDE]] }
+};
+let modo = MODOS.predio;
+
+const cena = novaTela(LARGURA, ALTURA), cc = cena.getContext("2d");
+const nitida = novaTela(1, 1), cn = nitida.getContext("2d");
+const terreo = novaTela(PLX, PLA), cobertura = novaTela(PLX, PLA), corrimaoGB = novaTela(LARGURA, ALTURA), corrimaoArt = novaTela(LARGURA, ALTURA);
+let sujo = true, escolhido = null;
+const pintado = {};              /* minuto do relógio em que cada fundo foi pintado */
+const larga = matchMedia("(min-width:901px)");
+const cam = { k: 2, kBase: 2, kMin: 1, kMax: 4, x: 0, y: 0, l: 0, a: 0, dpr: 1, mexeu: false, alvo: null, ancora: null };
+
+/* pinta só o que a aba atual mostra */
 const pintarFundo = () => {
   const d = new Date(), m = d.getHours() * 60 + d.getMinutes();
-  if (m === minutoDoFundo) return;
-  minutoDoFundo = m;
-  desenharFundo(cf, m / 60);
+  if (pintado[modo.id] === m) return;
+  if (modo.predio) {
+    if (!pintado.predio) { pintarGuardaCorpo(corrimaoGB.getContext("2d"), "#8492b0", "#f7f9fd"); pintarGuardaCorpo(corrimaoArt.getContext("2d"), OURO_E, OURO_C); }
+    pintarTerreo(terreo.getContext("2d", { willReadFrequently: true }), m / 60);
+    pintarCobertura(cobertura.getContext("2d", { willReadFrequently: true }), m / 60);
+  } else {
+    const s = modo.andares[0];
+    s.cf.clearRect(0, 0, LARGURA, ALTURA);
+    s.pintar(s.cf, m / 60, false);
+  }
+  pintado[modo.id] = m;
   sujo = true;
 };
 
 const prender = () => {
-  const lw = LARGURA * cam.k, lh = ALTURA * cam.k, W = tela.width, H = tela.height, folga = 24 * cam.dpr;
+  const [bx, by, bl, ba] = modo.caixa, k = cam.k, lw = bl * k, lh = ba * k, W = tela.width, H = tela.height, folga = 24 * cam.dpr;
   const eixo = (v, s, S, base) => s <= S + 2 * folga ? base : Math.min(folga, Math.max(S - s - folga, v));
-  const sobra = H - lh;
-  cam.x = Math.round(eixo(cam.x, lw, W, (W - lw) / 2));
-  cam.y = Math.round(eixo(cam.y, lh, H, sobra > 0 ? Math.min(sobra, sobra / 2 + 44 * cam.dpr) : sobra / 2));
+  const sobra = H - lh, noLugar = cam.ancora && k === cam.kBase;
+  const baseX = noLugar ? cam.ancora[0] : (W - lw) / 2;
+  const baseY = noLugar ? cam.ancora[1] : sobra > 0 ? Math.min(sobra, sobra / 2 + 44 * cam.dpr) : sobra / 2;
+  cam.x = Math.round(eixo(cam.x + bx * k, lw, W, baseX) - bx * k);
+  cam.y = Math.round(eixo(cam.y + by * k, lh, H, baseY) - by * k);
   tela.classList.toggle("solto", lw > W + 2 * folga || lh > H + 2 * folga);
   sujo = true;
 };
-/* quando a sala não cabe inteira, mostra quem não está livre; sem ninguém, a área de lazer */
+/* tamanho e lugar do prédio: o maior que cabe sem passar por trás do título */
+const encaixarPredio = (W, H, dpr) => {
+  const [bx, by, bl, ba] = CAIXA_PREDIO, hx = 322 * dpr, hy = 158 * dpr;
+  let k = Math.min(W / bl, H / ba);
+  if (Math.ceil(k) - k <= k * 0.07) k = Math.ceil(k);
+  for (; ; k *= 0.98) {
+    const sobraX = W - bl * k, y = larga.matches ? Math.max(0, H - ba * k) / 2 : 0;
+    const x = larga.matches ? Math.max(sobraX / 2, Math.min(sobraX - 12 * dpr, 326 * dpr)) : sobraX / 2;
+    /* linha do telhado, que sobe da esquerda até o canto de trás */
+    const sx = bx + (hx - x) / k, livre = sx < bx ? Infinity : y + (PY - 142 + Math.max(0, PX - sx) / 2 - by) * k;
+    if (!larga.matches || livre >= hy || k < 0.45 * dpr) return { k, x, y };
+  }
+};
+/* quando a sala não cabe inteira, mostra quem não está livre; sem ninguém, um canto do andar */
 const focar = suave => {
   if (cam.mexeu || !tela.width) return;
-  const p = new Pincel(cc), W = tela.width / cam.k, H = tela.height / cam.k;
-  const alvos = bonecos.filter(b => b.tipo !== "livre").map(b => {
+  if (modo.predio) { cam.x = cam.y = 0; prender(); return; }
+  const s = modo.andares[0], p = new Pincel(cc), W = tela.width / cam.k, H = tela.height / cam.k;
+  const alvos = s.bonecos.filter(b => b.tipo !== "livre").map(b => {
     const [x, y] = p.em(...(b.fim ? [b.fim.x, b.fim.y] : [b.x, b.y]), 24);
     return { x, y, v: b.tipo === "esperando" || b.tipo === "problema" ? 3 : 1 };
   });
-  let c = p.em(15.4, 5.4, 12), maior = 0;
+  let c = p.em(...s.foco), maior = 0;
   for (const a of alvos) {
     const perto = alvos.filter(o => Math.abs(o.x - a.x) < W * 0.36 && Math.abs(o.y - a.y) < H * 0.32), v = perto.reduce((t, o) => t + o.v, 0);
     if (v <= maior) continue;
@@ -1931,29 +2605,35 @@ const centralizar = () => {
 };
 const ampliar = (d, cx = tela.width / 2, cy = tela.height / 2) => {
   const passo = Math.max(1, Math.round(cam.dpr / 2));
-  const k = Math.max(cam.kMin, Math.min(cam.kMax, cam.k + d * passo));
+  const k = Math.max(cam.kMin, Math.min(cam.kMax, (d > 0 ? Math.floor(cam.k) : Math.ceil(cam.k)) + d * passo));
   if (k === cam.k) return;
   cam.x = cx - (cx - cam.x) * k / cam.k; cam.y = cy - (cy - cam.y) * k / cam.k;
-  cam.k = k; cam.mexeu = true; cam.alvo = null;
+  cam.k = k; cam.mexeu = k !== cam.kBase || !modo.predio; cam.alvo = null;
   prender();
   botoesDeZoom();
 };
-const medir = () => {
+const medir = refazer => {
   const r = palco.getBoundingClientRect(), dpr = Math.min(4, window.devicePixelRatio || 1);
   if (!r.width || !r.height) return;
-  const W = Math.round(r.width * dpr), H = Math.round(r.height * dpr), noBase = cam.k === cam.kBase;
-  if (W === tela.width && H === tela.height && dpr === cam.dpr) return;
-  tela.width = W; tela.height = H;
-  for (const b of bonecos) b.fala.medidas.clear();
+  const W = Math.round(r.width * dpr), H = Math.round(r.height * dpr), noBase = refazer === true || cam.k === cam.kBase;
+  if (refazer !== true && W === tela.width && H === tela.height && dpr === cam.dpr) return;
+  if (W !== tela.width || H !== tela.height) { tela.width = W; tela.height = H; }
+  for (const b of todos) b.fala.medidas.clear();
   cam.dpr = dpr; cam.l = r.width; cam.a = r.height;
-  /* cabe a sala quase toda; se ficar pequena demais, começa mais perto */
-  const cabe = Math.max(1, Math.min(Math.floor(W / (LARGURA * 0.86)), Math.floor(H / (ALTURA * 0.9))));
-  cam.kBase = cabe / dpr >= 1.3 ? cabe : Math.ceil(1.3 * dpr);
-  cam.kMin = Math.max(1, Math.min(cabe, Math.floor(W / LARGURA)));
-  cam.kMax = Math.max(cam.kBase + 1, Math.round(4 * dpr));
+  if (modo.predio) {
+    const { k, x, y } = encaixarPredio(W, H, dpr);
+    cam.kBase = cam.kMin = k; cam.ancora = [x, y];
+    cam.kMax = Math.max(Math.floor(k) + 1, Math.round(4 * dpr));
+  } else {
+    /* cabe a sala quase toda; se ficar pequena demais, começa mais perto */
+    const cabe = Math.max(1, Math.min(Math.floor(W / (LARGURA * 0.86)), Math.floor(H / (ALTURA * 0.86))));
+    cam.ancora = null;
+    cam.kBase = cabe / dpr >= 1.3 ? cabe : Math.ceil(1.3 * dpr);
+    cam.kMin = Math.max(1, Math.min(cabe, Math.floor(W / LARGURA)));
+    cam.kMax = Math.max(cam.kBase + 1, Math.round(4 * dpr));
+  }
   if (noBase || cam.k > cam.kMax || cam.k < cam.kMin) centralizar(); else { prender(); botoesDeZoom(); }
 };
-
 const atrasDe = (a, b) => a[2] <= b[0] + 0.02 || a[3] <= b[1] + 0.02;
 const ordenar = itens => {
   /* quem está atrás é desenhado antes */
@@ -1971,26 +2651,85 @@ const ordenar = itens => {
   itens.forEach(visitar);
   return saida;
 };
-const itensMoveis = [];
 
-const desenhar = agora => {
-  cc.drawImage(fundo, 0, 0);
-  const itens = itensMoveis.slice();
-  for (const b of bonecos) itens.push({ c: [b.x - 0.26, b.y - 0.26, b.x + 0.26, b.y + 0.26], prior: 1, b });
+/* móveis e pessoas de um andar, de trás para a frente */
+const desenharAndar = (ctx, s, agora) => {
+  const itens = s.itens.slice();
+  for (const b of s.bonecos) itens.push({ c: [b.x - 0.26, b.y - 0.26, b.x + 0.26, b.y + 0.26], prior: 1, b });
   for (const i of ordenar(itens)) {
-    if (i.b) { pintarBoneco(cc, i.b, agora); continue; }
+    if (i.b) { pintarBoneco(ctx, i.b, agora); continue; }
     const m = i.m;
-    cc.drawImage(m.img, m.ix, m.iy);
+    ctx.drawImage(m.img, m.ix, m.iy);
     if (m.vivo) {
-      const d = m.dono && boneco.get(m.dono);
+      const d = m.dono && boneco(s, m.dono);
       const uso = d && d.noPosto && (d.tipo === "trabalhando" ? "faz" : d.tipo === "conferindo" ? "confere" : "");
-      m.vivo(new Pincel(cc, m.dox, m.doy), parado ? 2350 : d ? d.fase + 5000 : agora, uso || "");
+      m.vivo(new Pincel(ctx, m.dox, m.doy, m.troca), parado ? 2350 : d ? d.fase + 5000 : agora, uso || "");
     }
   }
+};
+const desenhar = agora => {
+  const w = modo.predio ? PLX : LARGURA, h = modo.predio ? PLA : ALTURA, inteiro = Number.isInteger(cam.k);
+  if (cena.width !== w || cena.height !== h) { cena.width = w; cena.height = h; }
+  if (modo.predio) {
+    const noLugar = (s, corrimao) => { cc.save(); cc.translate(s.dx, s.dy); desenharAndar(cc, s, agora); cc.drawImage(corrimao, 0, 0); if (NATAL) cordaoDeLuzes(cc, parado ? 0 : agora, s === ART ? ["#ffe9a8", "#fff7dc"] : ["#ff6a58", "#ffd75e", "#7fe0a0", "#8fc4ff"]); cc.restore(); };
+    cc.clearRect(0, 0, w, h);
+    cc.drawImage(terreo, 0, 0); pintarElevador(cc, agora); noLugar(GB, corrimaoGB);
+    cc.drawImage(cobertura, 0, 0); noLugar(ART, corrimaoArt);
+    pintarCarro(cc, agora);
+  } else {
+    const s = modo.andares[0];
+    cc.clearRect(0, 0, w, h);
+    cc.drawImage(s.fundo, 0, 0); desenharAndar(cc, s, agora);
+  }
   vista.setTransform(1, 0, 0, 1, 0, 0);
-  vista.imageSmoothingEnabled = false;
   vista.clearRect(0, 0, tela.width, tela.height);
-  vista.drawImage(cena, 0, 0, LARGURA, ALTURA, cam.x, cam.y, LARGURA * cam.k, ALTURA * cam.k);
+  if (inteiro) { vista.imageSmoothingEnabled = false; vista.drawImage(cena, 0, 0, w, h, cam.x, cam.y, w * cam.k, h * cam.k); }
+  else {
+    /* tamanho quebrado: amplia em pixels cheios e só então reduz, para não borrar nem falhar */
+    const f = Math.ceil(cam.k);
+    if (nitida.width !== w * f || nitida.height !== h * f) { nitida.width = w * f; nitida.height = h * f; }
+    cn.imageSmoothingEnabled = false; cn.clearRect(0, 0, w * f, h * f); cn.drawImage(cena, 0, 0, w * f, h * f);
+    vista.imageSmoothingEnabled = true; vista.imageSmoothingQuality = "medium";
+    vista.drawImage(nitida, 0, 0, w * f, h * f, cam.x, cam.y, w * cam.k, h * cam.k);
+  }
+  if (modo.andares.includes(ART)) escreverPlacas();
+};
+
+/* Placas dos consultórios: o texto vem do banco e é escrito na resolução da tela,
+   deitado na parede, em uma ou duas linhas, no maior tamanho que couber. */
+const medidasDasPlacas = new Map();
+const caberNaPlaca = (texto, l, a) => {
+  const chave = [texto, Math.round(l), Math.round(a)].join("|");
+  let m = medidasDasPlacas.get(chave);
+  if (m) return m;
+  const fonte = t => t + "px " + getComputedStyle(palco).getPropertyValue("--placa"), jeitos = [[texto]], palavras = texto.split(" ");
+  for (let i = 1; i < palavras.length; i++) jeitos.push([palavras.slice(0, i).join(" "), palavras.slice(i).join(" ")]);
+  m = { tam: 0 };
+  for (const linhas of jeitos) for (let t = Math.floor(a); t > m.tam; t--) {
+    vista.font = fonte(t);
+    if (t * (linhas.length === 1 ? 0.8 : 1.52) <= a && linhas.every(x => vista.measureText(x).width <= l)) { m = { tam: t, linhas, fonte: fonte(t) }; break; }
+  }
+  if (medidasDasPlacas.size > 40) medidasDasPlacas.clear();
+  medidasDasPlacas.set(chave, m);
+  return m;
+};
+const escreverPlacas = () => {
+  const p = new Pincel(cc), k = cam.k;
+  const medidas = ART.placas.map((texto, i) => { const { x0, x1, z0, z1 } = PLACAS[i]; return caberNaPlaca(texto, (x1 - x0) * 16 * k * 0.93, (z1 - z0) * k * 0.94); });
+  const cabem = medidas.every(m => m.tam / cam.dpr >= 11);
+  medidas.forEach((m, i) => {
+    const { x0, x1, z0, z1 } = PLACAS[i], q = p.em((x0 + x1) / 2, 0, (z0 + z1) / 2);
+    vista.setTransform(1, 0.5, 0, 1, cam.x + (q[0] + ART.dx) * k, cam.y + (q[1] + ART.dy) * k);
+    vista.fillStyle = GRAFITE_ART;
+    if (modo.predio ? !cabem : m.tam / cam.dpr < 7) {     /* pequeno demais para ler: só a marca do texto */
+      const l = (x1 - x0) * 16 * k, a = (z1 - z0) * k;
+      vista.globalAlpha = 0.5; vista.fillRect(-l * 0.36, -a * 0.2, l * 0.72, a * 0.13); vista.fillRect(-l * 0.24, a * 0.12, l * 0.48, a * 0.13); vista.globalAlpha = 1;
+    } else {
+      vista.font = m.fonte; vista.textAlign = "center"; vista.textBaseline = "alphabetic";
+      m.linhas.forEach((linha, n) => vista.fillText(linha, 0, m.tam * (0.27 + (n - (m.linhas.length - 1) / 2) * 0.76)));
+    }
+  });
+  vista.setTransform(1, 0, 0, 1, 0, 0);
 };
 
 /* ==========================================================================
@@ -2002,7 +2741,7 @@ const el = (tag, classe, texto) => {
   if (texto !== undefined) e.textContent = texto;
   return e;
 };
-for (const b of bonecos) {
+for (const b of todos) {
   const f = b.fala = { raiz: el("div", "fala nome fora"), marca: el("span", "marca"), quem: el("span", "quem", b.a.nome), dito: el("span", "dito"), linhas: el("div", "linhas"), fio: el("span", "fio"), haste: el("div", "haste fora"), chave: "", medidas: new Map(), w: 0, h: 0, x: null, y: null, op: null };
   f.quem.style.color = b.a.cor;
   f.linhas.append(f.marca, f.quem, f.dito);
@@ -2017,7 +2756,7 @@ const CURTOS = {
 };
 const encosta = (a, b, m) => a[0] < b[2] + m && a[2] > b[0] - m && a[1] < b[3] + m && a[3] > b[1] - m;
 const area = (a, b) => Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])) * Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]));
-const OBSTACULOS = [$("mais"), $("menos"), $("centro"), $("ficha"), document.querySelector(".topo h1"), document.querySelector(".sub"), $("resumo"), $("ligacao"), $("aviso")];
+const OBSTACULOS = [$("mais"), $("menos"), $("centro"), $("ficha"), $("titulo"), $("sub"), $("resumo"), $("ligacao"), $("aviso")];
 const FOLGAS = [5, 12, 20, 30, 42, 56, 72, 90, 110, 132, 156, 182, 210], LADOS = [0.5, 0.24, 0.76, 0.1, 0.9];
 
 const vestirFala = (b, curta) => {
@@ -2026,10 +2765,11 @@ const vestirFala = (b, curta) => {
   const chave = [falando, curta, sinal, b.texto, b.tipo === "semsinal", b === escolhido].join("|");
   if (chave === f.chave) return;
   f.chave = chave;
-  f.raiz.className = "fala" + (falando ? "" : " nome") + (curta ? " curta" : "") + (b.tipo === "semsinal" ? " parada" : "") + (b === escolhido ? " escolhida" : "");
+  f.raiz.className = "fala" + (falando ? "" : " nome") + (curta ? " curta" : "") + (b.tipo === "semsinal" ? " parada" : "") + (b === escolhido ? " escolhida" : "") + (modo.predio ? " do-" + b.s.id : "");
+  f.haste.dataset.andar = modo.predio ? b.s.id : "";
   f.marca.hidden = !sinal; f.marca.textContent = sinal;
-  f.quem.textContent = falando || b === escolhido ? b.a.nome : CURTOS[b.a.id] || b.a.nome;
-  f.dito.textContent = falando ? ": " + limpar(b.texto, 90) : "";
+  f.quem.textContent = (falando && !(curta && modo.predio)) || b === escolhido ? b.a.nome : CURTOS[b.a.id] || b.a.nome;
+  f.dito.textContent = falando ? ": " + limpar(b.texto, modo.predio ? 46 : 90) : "";
   f.dito.hidden = !falando;
 };
 /* mede uma vez cada versão do balão, para não refazer conta a cada quadro */
@@ -2044,8 +2784,13 @@ const medirFala = (b, curta) => {
   return m;
 };
 
+const esconderFala = b => {
+  const f = b.fala;
+  f.raiz.classList.add("fora"); f.haste.classList.add("fora"); f.x = null; f.op = null; f.chave = "";
+};
 const arrumarFalas = () => {
   const s = cam.k / cam.dpr, ox = cam.x / cam.dpr, oy = cam.y / cam.dpr, estreito = cam.l < 620;
+  const bonecos = modo.andares.length === 1 ? modo.andares[0].bonecos : todos;
   const postas = [], fios = [];
   const rp = palco.getBoundingClientRect();
   for (const o of OBSTACULOS) {
@@ -2053,15 +2798,15 @@ const arrumarFalas = () => {
     const r = o.getBoundingClientRect();
     postas.push([r.left - rp.left, r.top - rp.top, r.right - rp.left, r.bottom - rp.top]);
   }
-  /* o letreiro fica livre: vira uma escadinha de retângulos ao longo da parede */
+  /* os letreiros ficam livres: cada um vira uma escadinha de retângulos ao longo da parede */
   const letreiro = [], p = new Pincel(cc);
-  for (let i = 0; i < 12; i++) {
-    const passo = (LETREIRO.x1 - LETREIRO.x0) / 12, a = p.em(LETREIRO.x0 + i * passo, 0, LETREIRO.z1), c = p.em(LETREIRO.x0 + (i + 1) * passo, 0, LETREIRO.z0);
-    letreiro.push([ox + a[0] * s, oy + a[1] * s, ox + c[0] * s, oy + c[1] * s]);
+  for (const [andar, l] of modo.letreiros) for (let i = 0; i < 12; i++) {
+    const passo = (l.x1 - l.x0) / 12, a = p.em(l.x0 + i * passo, l.y, l.z1), c = p.em(l.x0 + (i + 1) * passo, l.y, l.z0);
+    letreiro.push([ox + (a[0] + andar.dx) * s, oy + (a[1] + andar.dy) * s, ox + (c[0] + andar.dx) * s, oy + (c[1] + andar.dy) * s]);
   }
   const cabecas = [];
   for (const b of bonecos) {
-    b.ax = ox + b.tx * s; b.ay = oy + (b.ty - (b.a.cabelo === "coque" ? 44 : b.a.cabelo === "cacheado" ? 43 : 39)) * s;
+    b.ax = ox + (b.tx + b.s.dx) * s; b.ay = oy + (b.ty + b.s.dy - (b.a.cabelo === "coque" ? 44 : b.a.cabelo === "cacheado" ? 43 : 39)) * s;
     cabecas.push([b.ax - 9 * s, b.ay, b.ax + 9 * s, b.ay + 20 * s]);
   }
   const peso = b => (b === escolhido ? 0 : 10) + (b.tipo === "esperando" ? 0 : b.tipo === "problema" ? 1 : b.falaAte ? 2 : b.tipo === "livre" ? 6 : 3);
@@ -2071,16 +2816,16 @@ const arrumarFalas = () => {
   const daVez = falantes.length ? falantes[parado ? 0 : Math.floor(performance.now() / 6000) % falantes.length] : null;
   for (const [, , i, b] of fila) {
     const f = b.fala, falando = b.tipo !== "livre" || b.falaAte > 0;
-    const visivel = b.ax > 2 && b.ax < cam.l - 2 && b.ay > -20 * s && b.ay < cam.a + 4 && (falando || b === escolhido || !estreito);
+    const visivel = b.ax > 2 && b.ax < cam.l - 2 && b.ay > -20 * s && b.ay < cam.a + 4 && (falando || b === escolhido || (!estreito && !modo.predio));
     const urgente = b.tipo === "esperando" || b.tipo === "problema";
     let melhor = null;
-    for (const curta of visivel ? falando ? (estreito && noPosto(b.tipo) && b.tipo !== "problema" && b !== daVez && b !== escolhido && !b.falaAte ? [true] : [false, true]) : [false] : []) {
+    for (const curta of visivel ? falando ? ((estreito || modo.predio) && noPosto(b.tipo) && b.tipo !== "problema" && b !== daVez && b !== escolhido && !b.falaAte ? [true] : modo.predio && (estreito || s < 1) && b !== escolhido ? [true] : modo.predio && (estreito || s < 1) && b !== escolhido ? [true] : [false, true]) : [false] : []) {
       const [w, h] = medirFala(b, curta), folgas = falando ? FOLGAS : [3, 9, 16];
       for (let g = -1; g < folgas.length; g++) for (let l = 0; l < LADOS.length; l++) {
         const abaixo = g < 0;                 /* só para plaquinha: logo abaixo dos pés */
         let x = b.ax - w * LADOS[l];
         x = Math.max(5, Math.min(cam.l - w - 5, x));
-        const y = abaixo ? oy + b.ty * s + 6 : b.ay - folgas[g] - h;
+        const y = abaixo ? oy + (b.ty + b.s.dy) * s + 6 : b.ay - folgas[g] - h;
         if (y < 5 || y + h > cam.a - 5 || b.ax < x + 4 || b.ax > x + w - 4) continue;
         const r = [x, y, x + w, y + h], fio = falando && !abaixo ? [b.ax - 3, y + h, b.ax + 3, b.ay] : null;
         if (postas.some(o => encosta(r, o, 5))) continue;
@@ -2088,16 +2833,18 @@ const arrumarFalas = () => {
         if (sobreNome && !falando) continue;
         /* embaixo dos pés só se não cair em cima de um colega, senão o nome parece ser dele */
         if (abaixo && !falando && b !== escolhido && bonecos.some((o, c) => c !== i && encosta(r, [o.ax - 8 * s, o.ay, o.ax + 8 * s, o.ay + 40 * s], 0))) continue;
-        let custo = (curta && falando ? (urgente ? 110 : 55) : 0) + (abaixo ? (falando ? 26 : 32) : folgas[g] * (falando && estreito ? 0.5 : 0.9)) + Math.abs(LADOS[l] - 0.5) * 22;
+        let custo = (curta && falando ? (urgente ? 110 : 55) : 0) + (abaixo ? (falando ? 26 : 32) : folgas[g] * (modo.predio ? 1.3 : falando && estreito ? 0.5 : 0.9)) + Math.abs(LADOS[l] - 0.5) * 22;
 /* a haste passa por trás dos outros balões, mas é melhor evitar */
         custo += sobreNome * 60 + (fio && letreiro.some(o => encosta(fio, o, 0)) ? 200 : 0);
+        /* no prédio, o balão não deve parecer do andar de cima ou de baixo */
+        if (modo.predio) { const outro = andarDaCena((x + w / 2 - ox) / s, (y + h / 2 - oy) / s); if (outro && outro !== b.s) custo += 130; }
         if (fio) custo += postas.filter(o => encosta(fio, o, 0)).length * 26;
         custo += fios.filter(o => encosta(r, o, 2)).length * 26;
         let tapa = false;
         for (let c = 0; c < cabecas.length; c++) if (c !== i) {
           const o = bonecos[c], coberta = area(r, cabecas[c]) / (360 * s * s);
           if (coberta > (o === escolhido || (!falando && o.tipo !== "livre") ? 0.1 : falando ? 9 : 0.25)) tapa = true;
-          custo += coberta * (o.tipo === "livre" ? 40 : 150);
+          custo += coberta * (o.tipo === "livre" ? 40 : 150) * (modo.predio ? 0.35 : 1);
           /* não fecha o caminho do balão de quem está logo abaixo */
           if (o.tipo !== "livre" && r[0] < o.ax + 6 && r[2] > o.ax - 6 && r[3] <= o.ay + 16 * s && r[3] > o.ay - 90) custo += 18;
         }
@@ -2106,7 +2853,7 @@ const arrumarFalas = () => {
         if (!melhor || custo < melhor.custo) melhor = { x, y, w, h, curta, r, custo, fio, abaixo, op: g * 10 + l + (curta ? 0.5 : 0) };
       }
     }
-    if (!melhor) { f.raiz.classList.add("fora"); f.haste.classList.add("fora"); f.x = null; f.op = null; f.chave = ""; continue; }
+    if (!melhor) { esconderFala(b); continue; }
     f.op = melhor.op; f.w = melhor.w; f.h = melhor.h;
     vestirFala(b, melhor.curta);
     postas.push(melhor.r);
@@ -2140,7 +2887,7 @@ const quadro = agora => {
   if (dt >= 32) {
     ultimo = agora;
     if (parado) { if (sujo) { sujo = false; desenhar(agora); arrumarFalas(); } }
-    else { mover(Math.min(dt, 120), agora); deslizar(dt); desenhar(agora); arrumarFalas(); }
+    else { moverTudo(Math.min(dt, 120), agora); deslizar(dt); desenhar(agora); arrumarFalas(); }
   }
   seguir();
 };
@@ -2151,22 +2898,39 @@ document.addEventListener("visibilitychange", () => {
 });
 menosMovimento.addEventListener("change", () => {
   parado = menosMovimento.matches;
-  if (parado) for (const b of bonecos) if (b.rota.length) {
-    acomodar(b, b.fim);
-  }
+  if (parado) for (const b of todos) if (b.rota.length) acomodar(b, b.fim);
   sujo = true;
 });
 
 /* ---------- toque, arraste e aproximação ---------- */
 const ponto = e => { const r = tela.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
-const quemEsta = (x, y) => {
-  for (const b of bonecos) {
+/* de quem é o balão que está neste ponto */
+const balaoEm = (x, y) => {
+  for (const s of modo.andares) for (const b of s.bonecos) {
     const f = b.fala;
     if (f.x !== null && !f.raiz.classList.contains("fora") && x >= f.x - 2 && x <= f.x + f.w + 2 && y >= f.y - 2 && y <= f.y + f.h + 2) return b;
   }
+  return null;
+};
+/* qual andar do prédio está neste ponto; na rua e no céu, nenhum */
+const andarEm = (x, y) => {
+  const b = balaoEm(x, y);
+  if (b) return b.s;
+  return andarDaCena((x * cam.dpr - cam.x) / cam.k, (y * cam.dpr - cam.y) / cam.k);
+};
+const andarDaCena = (x, y) => {
+  const cx = x - PX, cy = y - PY;
+  if (cx < -242 || cx > 326) return null;
+  /* beirada da frente do segundo andar, no ponto em que se tocou */
+  const beira = cx <= 112 ? 208 + cx / 2 : 320 - cx / 2, telhado = -150 + Math.abs(cx) / 2;
+  return cy < telhado ? null : cy <= beira + LAJE ? ART : cy <= beira + VAO - CHAO ? GB : null;
+};
+const quemEsta = (x, y) => {
+  const falando = balaoEm(x, y);
+  if (falando) return falando;
   const s = cam.k / cam.dpr, mx = Math.max(9 * s, 22), my = Math.max(18 * s, 22);
   let achado = null, perto = Infinity;
-  for (const b of bonecos) {
+  for (const b of modo.andares[0].bonecos) {
     const dx = x - b.ax, dy = y - (b.ay + 19 * s);
     if (Math.abs(dx) > mx || Math.abs(dy) > my) continue;
     const d = Math.hypot(dx * 1.6, dy) - (b.x + b.y) * 0.4;
@@ -2183,7 +2947,7 @@ tela.addEventListener("pointerdown", e => {
 });
 tela.addEventListener("pointermove", e => {
   const [x, y] = ponto(e);
-  if (!aperto) { if (e.pointerType === "mouse") tela.classList.toggle("aponta", !!quemEsta(x, y)); return; }
+  if (!aperto) { if (e.pointerType === "mouse") tela.classList.toggle("aponta", !!(modo.predio ? andarEm(x, y) : quemEsta(x, y))); return; }
   if (!e.isPrimary) return;
   if (!aperto.arrastou && Math.hypot(x - aperto.x, y - aperto.y) < 7) return;
   aperto.arrastou = true; cam.mexeu = true; cam.alvo = null;
@@ -2196,6 +2960,11 @@ tela.addEventListener("pointerup", e => {
   const a = aperto; aperto = null;
   tela.classList.remove("arrasta");
   if (a.arrastou) return;
+  if (modo.predio) {
+    const s = andarEm(a.x, a.y);
+    if (s) trocarAba(s.id); else fecharFicha(false);
+    return;
+  }
   const b = quemEsta(a.x, a.y);
   if (b) abrirFicha(b, null); else fecharFicha(false);
 });
@@ -2216,19 +2985,26 @@ $("centro").addEventListener("click", centralizar);
 const pintarRetrato = (tela, a) => {
   const c = tela.getContext("2d");
   c.clearRect(0, 0, 24, 22);
-  c.drawImage(quadroBoneco(a, false, "pe", "solto", 0, false), 4 + FOLGA, a.cabelo === "coque" ? 3 : 7, 24, 22, 0, 0, 24, 22);
+  c.drawImage(quadroBoneco(a, false, "pe", "solto", 0, false), 4 + FOLGA, NATAL || a.cabelo === "coque" ? 3 : 7, 24, 22, 0, 0, 24, 22);
 };
 const retrato = a => { const c = el("canvas", "retrato"); c.width = 24; c.height = 22; c.setAttribute("aria-hidden", "true"); pintarRetrato(c, a); return c; };
 
-const linhas = new Map();
-for (const a of EQUIPE) {
-  const li = el("li"), bt = el("button", "linha-agente"), est = el("span", "estado");
-  bt.type = "button";
-  bt.append(retrato(a), el("span", "nome-agente", a.nome), est);
-  bt.addEventListener("click", () => abrirFicha(boneco.get(a.id), bt));
-  li.append(bt);
-  $("equipe").append(li);
-  linhas.set(a.id, { bt, est });
+/* etiqueta com o nome do andar, para as listas que juntam os dois */
+const etiqueta = s => { const e = el("span", "andar", s.nome); e.dataset.andar = s.id; return e; };
+
+const linhas = new Map(), grupos = new Map();
+for (const s of ANDARES) {
+  const grupo = el("div", "grupo"), lista = el("ul", "lista-equipe"), nome = el("h3", "nome-grupo");
+  nome.append(etiqueta(s)); grupo.append(nome, lista);
+  $("equipe").append(grupo); grupos.set(s, { grupo, nome });
+  for (const b of s.bonecos) {
+    const li = el("li"), bt = el("button", "linha-agente"), est = el("span", "estado");
+    bt.type = "button";
+    bt.append(retrato(b.a), el("span", "nome-agente", b.a.nome), est);
+    bt.addEventListener("click", () => abrirFicha(b, bt));
+    li.append(bt); lista.append(li);
+    linhas.set(b, { bt, est });
+  }
 }
 
 const FRASES = [
@@ -2240,14 +3016,14 @@ const colocar = (e, t) => { if (e.textContent !== t) e.textContent = t; };
 
 const mostrarResumo = () => {
   const conta = {};
-  for (const a of EQUIPE) { const t = situacao(a.id).tipo; conta[t] = (conta[t] || 0) + 1; }
+  for (const s of modo.andares) for (const a of EQUIPE) { const t = situacao(s, a.id).tipo; conta[t] = (conta[t] || 0) + 1; }
   colocar($("resumo"), conta.desconhecido
     ? (ligacao === "fora" ? "Não dá para saber o estado da equipe agora" : "Buscando o estado da equipe")
     : ["trabalhando", "conferindo", "esperando", "problema", "semsinal", "livre"].filter(t => conta[t]).map(t => FRASES.find(f => f[0] === t)[1](conta[t])).join(", "));
   $("ligacao").dataset.tipo = ligacao;
   colocar($("ligacao"), ligacao === "vivo" ? "Ao vivo" : ligacao === "fora" ? "Sem ligação com os dados" : "Conectando");
   let aviso = "";
-  if (ligacao === "fora") aviso = ultimaLeitura ? "Mostrando o que chegou até " + relogio(ultimaLeitura) + ". Para tentar de novo, abra a página outra vez." : "A sala abriu, mas os dados não chegaram. Para tentar de novo, abra a página outra vez.";
+  if (ligacao === "fora") aviso = ultimaLeitura ? "Mostrando o que chegou até " + relogio(ultimaLeitura) + ". Para tentar de novo, abra a página outra vez." : (modo.predio ? "O prédio" : "A sala") + " abriu, mas os dados não chegaram. Para tentar de novo, abra a página outra vez.";
   else if (atrasado) aviso = eventos.length ? "Os dados ainda não foram confirmados e podem estar desatualizados." : "Os dados estão demorando a chegar. O que aparece aqui pode estar desatualizado.";
   colocar($("aviso"), aviso);
   $("aviso").hidden = !aviso;
@@ -2255,12 +3031,13 @@ const mostrarResumo = () => {
 
 const mostrarAgora = () => {
   const lista = $("agora"), ativos = [];
-  for (const a of EQUIPE) { const s = situacao(a.id); if (s.ev) ativos.push([a, s]); }
+  for (const s of modo.andares) for (const b of s.bonecos) { const e = situacao(s, b.a.id); if (e.ev) ativos.push([b, e]); }
   ativos.sort((x, y) => ORDEM[x[1].tipo] - ORDEM[y[1].tipo] || y[1].ev.chave - x[1].ev.chave);
   const foco = document.activeElement && document.activeElement.dataset.agora;
-  lista.replaceChildren(...ativos.map(([a, s]) => {
+  lista.replaceChildren(...ativos.map(([b, s]) => {
+    const a = b.a;
     const li = el("li"), bt = el("button", "linha-agente" + (s.tipo === "esperando" ? " pede" : s.tipo === "problema" ? " falha" : ""));
-    bt.type = "button"; bt.dataset.agora = a.id;
+    bt.type = "button"; bt.dataset.agora = a.chave;
     const corpo = el("span"), cab = el("span", "cabeca");
     corpo.style.display = "block"; corpo.style.minWidth = "0";
     const estado = s.tipo === "semsinal" ? "Sem sinal há " + duracao(s.min) : ROTULO[s.tipo];
@@ -2268,25 +3045,30 @@ const mostrarAgora = () => {
     const assunto = el("span", "assunto-atual"), passo = el("span", "passo", s.ev.texto);
     assunto.append(el("span", "tarefa", s.ev.tarefa));
     if (s.ev.hora !== null && s.tipo !== "semsinal") assunto.append(el("span", "tempo", haQuanto(s.ev.hora)));
+    if (modo.predio) corpo.append(etiqueta(b.s));
     corpo.append(cab, assunto, passo);
     bt.append(retrato(a), corpo);
-    bt.addEventListener("click", () => abrirFicha(boneco.get(a.id), bt));
+    bt.addEventListener("click", () => abrirFicha(b, bt));
     li.append(bt);
     return li;
   }));
   if (foco) { const n = [...lista.querySelectorAll("button")].find(b => b.dataset.agora === foco); if (n) n.focus({ preventScroll: true }); }
   const vazio = $("agora-vazio");
   vazio.hidden = ativos.length > 0;
-  colocar(vazio, confirmado && ligacao === "fora" ? "Na última leitura, ninguém estava trabalhando." : confirmado || eventos.length ? "Ninguém trabalhando agora. Quando o Diretor passar uma tarefa, ela aparece aqui."
+  colocar(vazio, confirmado && ligacao === "fora" ? "Na última leitura, ninguém estava trabalhando." : confirmado || eventos.length ? "Ninguém trabalhando " + (modo.predio ? "agora" : "neste andar agora") + ". Quando o Diretor passar uma tarefa, ela aparece aqui."
     : ligacao === "fora" ? "Sem ligação com os dados. Não dá para saber quem está trabalhando." : "Buscando os dados.");
 };
 
 const mostrarEquipe = () => {
-  for (const a of EQUIPE) {
-    const { bt, est } = linhas.get(a.id), t = situacao(a.id).tipo;
+  for (const s of ANDARES) {
+    const g = grupos.get(s);
+    g.grupo.hidden = !modo.andares.includes(s); g.nome.hidden = !modo.predio;
+  }
+  for (const [b, { bt, est }] of linhas) {
+    const t = situacao(b.s, b.a.id).tipo;
     colocar(est, ROTULO[t]);
     est.className = "estado" + (t === "esperando" || t === "problema" ? " chama" : t === "trabalhando" || t === "conferindo" ? " ativo" : "");
-    bt.setAttribute("aria-pressed", String(!!escolhido && escolhido.a === a));
+    bt.setAttribute("aria-pressed", String(escolhido === b));
   }
 };
 
@@ -2295,15 +3077,17 @@ let assinaturaConversa = "";
 const noFim = () => conversa.scrollHeight - conversa.scrollTop - conversa.clientHeight < 28;
 const irAoFim = () => { conversa.scrollTop = conversa.scrollHeight; novas.hidden = true; };
 const mostrarConversa = () => {
-  const assinatura = eventos.map(e => e.id + e.estado + e.texto + e.hora).join("|") + confirmado + ligacao;
+  const lista = modo.predio ? eventos : modo.andares[0].eventos;
+  const assinatura = modo.id + lista.map(e => e.id + e.estado + e.texto + e.hora).join("|") + confirmado + ligacao;
   if (assinatura === assinaturaConversa) return;
   const primeira = !assinaturaConversa, estava = noFim(), topo = conversa.scrollTop, quantos = conversa.childElementCount;
   assinaturaConversa = assinatura;
   const nos = [];
   let assunto = null;
-  for (const e of eventos) {
-    if (e.tarefa !== assunto) { assunto = e.tarefa; nos.push(el("p", "assunto", e.tarefa)); }
-    const a = POR_ID.get(e.quem), fala = el("p");
+  for (const e of lista) {
+    const s = andares[e.andar], a = boneco(s, e.quem).a, fala = el("p");
+    if (e.andar + e.tarefa !== assunto) { assunto = e.andar + e.tarefa; nos.push(el("p", "assunto", e.tarefa)); }
+    if (modo.predio) fala.append(etiqueta(s), " ");
     if (e.hora !== null) fala.append(el("span", "hora", relogio(e.hora)));
     const nome = el("span", "quem", a.nome + ": ");
     nome.style.color = a.cor;
@@ -2313,7 +3097,7 @@ const mostrarConversa = () => {
     fala.append(document.createTextNode(e.texto));
     nos.push(fala);
   }
-  if (!nos.length) nos.push(el("p", "vazio", confirmado ? "Nenhuma mensagem ainda." : ligacao === "fora" ? "Sem ligação com os dados." : "Buscando os dados."));
+  if (!nos.length) nos.push(el("p", "vazio", confirmado ? (modo.predio ? "Nenhuma mensagem ainda." : "Nenhuma mensagem neste andar ainda.") : ligacao === "fora" ? "Sem ligação com os dados." : "Buscando os dados."));
   conversa.replaceChildren(...nos);
   if (primeira || estava) irAoFim();
   else { conversa.scrollTop = topo; if (nos.length > quantos) novas.hidden = false; }
@@ -2326,10 +3110,13 @@ const ficha = $("ficha");
 let voltarPara = null;
 const mostrarFicha = () => {
   if (!escolhido) return;
-  const a = escolhido.a, s = situacao(a.id), p = porPessoa.get(a.id);
+  const a = escolhido.a, s = situacao(escolhido.s, a.id), p = escolhido.s.pessoas.get(a.id);
+  $("ficha-andar").replaceChildren(etiqueta(escolhido.s)); $("ficha-andar").hidden = !modo.predio;
   colocar($("ficha-nome"), a.nome); colocar($("ficha-funcao"), a.funcao);
   colocar($("ficha-estado"), s.tipo === "semsinal" ? "Sem sinal há " + duracao(s.min) : ROTULO[s.tipo]);
   $("ficha-estado").className = "estado" + (s.tipo === "esperando" || s.tipo === "problema" ? " chama" : "");
+  $("ficha-titulo-presente").hidden = $("ficha-presente").hidden = !NATAL;
+  if (NATAL) colocar($("ficha-presente"), PRESENTES[a.id]);
   const t = s.ev || p.pronta;
   $("ficha-titulo-tarefa").hidden = $("ficha-tarefa").hidden = false;
   colocar($("ficha-titulo-tarefa"), s.ev ? "Tarefa atual" : p.pronta ? "Última tarefa terminada" : "Tarefa atual");
@@ -2348,32 +3135,78 @@ const abrirFicha = (b, origem) => {
   pintarRetrato($("ficha-retrato"), b.a);
   mostrarFicha(); mostrarEquipe();
   ficha.hidden = false;
-  if (tela.classList.contains("solto") && (b.ax < 20 || b.ax > cam.l - 20 || b.ay < 10 || b.ay > cam.a - 40)) olhar([b.tx, b.ty - 24], !parado);
+  if (tela.classList.contains("solto") && (b.ax < 20 || b.ax > cam.l - 20 || b.ay < 10 || b.ay > cam.a - 40)) olhar([b.tx + b.s.dx, b.ty + b.s.dy - 24], !parado);
   if (origem) { ficha.focus({ preventScroll: true }); palco.scrollIntoView({ block: "nearest", behavior: parado ? "auto" : "smooth" }); }
 };
 const fecharFicha = devolver => {
   if (!escolhido) return;
-  const id = escolhido.a.id;
+  const quem = escolhido;
   escolhido = null; sujo = true; ficha.hidden = true;
   mostrarEquipe();
-  if (devolver && voltarPara) (voltarPara.isConnected ? voltarPara : linhas.get(id).bt).focus();
+  if (devolver && voltarPara) (voltarPara.isConnected ? voltarPara : linhas.get(quem).bt).focus();
   voltarPara = null;
 };
 $("ficha-fechar").addEventListener("click", () => fecharFicha(true));
 document.addEventListener("keydown", e => { if (e.key === "Escape" && escolhido) fecharFicha(true); });
 
-const mostrarTudo = () => { mostrarResumo(); mostrarAgora(); mostrarEquipe(); mostrarConversa(); mostrarFicha(); };
+/* ---------- abas: prédio e um para cada andar ---------- */
+const ABAS = ["predio", "gb", "art"], aba = id => $("aba-" + id);
+const mostrarAbas = () => {
+  for (const s of ANDARES) {
+    const n = EQUIPE.filter(a => situacao(s, a.id).tipo === "esperando").length, selo = $("selo-" + s.id);
+    selo.hidden = !n;
+    colocar(selo.firstElementChild, String(n)); colocar(selo.lastElementChild, n ? " esperando você" : "");
+  }
+};
+/* texto da imagem para quem usa leitor de tela */
+const descreverTela = () => {
+  const salas = "dois consultórios, " + ART.placas.join(" e ");
+  tela.setAttribute("aria-label", (modo.predio ? "Prédio em pixel art com dois andares. No primeiro, " + GB.titulo + ". No segundo, " + ART.titulo + ", com " + salas + "."
+    : modo.id === "art" ? "Andar da Art Barra em pixel art, com mesas de trabalho, " + salas + ", e área de lazer." : "Escritório da equipe em pixel art, com mesas de trabalho e área de lazer.") + (NATAL ? " Está decorado para o Natal, com árvore, luzes e um presente para cada pessoa." : "") + " A mesma informação está nas listas desta página.");
+};
+const vestirAba = () => {
+  document.documentElement.dataset.andar = modo.id;
+  for (const id of ABAS) { const ativa = id === modo.id; aba(id).setAttribute("aria-selected", String(ativa)); aba(id).tabIndex = ativa ? 0 : -1; }
+  $("conteudo").setAttribute("aria-labelledby", "aba-" + modo.id);
+  colocar($("titulo"), modo.titulo); colocar($("sub"), modo.sub);
+  for (const s of ANDARES) [s.dx, s.dy] = modo.predio ? noAndar[s.id] : [0, 0];
+  descreverTela();
+};
+const trocarAba = id => {
+  if (modo.id === id) return;
+  modo = MODOS[id];
+  if (escolhido && !modo.andares.includes(escolhido.s)) fecharFicha(false);
+  for (const b of todos) esconderFala(b);
+  tela.classList.remove("aponta");
+  vestirAba();
+  assinaturaConversa = "";
+  mostrarTudo();
+  pintarFundo();
+  cam.alvo = null; medir(true);
+  desenhar(performance.now()); arrumarFalas();
+};
+for (const id of ABAS) aba(id).addEventListener("click", () => trocarAba(id));
+$("abas").addEventListener("keydown", e => {
+  const i = ABAS.indexOf(modo.id), n = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: 2 }[e.key];
+  if (n === undefined || e.ctrlKey || e.metaKey || e.altKey) return;
+  e.preventDefault();
+  const id = ABAS[(n + 3) % 3];
+  trocarAba(id); aba(id).focus();
+});
+
+const mostrarTudo = () => { mostrarAbas(); mostrarResumo(); mostrarAgora(); mostrarEquipe(); mostrarConversa(); mostrarFicha(); };
 
 /* o tempo passa mesmo sem evento novo: "sem sinal" e "há X min" precisam andar */
 const passarTempo = () => {
   pintarFundo();
   atualizarSala(true);
-  mostrarResumo(); mostrarAgora(); mostrarEquipe(); mostrarFicha();
+  mostrarAbas(); mostrarResumo(); mostrarAgora(); mostrarEquipe(); mostrarFicha();
 };
 setInterval(passarTempo, 20000);
 
 /* ==========================================================================
-   11. Ligação com o banco: uma assinatura só, somente leitura.
+   11. Ligação com o banco, somente leitura: uma assinatura para os eventos e
+   outra, de um documento só, para o texto das placas dos consultórios.
    ========================================================================== */
 let relogioDeEspera = 0;
 const esperarConfirmacao = () => {
@@ -2413,6 +3246,13 @@ const receber = snap => {
   mostrarTudo();
 };
 
+/* config/andares: { art: { salas: ["texto 1", "texto 2"] } }. Tudo é opcional. */
+const lerPlacas = snap => {
+  let salas = null;
+  try { const d = snap && typeof snap.data === "function" ? snap.data() : null; salas = d && d.art && Array.isArray(d.art.salas) ? d.art.salas : null; } catch (e) { salas = null; }
+  ART.placas = [0, 1].map(i => limpar(salas && salas[i], 24) || "Sala " + (i + 1));
+  descreverTela(); sujo = true;
+};
 const ligar = async () => {
   esperarConfirmacao();
   try {
@@ -2421,17 +3261,18 @@ const ligar = async () => {
     const db = await window.claude?.use?.("db");
     if (!db) return cair();
     db.collection("eventos").orderBy("inicio", "desc").limit(LIMITE).onSnapshot(receber, cair);
+    try { db.doc("config/andares").onSnapshot(lerPlacas, () => {}); } catch (e) { /* sem o documento, ficam os nomes padrão */ }
   } catch (e) { cair(); }
 };
 
 /* ---------- começo ---------- */
-prepararMoveis();
-for (const m of MOVEIS) itensMoveis.push({ c: m.caixa, prior: m.prior, m });
+for (const s of ANDARES) prepararMoveis(s);
+vestirAba();
 pintarFundo();
 medir();
 new ResizeObserver(() => { medir(); sujo = true; }).observe(palco);
 window.addEventListener("resize", medir);
-if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { for (const b of bonecos) b.fala.medidas.clear(); sujo = true; });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { for (const b of todos) b.fala.medidas.clear(); medidasDasPlacas.clear(); sujo = true; });
 atualizarSala(false);
 mostrarTudo();
 desenhar(performance.now());
