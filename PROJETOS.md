@@ -11,7 +11,7 @@ não divulgado.
 | Equipe de 11 especialistas | Pronta, na branch principal | Dono define a meta para o `estrategista` |
 | Site gbitaguai.netlify.app | No ar, igual ao repositório | Dono decide se quer algum dos ajustes sugeridos |
 | Estudo de concorrentes em Itaguaí | Primeira versão entregue, ainda preliminar | Dono envia prints do Google Maps e do Instagram |
-| Reels de teste do perfil profissional do dono | Primeiro lote de 5 entregue em 29/12/2026 | Dono aprova e define o ritmo diário |
+| Reels de teste do perfil profissional do dono | Primeiro lote de 5 aprovado e agendado; mais 2 vídeos editados em 29/12/2026 | Dono aprova os 2 vídeos novos e escolhe o horário |
 
 ## Pronto
 
