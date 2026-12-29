@@ -11,7 +11,7 @@ não divulgado.
 | Equipe de 12 especialistas | Pronta. O `direct`, novo, ainda não está na branch principal | Dono autoriza levar para a principal |
 | Escritório virtual GESTÃO GB ITAGUAÍ | No ar, privado. Prédio com dois andares, GB Itaguaí e Art Barra. Decorado para o Natal até 06/01, sai sozinho | Dono diz o que quer mudar |
 | Primeiro trabalho da Art Barra | Página corrigida no ar em 28/12/2026, no domínio próprio, com o ok do dono. Teste com dois anúncios aprovado pelo dono e programado para começar em 29/12/2026, às 7:00. Nenhum post feito | Dono faz a compra de teste e informa as vendas. Diretor confere os anúncios todo dia |
-| Organização dos anúncios do consultório da Art Barra | Troca aprovada pelo dono e feita na conta em 29/12/2026. A nova montagem começa em 30/12/2026 e termina em 15/01/2027 | Diretor confere em 30/12 e traz o balanço em 06/01. Peça de ano novo em produção, só entra com o ok do dono |
+| Organização dos anúncios do consultório da Art Barra | Troca aprovada pelo dono e feita na conta em 29/12/2026. A nova montagem começa em 30/12/2026 e termina em 15/01/2027 | Diretor confere em 30/12 e traz o balanço em 06/01. Peça de ano novo pronta e desligada, dono aprova |
 | Peças de fim de ano | Prontas e entregues ao dono, fora do repositório. Nada postado | Dono aprova peça por peça |
 | Calendário do Instagram, primeira quinzena de janeiro | Rascunho entregue ao dono fora do repositório | Dono aprova e responde as pendências |
 | Plano de aulas experimentais | Aprovado em 27/12/2026, em produção | Dono aprova os textos e responde as pendências |
