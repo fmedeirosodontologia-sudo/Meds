@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GESTÃO</title>
-<meta name="claude:search" content="GESTÃO GB ITAGUAÍ, o prédio virtual da equipe de agentes: um prédio com dois andares em pixel art, um escritório da GB Itaguaí e um da Art Barra, onde cada agente é um personagem que vai até a própria mesa quando recebe uma tarefa. Serve para acompanhar ao vivo quem está trabalhando, quem está livre e quem espera uma resposta em cada andar. Quem está livre fica na área de lazer. Também conhecido como escritório virtual, sala dos agentes, painel de agentes e prédio com dois andares. Tem um placar que conta ao vivo as entregas do dia de cada agente. Dá para girar o prédio e as salas em 3D arrastando o mouse.">
+<meta name="claude:search" content="GESTÃO GB ITAGUAÍ, o prédio virtual da equipe de agentes: um prédio com dois andares em pixel art, um escritório da GB Itaguaí e um da Art Barra, onde cada agente é um personagem que vai até a própria mesa quando recebe uma tarefa. Serve para acompanhar ao vivo quem trabalha, quem está livre e quem espera uma resposta. Também conhecido como escritório virtual, sala dos agentes e painel de agentes. Tem pastas que abrem a conversa de cada assunto, um placar ao vivo das entregas do dia, e dá para girar tudo em 3D com o mouse.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+15&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap">
@@ -271,6 +271,25 @@ canvas.retrato{display:block;width:48px;height:44px;image-rendering:pixelated}
   .fala{font-size:14px;max-width:180px;padding:4px 7px 5px}
   .fala .quem{font-size:18px}
 }
+/* ---------- pastas: cada uma abre a conversa do seu assunto ---------- */
+#pastas li + li{border-top:2px solid var(--papel-2)}
+.pasta{
+  display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:0 11px;align-items:center;
+  min-height:72px;padding:10px 12px;color:var(--tinta);text-decoration:none;
+}
+.pasta:hover{background:var(--papel-2)}
+.pasta:focus-visible{outline-offset:-3px;box-shadow:none;outline-color:var(--azul)}
+.pasta .icone{position:relative;width:38px;height:27px;margin-top:7px;background:#2b4ba8;box-shadow:inset 0 -5px 0 rgba(0,0,0,.18),0 0 0 2px var(--tinta)}
+.pasta .icone::before{content:"";position:absolute;left:0;top:-9px;width:18px;height:7px;background:inherit;box-shadow:0 0 0 2px var(--tinta)}
+.pasta[data-andar="art"] .icone{background:#c2a266}
+.pasta .nome-pasta{display:block;font-family:var(--titulo);font-size:25px;line-height:1.05;overflow-wrap:anywhere}
+.pasta .estado{display:block;font-size:15px;line-height:1.3}
+.pasta .estado.ativo{color:var(--azul);font-weight:600}
+.pasta .estado.chama{color:var(--alerta);font-weight:700}
+.pasta .andar{margin:3px 0 2px}
+.pasta .abrir{padding:7px 9px 8px;background:#ffd75e;font-weight:700;font-size:15px;line-height:1.2;box-shadow:0 0 0 2px var(--tinta)}
+.pasta:hover .abrir{background:#ffe48f}
+
 /* ---------- placar do dia ---------- */
 .topo .placar-topo{
   order:4;min-height:44px;margin-top:6px;padding:0 14px;border:0;pointer-events:auto;
@@ -350,6 +369,10 @@ canvas.retrato{display:block;width:48px;height:44px;image-rendering:pixelated}
     </main>
   </div>
   <aside class="painel" aria-label="Painel da equipe">
+    <section class="janela" id="pastas" aria-labelledby="t-pastas" hidden>
+      <h2 id="t-pastas">Pastas</h2>
+      <ul id="pastas-lista"></ul>
+    </section>
     <section class="janela" aria-labelledby="t-agora">
       <h2 id="t-agora">Agora</h2>
       <p class="vazio" id="agora-vazio">Buscando os dados.</p>
@@ -2234,6 +2257,7 @@ const lerDocumento = doc => {
     return {
       id: String(doc.id), trabalho, inicio: d.inicio, n: d.n, quem: d.quem, estado: d.estado,
       andar: d.andar === "art" ? "art" : "gb",
+      pasta: limpar(d.pasta, 24),
       tarefa: limpar(d.tarefa, 120) || "Tarefa sem título",
       texto: limpar(d.texto, 400) || ROTULO[d.estado] || "Tarefa concluída",
       quando: horaValida(d.quando) ? d.quando : null
@@ -3519,6 +3543,49 @@ const mostrarEquipe = () => {
   }
 };
 
+/* ---------- pastas: nome, andar e link vêm do banco. O aviso com o campo pasta conta na pasta dele, e o
+   aviso sem esse campo só conta quando o andar tem uma pasta só. ---------- */
+let pastas = [], assinaturaPastas = "";
+const daPasta = p => {
+  const sozinha = pastas.filter(x => x.andar === p.andar).length === 1;
+  return eventos.filter(e => e.andar === p.andar && (e.pasta ? e.pasta === p.id : sozinha));
+};
+const estadoDaPasta = p => {
+  const ultimo = new Map(), conta = { trabalhando: 0, esperando: 0, problema: 0 };
+  for (const e of daPasta(p)) {
+    const c = ultimo.get(e.quem);
+    if (!c || e.inicio > c.inicio || (e.inicio === c.inicio && e.n >= c.n)) ultimo.set(e.quem, e);
+  }
+  for (const e of ultimo.values()) {
+    if (e.estado === "esperando" || e.estado === "problema") conta[e.estado]++;
+    else if (e.estado !== "pronto" && Date.now() - e.sinal < SEM_SINAL * MINUTO) conta.trabalhando++;
+  }
+  if (conta.esperando) return ["Esperando você", " chama"];
+  if (conta.problema) return ["Com problema", " chama"];
+  if (conta.trabalhando) return [conta.trabalhando + " trabalhando", " ativo"];
+  return [confirmado ? "Nada em andamento" : ligacao === "fora" ? "Sem ligação com os dados" : "Buscando os dados", ""];
+};
+const mostrarPastas = () => {
+  const lista = pastas.filter(p => modo.andares.includes(andares[p.andar])).map(p => [p, ...estadoDaPasta(p)]);
+  const assinatura = JSON.stringify([modo.id, lista]);
+  if (assinatura === assinaturaPastas) return;
+  assinaturaPastas = assinatura;
+  $("pastas").hidden = !lista.length;
+  const foco = document.activeElement && document.activeElement.dataset.pasta;
+  $("pastas-lista").replaceChildren(...lista.map(([p, texto, classe]) => {
+    const li = el("li"), link = el("a", "pasta"), icone = el("span", "icone"), corpo = el("span");
+    link.href = p.link; link.dataset.pasta = p.id; link.dataset.andar = p.andar;
+    icone.setAttribute("aria-hidden", "true");
+    corpo.append(el("span", "nome-pasta", p.nome));
+    if (modo.predio) corpo.append(etiqueta(andares[p.andar]));
+    corpo.append(el("span", "estado" + classe, texto));
+    link.append(icone, corpo, el("span", "abrir", "Conversar"));
+    li.append(link);
+    return li;
+  }));
+  if (foco) { const n = [...$("pastas-lista").querySelectorAll("a")].find(a => a.dataset.pasta === foco); if (n) n.focus({ preventScroll: true }); }
+};
+
 /* ---------- placar do dia: cada aviso de "pronto" vale uma entrega, da meia-noite até agora ---------- */
 let entregas = null, placarVivo = false, placarParou = false, placarAntes = null, assinaturaPlacar = "";
 const chegouAgora = new Map();       /* hora de chegada das entregas ao vivo que vieram sem hora */
@@ -3716,19 +3783,19 @@ $("abas").addEventListener("keydown", e => {
   trocarAba(id); aba(id).focus();
 });
 
-const mostrarTudo = () => { mostrarAbas(); mostrarResumo(); mostrarAgora(); mostrarPlacar(); mostrarEquipe(); mostrarConversa(); mostrarFicha(); };
+const mostrarTudo = () => { mostrarAbas(); mostrarResumo(); mostrarPastas(); mostrarAgora(); mostrarPlacar(); mostrarEquipe(); mostrarConversa(); mostrarFicha(); };
 
 /* o tempo passa mesmo sem evento novo: "sem sinal" e "há X min" precisam andar */
 const passarTempo = () => {
   pintarFundo();
   atualizarSala(true);
-  mostrarAbas(); mostrarResumo(); mostrarAgora(); mostrarPlacar(); mostrarEquipe(); mostrarFicha();
+  mostrarAbas(); mostrarResumo(); mostrarPastas(); mostrarAgora(); mostrarPlacar(); mostrarEquipe(); mostrarFicha();
 };
 setInterval(passarTempo, 20000);
 
 /* ==========================================================================
-   11. Ligação com o banco, somente leitura: uma assinatura para os eventos e
-   outra, de um documento só, para o texto das placas dos consultórios.
+   11. Ligação com o banco, somente leitura: assinaturas para os eventos, para o
+   texto das placas dos consultórios e para as pastas de conversa.
    ========================================================================== */
 let relogioDeEspera = 0;
 const esperarConfirmacao = () => {
@@ -3775,6 +3842,14 @@ const lerPlacas = snap => {
   ART.placas = [0, 1].map(i => limpar(salas && salas[i], 24) || "Sala " + (i + 1));
   descreverTela(); sujo = true;
 };
+/* config/pastas: { lista: [{ id, nome, andar: "gb" ou "art", link }] }. Só vale link de conversa do Claude. */
+const lerPastas = snap => {
+  let lista = null;
+  try { const d = snap && typeof snap.data === "function" ? snap.data() : null; lista = d && Array.isArray(d.lista) ? d.lista : null; } catch (e) { lista = null; }
+  pastas = (lista || []).slice(0, 12).filter(p => p && typeof p.link === "string" && /^https:\/\/claude\.ai\/code\/session_[A-Za-z0-9]+$/.test(p.link))
+    .map(p => ({ id: limpar(p.id, 24), nome: limpar(p.nome, 32), andar: p.andar === "art" ? "art" : "gb", link: p.link })).filter(p => p.id && p.nome);
+  mostrarPastas();
+};
 const ligar = async () => {
   esperarConfirmacao();
   try {
@@ -3785,6 +3860,7 @@ const ligar = async () => {
     db.collection("eventos").orderBy("inicio", "desc").limit(LIMITE).onSnapshot(receber, cair);
     db.collection("eventos").where("estado", "==", "pronto").orderBy("inicio", "desc").limit(500).onSnapshot(receberEntregas, () => { placarParou = true; mostrarPlacar(); });
     try { db.doc("config/andares").onSnapshot(lerPlacas, () => {}); } catch (e) { /* sem o documento, ficam os nomes padrão */ }
+    try { db.doc("config/pastas").onSnapshot(lerPastas, () => {}); } catch (e) { /* sem o documento, a janela de pastas não aparece */ }
   } catch (e) { cair(); }
 };
 
