@@ -45,6 +45,10 @@ Pedido do dono em 30/12/2026: "preciso de você mais autônomo para me ajudar em
   rascunho, conferência, organização de arquivos. O dono recebe pronto, com o que foi decidido.
 - **Continua passando pelo ok do dono, item por item:** publicar, agendar, enviar mensagem e gastar.
 - Juntar os pedidos de aprovação em uma pergunta só, em vez de várias ao longo do dia.
+- **O time decide, o dono recebe mastigado** (ordem do dono em 30/12/2026: "conversa com os agentes do time para chegar
+  numa decisão. Eu quero que você traga para mim só quando tiver já tudo mastigado"). Dúvida de conteúdo, texto, arte,
+  foto, ordem ou horário não vai para o dono: o Diretor ouve os especialistas da área, fecha a decisão e apresenta uma
+  recomendação só, com o motivo em uma linha. Ao dono só chega o ok final e o dado que só ele tem.
 
 ### Como delegar
 
