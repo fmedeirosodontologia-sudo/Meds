@@ -12,7 +12,7 @@ não divulgado.
 | Escritório virtual GESTÃO GB ITAGUAÍ | No ar, privado. Prédio com dois andares, GB Itaguaí e Art Barra. Decorado para o Natal até 06/01, sai sozinho | Dono diz o que quer mudar |
 | Primeiro trabalho da Art Barra | Peças prontas e entregues ao dono, fora do repositório. Nada publicado | Dono aprova peça por peça |
 | Peças de fim de ano | Prontas e entregues ao dono, fora do repositório. Nada postado | Dono aprova peça por peça |
-| Calendário do Instagram, janeiro | Parte agendada com o ok do dono. Os carrosséis restantes foram refeitos e conferidos em 30/12, fora do repositório | Dono aprova os três carrosséis que faltam agendar. Stories da virada são postados à mão |
+| Calendário do Instagram, janeiro | Agendado até 20/01 com o ok do dono, 10 posts na fila. Conferido em 30/12 | Stories da virada em 03/01 são postados à mão. Time prepara a sequência depois de 20/01 |
 | Plano de aulas experimentais | Aprovado em 27/12/2026, em produção | Dono aprova os textos e responde as pendências |
 | Retomada de contatos do direct | Pausada pelo dono em 28/12/2026. A escola responde direto, uma pessoa por vez | Nenhum. Retomar só se o dono pedir |
 | Site gbitaguai.netlify.app | No ar desde 28/12/2026, com a grade corrigida e a troca de fotos e vídeos. Código igual ao daqui, conferido em 30/12 | Nenhum |
