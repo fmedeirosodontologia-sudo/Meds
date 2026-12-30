@@ -215,6 +215,9 @@ de anúncio, resultados de alunos além do que está no site.
 
 - Acolhedora, direta e concreta. Fala com quem nunca treinou, sem intimidar.
 - **Sem travessão** em nenhum texto novo. Use vírgula, ponto, dois pontos ou parênteses.
+- **Tom institucional** (ordem do dono em 30/12/2026): trazer a pessoa para dentro da escola pelos valores da Gracie Barra,
+  respeito, confiança e convivência, inclusive no tema bullying. Não usar "bater", "apanhar" nem outra palavra de
+  briga, nem em piada.
 - **Sem promessa milagrosa:** nada de resultado garantido, prazo para emagrecer, cura, "transforme seu
   filho em X dias", nem urgência ou escassez falsa.
 - "Professor" é título de faixa-preta. Para os demais, "instrutor".
