@@ -160,6 +160,8 @@ branch principal foi igualado ao site no ar.
 
 - **Negócio:** Gracie Barra Itaguaí, escola oficial de Jiu-Jitsu e defesa pessoal.
 - **Oferta de entrada:** aula experimental gratuita, sem compromisso, agendada pelo WhatsApp.
+- **Kimono emprestado na aula experimental**, para adulto e criança (confirmado pelo dono em 30/12/2026). Não vale para a
+  roupa do No-Gi, que segue sem confirmação.
 - **WhatsApp:** (21) 98628-2251. **Instagram:** @graciebarra.itaguai
 - **Endereço:** Av. Deputado Octávio Cabral, 840, Loja 01, Centro, Itaguaí, RJ. Em frente à Smart Fit.
 - **Nome de instrutor:** não colocar no site (decisão do dono em 28/12/2026). Em outra peça, só se ele pedir.
