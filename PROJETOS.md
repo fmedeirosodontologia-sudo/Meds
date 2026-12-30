@@ -1,6 +1,6 @@
 # Projetos
 
-Mantido pelo Diretor. Última atualização: 28/12/2026.
+Mantido pelo Diretor. Última atualização: 30/12/2026.
 Este repositório é público: aqui entra só o estado de cada trabalho, sem dado de cliente, verba ou preço
 não divulgado.
 
@@ -12,10 +12,10 @@ não divulgado.
 | Escritório virtual GESTÃO GB ITAGUAÍ | No ar, privado. Prédio com dois andares, GB Itaguaí e Art Barra. Decorado para o Natal até 06/01, sai sozinho | Dono diz o que quer mudar |
 | Primeiro trabalho da Art Barra | Peças prontas e entregues ao dono, fora do repositório. Nada publicado | Dono aprova peça por peça |
 | Peças de fim de ano | Prontas e entregues ao dono, fora do repositório. Nada postado | Dono aprova peça por peça |
-| Calendário do Instagram, primeira quinzena de janeiro | Rascunho entregue ao dono fora do repositório | Dono aprova e responde as pendências |
+| Calendário do Instagram, primeira quinzena de janeiro | Parte agendada com o ok do dono. Artes e vídeos restantes refeitos com fotos novas e conferidos em 30/12, fora do repositório | Dono aprova o que falta agendar. Professor confere dois carrosséis |
 | Plano de aulas experimentais | Aprovado em 27/12/2026, em produção | Dono aprova os textos e responde as pendências |
 | Retomada de contatos do direct | Pausada pelo dono em 28/12/2026. A escola responde direto, uma pessoa por vez | Nenhum. Retomar só se o dono pedir |
-| Site gbitaguai.netlify.app | No ar desde 28/12/2026, com a grade corrigida e a troca de fotos e vídeos. Código igual na branch principal | Nenhum |
+| Site gbitaguai.netlify.app | No ar desde 28/12/2026, com a grade corrigida e a troca de fotos e vídeos. Código igual ao daqui, conferido em 30/12 | Nenhum |
 | Estudo de concorrentes em Itaguaí | Primeira versão entregue, ainda preliminar | Dono envia prints do Google Maps e do Instagram |
 
 ## Pronto
@@ -50,10 +50,9 @@ não divulgado.
 ## O que ainda não sabemos
 
 - Quantas conversas e aulas experimentais acontecem hoje.
-- Se a turma de adultos das 7h, anunciada em dezembro, continua na grade: ela não está no site.
 - Se quem faltou à aula experimental pode remarcar.
 - Para qual turma vão os alunos de 16 e 17 anos.
-- No-Gi: quem pode treinar, que roupa usar e desde quando está na grade.
+- No-Gi: se a escola empresta a roupa e se a aula experimental pode ser nele.
 - O que fazer com a página antiga do GB Feminino (defesapessoalgbf.netlify.app), que fica fora deste repositório.
 - Se o uniforme da aula experimental é emprestado sem custo, e em quais tamanhos.
 - Mensalidade e planos, e se podem ser divulgados.
