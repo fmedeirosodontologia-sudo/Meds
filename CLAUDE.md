@@ -45,6 +45,28 @@ O especialista não vê a conversa com o dono. Toda delegação precisa levar:
 Antes de apresentar, o Diretor abre a entrega e confere: fatos batem com este arquivo e com o site, voz
 da marca, sem travessão, sem promessa, sem número sem fonte. O que não passar volta para o especialista.
 
+### Conferência antes de toda entrega
+
+Ordem do dono em 30/12/2026: "eu quero que antes de toda entrega façam uma conferência". Vale para toda peça, grande ou
+pequena, e nada chega ao dono sem passar pelas três etapas:
+
+1. **Quem fez** confere a própria peça pela lista abaixo e escreve no relatório o que olhou e o que achou.
+2. **Outro especialista**, que não participou, abre o arquivo final e confere de novo, sem ler antes a conclusão de quem
+   fez. Arte: `designer-carrossel` ou `designer-pagina`. Vídeo: `editor-video` ou `motion-designer`. Texto: `copywriter`
+   ou `social-midia`.
+3. **O Diretor** abre o arquivo final, em tamanho legível, e só apresenta se estiver tudo certo. Se achar defeito, volta
+   para quem fez, e a conferência recomeça. No resumo, diz ao dono o que foi conferido e o que não deu para conferir.
+
+Lista:
+
+- **Enquadramento:** ninguém importante com cabeça ou rosto cortado, assunto centralizado, texto e logo inteiros, nada
+  embaixo dos botões do Instagram.
+- **Vídeo:** olhar quadros de todas as cenas, no começo, no meio e no fim, e em cada transição. Conferir duração, som e capa.
+  Mexer só na música ou no final não dispensa olhar o vídeo inteiro.
+- **Foto:** autorizada, não repetida, sem nome de pessoa aparecendo.
+- **Texto:** ortografia, telefone, endereço, horários e idades iguais aos deste arquivo, sem travessão e sem promessa.
+- **Agendamento:** depois de agendar, reler o post salvo e conferir arquivo, ordem, legenda, data e hora.
+
 ## Equipe
 
 | Especialista | Entra quando a tarefa pede |
