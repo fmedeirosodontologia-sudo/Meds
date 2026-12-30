@@ -12,8 +12,8 @@ não divulgado.
 | Escritório virtual GESTÃO GB ITAGUAÍ | No ar, privado. Prédio com dois andares, GB Itaguaí e Art Barra. Decorado para o Natal até 06/01, sai sozinho | Dono diz o que quer mudar |
 | Primeiro trabalho da Art Barra | Peças prontas e entregues ao dono, fora do repositório. Nada publicado | Dono aprova peça por peça |
 | Calendário do Instagram, virada e primeira quinzena de janeiro | 13 peças aprovadas pelo dono em 29/12/2026, na página privada de aprovação. Nada postado pela equipe | Trocar o final de 5 vídeos e ligar o Instagram da escola à ferramenta de agendamento |
-| Página antiga do GB Feminino (defesapessoalgbf.netlify.app) | Dono pediu para tirar do ar em 29/12/2026. O site da escola já não aponta para ela. Ela não está na conta da Netlify conectada | Dono diz em qual conta ela foi criada |
-| Plano de aulas experimentais | Aprovado em 27/12/2026, em produção | Dono aprova os textos e responde as pendências |
+| Página antiga do GB Feminino (defesapessoalgbf.netlify.app) | Dono pediu para tirar do ar em 29/12/2026. Ainda está no ar, com a turma feminina e uma cópia velha do site da escola, com a grade antiga. O site atual já não aponta para ela. O projeto está em outra conta da Netlify | Dono entra na conta em que ela foi criada e apaga o projeto |
+| Plano de aulas experimentais | Aprovado em 27/12/2026, em produção. Textos de atendimento fechados em uma versão só e reenviados em 29/12/2026 | Dono aprova os textos e responde as pendências |
 | Retomada de contatos do direct | Pausada pelo dono em 28/12/2026. A escola responde direto, uma pessoa por vez | Nenhum. Retomar só se o dono pedir |
 | Site gbitaguai.netlify.app | No ar, com a grade publicada em 29/12/2026. O código dessa versão está na branch `claude/sweet-cerf-8wcfsh`, falta na principal | Dono autoriza levar para a principal |
 | Estudo de concorrentes em Itaguaí | Primeira versão entregue, ainda preliminar | Dono envia prints do Google Maps e do Instagram |
