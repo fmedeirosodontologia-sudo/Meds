@@ -130,12 +130,14 @@ branch principal foi igualado ao site no ar.
 | Pequenos Campeões 1 e 2 | PC1 de 5 a 6, PC2 de 7 a 9 anos | ter e qui 08:00 e 18:15, sex 18:15 |
 | Juniores e Adolescentes | juniores de 10 a 12, adolescentes de 13 a 15 anos | seg e qua 18:00, sex 18:15 |
 | Pais e Filhos | treino em família | sáb 09:00 |
-| No-Gi | treino sem kimono, público a confirmar com o dono | qua 20:15 |
+| No-Gi | treino sem kimono, iniciante pode participar | qua 20:15 |
 
 **Mudança informada pelo dono em 28/12/2026:** não existe mais a turma GB Feminino (GBF). As turmas são mistas e
 as mulheres treinam em todas. Entrou o No-Gi, sem kimono, que no site no ar está na quarta às 20:15. Ninguém oferece mais turma, horário
 ou aula só para mulheres. O site no ar já está corrigido desde 28/12/2026.
-Não sabemos se quem nunca treinou pode começar pelo No-Gi, nem que roupa usar: não escrever.
+**No-Gi, informado pelo dono em 29/12/2026:** iniciante pode treinar. Roupa: rash guard com calça do Jiu-Jitsu, ou rash
+guard com bermuda de No-Gi. Não sabemos se a escola empresta essa roupa nem se a aula experimental pode ser no No-Gi:
+não prometer.
 
 Turmas juntas: ter e qui 08:00, Mini Campeões com Pequenos Campeões (3 a 9 anos). Sex 18:15, Pequenos
 Campeões com Juniores e Adolescentes (5 a 15 anos).

@@ -19,7 +19,6 @@
 | `[nome]`, `[data]`, `[turma]` | trocar pelo dado da conversa |
 | `[ele / ela]` | escolher a opção certa |
 | `[confirmar valor com o dono]` | só enviar depois de ter o valor confirmado |
-| `[confirmar com o dono]` | só enviar depois de confirmar, ou apagar a frase |
 
 **Menor de idade:** a conversa é com o responsável. Se quem escreve parecer ser criança ou adolescente:
 
@@ -43,7 +42,7 @@ Quando usar: a pessoa disse que a aula é para ela.
 
 ```text
 Oi, [nome]! Aqui é [seu nome], da Gracie Barra Itaguaí. Que bom que você chamou.
-A aula experimental é gratuita e sem compromisso, e não precisa ter experiência.
+A aula experimental é gratuita e sem compromisso, o kimono é emprestado e não precisa ter experiência.
 Qual período fica melhor para você: manhã, tarde ou noite?
 ```
 
@@ -53,7 +52,7 @@ Quando usar: a aula é para uma criança ou um adolescente.
 
 ```text
 Oi, [nome]! Aqui é [seu nome], da Gracie Barra Itaguaí. Que bom que você chamou.
-A aula experimental [do seu filho / da sua filha] é gratuita e sem compromisso. A turma certa depende da idade.
+A aula experimental [do seu filho / da sua filha] é gratuita e sem compromisso, e o kimono é emprestado. A turma certa depende da idade.
 Quantos anos [ele / ela] tem?
 ```
 
@@ -63,7 +62,7 @@ Quando usar: chegou só a mensagem pronta do botão do site, sem outra informaç
 
 ```text
 Oi! Aqui é [seu nome], da Gracie Barra Itaguaí. Que bom que você chamou.
-A aula experimental é gratuita e sem compromisso, e temos turmas para crianças, adolescentes e adultos.
+A aula experimental é gratuita e sem compromisso, com kimono emprestado. Temos turmas para crianças, adolescentes e adultos.
 A aula é para você ou para outra pessoa?
 ```
 
@@ -133,8 +132,8 @@ Qual fica melhor para você?
 ```
 
 Todos os horários da noite: segunda 19:00 e 20:15, terça 19:15, quarta 19:00, quinta 19:15 e 20:15, sexta 19:15.
-Quarta às 20:15 é o No-Gi, treino sem kimono. Não ofereça esse horário para aula experimental até o dono dizer
-quem pode treinar e o que vestir. Se perguntarem sobre ele, use o texto 9H.
+Quarta às 20:15 é o No-Gi, treino sem kimono. Iniciante pode treinar. Se perguntarem como é ou o que vestir, use o
+texto 9H. Ainda não sabemos se a aula experimental gratuita pode ser nesse horário: confirme com a equipe antes de oferecer.
 
 ### 2G. Mulher que quer começar
 
@@ -160,8 +159,7 @@ Quando usar: assim que a pessoa escolher o dia. Se ajudar, envie junto a localiz
 ```text
 Combinado, [nome]! A aula experimental [de (nome da criança)] está marcada para [dia da semana], [data], às [horário], na turma [turma].
 📍 Av. Deputado Octávio Cabral, 840, Loja 01, Centro, Itaguaí. É em frente à Smart Fit.
-Chegue 15 minutos antes, para conhecer o espaço, receber as instruções da equipe e tirar suas dúvidas.
-A equipe separa o uniforme completo para a aula [confirmar com o dono].
+O kimono é emprestado. Chegue 15 minutos antes, para vestir com calma, conhecer o espaço e receber as instruções da equipe.
 Ficou alguma dúvida?
 ```
 
@@ -422,16 +420,21 @@ Enquanto isso, já posso ver a turma certa. A aula é para você ou para outra p
 
 ### 9H. "Como é o No-Gi?"
 
-Informe só o que está no texto. Não diga quem pode treinar, o que vestir nem se serve para aula experimental
-até o dono confirmar.
-
 ```text
-O No-Gi é o treino sem kimono, [nome]. Ele acontece na quarta, às 20:15.
-Os detalhes, como quem pode participar e o que vestir, a equipe confirma com você por aqui antes de você vir.
+O No-Gi é o treino sem kimono, [nome], na quarta, às 20:15. Quem está começando também pode treinar.
+Para vestir: rash guard, que é a camiseta justa de treino, com a calça do Jiu-Jitsu ou uma bermuda de No-Gi.
 Você já treina Jiu-Jitsu ou está começando agora?
 ```
 
-Se a pessoa estiver começando, ofereça os horários do texto 2E ou 2F.
+Se a pessoa estiver começando e quiser a aula experimental, ofereça os horários do texto 2E ou 2F, em que o kimono é
+emprestado. Se for menor de idade, confirme com a equipe se pode treinar no No-Gi antes de responder.
+
+Se ela perguntar se a escola empresta a roupa de No-Gi, ou se a aula experimental pode ser nesse treino, não prometa.
+Use só se for mesmo voltar com a resposta no prazo que escrever:
+
+```text
+Isso eu preciso confirmar com a equipe, [nome]. Te respondo por aqui [hoje / amanhã], até [horário].
+```
 
 ---
 
@@ -444,3 +447,119 @@ e avise quem mais atende pela escola.
 Tudo bem, [nome]. Não vamos mais enviar mensagens para você.
 Agradecemos o contato. Se um dia quiser conhecer a escola, é só chamar.
 ```
+
+---
+
+## 11. Perguntas rápidas do direct e dos comentários
+
+Servem também no WhatsApp. Em comentário, que todo mundo lê, não escreva idade, telefone nem dado de ninguém.
+
+### 11A. "Onde fica?"
+
+```text
+Ficamos na Av. Deputado Octávio Cabral, 840, Loja 01, no Centro de Itaguaí, em frente à Smart Fit.
+Quer que eu veja um horário para você fazer uma aula experimental gratuita?
+```
+
+No WhatsApp, envie junto a localização.
+
+### 11B. "Preciso ter kimono?"
+
+```text
+Para a aula experimental, não precisa. O kimono é emprestado, de adulto e de criança.
+Quer que eu veja um horário para você?
+```
+
+Se a pergunta for sobre o No-Gi, use o texto 9H. Se for sobre depois da matrícula, confirme com a equipe antes de responder.
+
+### 11C. "Tem aula esta semana?"
+
+Até sábado, 02/01/2027, use este e apague os dias que já passaram:
+
+```text
+Tem! Quarta, 30/12, horário normal. Quinta, 31/12, só de manhã: 09:00 infantil, 10:00 adultos e 11:00 treino livre.
+Sexta, 01/01, não tem treino. Sábado, 02/01, volta ao horário normal.
+Para qual turma você quer saber?
+```
+
+O dia 31/12 é o aulão de virada do ano: confirme com a equipe antes de marcar aula experimental nele.
+
+Nas outras semanas, confira antes se há feriado ou mudança na grade:
+
+```text
+Tem, sim! Nesta semana o horário é o normal, de segunda a sábado.
+Para qual turma você quer saber?
+```
+
+### 11D. Marcou um amigo no post
+
+Quando usar: responda no próprio comentário. Não chame no direct o amigo marcado, porque ele não escreveu para a escola.
+
+```text
+Boa! Venham juntos: a aula experimental é gratuita para os dois, e o kimono é emprestado.
+Qual dia fica melhor para vocês?
+```
+
+Se quem marcou já é aluno:
+
+```text
+Boa! Pode trazer: a aula experimental é gratuita, e o kimono é emprestado.
+Qual dia fica melhor para vocês?
+```
+
+---
+
+## 12. Mensagens de bom ano
+
+Envie uma por uma, com um detalhe real da pessoa. Não use lista de transmissão nem grupo.
+Não envie para quem pediu para não receber mensagem.
+
+**Quando enviar:** alunos e responsáveis, de preferência até 30/12, porque quem só lê no dia 31 pode perder o treino da
+manhã. Se enviar depois, apague os dias que já passaram.
+
+### 12A. Alunos
+
+```text
+Oi, [nome]! Aqui é [seu nome], da Gracie Barra Itaguaí.
+A gente agradece por cada treino de 2026. O tatame é bom por causa de quem aparece, e você apareceu.
+Quinta, 31/12, tem treino só de manhã: 10:00 adultos e 11:00 treino livre. Sexta, 01/01, não tem. Sábado, 02/01, horário normal.
+Em janeiro, traga alguém que você queira ter como parceiro de treino. A aula experimental é gratuita, e o kimono é emprestado.
+Feliz 2027 para você e sua família!
+```
+
+### 12B. Pais e responsáveis
+
+```text
+Oi, [nome]! Aqui é [seu nome], da Gracie Barra Itaguaí.
+A gente agradece por confiar [nome da criança] à nossa equipe em 2026. Sabemos da correria que é trazer, esperar e levar de volta.
+Quinta, 31/12, o treino infantil é às 09:00, com todas as idades. Sexta, 01/01, não tem. A turma [turma] volta [dia da semana], dia [data].
+Nas férias, peça para [nome da criança] te contar o que mais gostou de aprender no tatame.
+Feliz 2027 para toda a família!
+```
+
+A volta de cada turma: Pais e Filhos no sábado, 02/01. Juniores e Adolescentes na segunda, 04/01.
+Mini Campeões e Pequenos Campeões na terça, 05/01.
+
+### 12C. Fez a aula experimental e não fechou
+
+Quando usar: a partir de segunda, 04/01. **Uma mensagem só.** Não envie para quem disse não nem para quem já recebeu uma
+retomada e não respondeu.
+
+```text
+Oi, [nome]! Aqui é [seu nome], da Gracie Barra Itaguaí. [Você / (nome da criança)] treinou com a gente em [mês], e passei para desejar um feliz 2027.
+Se o que pesou foi o horário, me conta quais dias funcionam em janeiro e eu te mostro as turmas.
+Se não for o momento, tudo bem. A porta fica aberta.
+```
+
+---
+
+## 13. Falta o dono dizer
+
+| O que falta | Textos que dependem disso |
+|---|---|
+| Valor da mensalidade de cada turma | 6C, 8C e 9F. Até lá, use o 9G |
+| Como a pessoa faz a matrícula | a explicação que o 6C oferece |
+| Se a aula experimental gratuita pode ser no No-Gi | 2F e 9H |
+| Se a escola empresta a roupa de No-Gi | 9H |
+| A partir de que idade se pode treinar no No-Gi | 9H |
+| Se, depois da matrícula, o aluno precisa ter o próprio kimono | 11B |

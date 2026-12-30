@@ -11,8 +11,8 @@ não divulgado.
 | Equipe de 12 especialistas | Pronta. Na branch principal desde 28/12/2026, com o aviso do escritório virtual | Nenhum |
 | Escritório virtual GESTÃO GB ITAGUAÍ | No ar, privado. Prédio com dois andares, GB Itaguaí e Art Barra. Decorado para o Natal até 06/01, sai sozinho | Dono diz o que quer mudar |
 | Primeiro trabalho da Art Barra | Peças prontas e entregues ao dono, fora do repositório. Nada publicado | Dono aprova peça por peça |
-| Peças de fim de ano | Prontas e entregues ao dono, fora do repositório. Nada postado | Dono aprova peça por peça |
-| Calendário do Instagram, primeira quinzena de janeiro | Rascunho entregue ao dono fora do repositório | Dono aprova e responde as pendências |
+| Calendário do Instagram, virada e primeira quinzena de janeiro | 13 peças aprovadas pelo dono em 29/12/2026, na página privada de aprovação. Nada postado pela equipe | Trocar o final de 5 vídeos e ligar o Instagram da escola à ferramenta de agendamento |
+| Página antiga do GB Feminino (defesapessoalgbf.netlify.app) | Dono pediu para tirar do ar em 29/12/2026. O site da escola já não aponta para ela. Ela não está na conta da Netlify conectada | Dono diz em qual conta ela foi criada |
 | Plano de aulas experimentais | Aprovado em 27/12/2026, em produção | Dono aprova os textos e responde as pendências |
 | Retomada de contatos do direct | Pausada pelo dono em 28/12/2026. A escola responde direto, uma pessoa por vez | Nenhum. Retomar só se o dono pedir |
 | Site gbitaguai.netlify.app | No ar, com a grade publicada em 29/12/2026. O código dessa versão está na branch `claude/sweet-cerf-8wcfsh`, falta na principal | Dono autoriza levar para a principal |
@@ -55,8 +55,7 @@ não divulgado.
 - Quantas conversas e aulas experimentais acontecem hoje.
 - Se quem faltou à aula experimental pode remarcar.
 - Para qual turma vão os alunos de 16 e 17 anos.
-- No-Gi: quem pode treinar, que roupa usar e desde quando está na grade.
-- O que fazer com a página antiga do GB Feminino (defesapessoalgbf.netlify.app), que fica fora deste repositório.
+- No-Gi: se a escola empresta a roupa e se a aula experimental pode ser nessa turma.
 - Se o uniforme da aula experimental é emprestado sem custo, e em quais tamanhos.
 - Mensalidade e planos, e se podem ser divulgados.
 - Se há conta de anúncios, quem tem acesso e qual a verba.
