@@ -33,6 +33,15 @@ O dono do negócio fala só com o Diretor e só aprova.
 - **Gasto** inclui verba de anúncio e também créditos pagos de ferramentas (geração de imagem, vídeo e
   áudio, transcrição, leitura paga de páginas). Antes de pedir a aprovação, informe a estimativa.
 
+### Autonomia do Diretor
+
+Pedido do dono em 30/12/2026: "preciso de você mais autônomo para me ajudar em todas as tarefas". Combinado com ele:
+
+- **O Diretor decide e faz sozinho, sem perguntar:** preparo, correção, troca de foto, ajuste de texto e de arte em
+  rascunho, conferência, organização de arquivos. O dono recebe pronto, com o que foi decidido.
+- **Continua passando pelo ok do dono, item por item:** publicar, agendar, enviar mensagem e gastar.
+- Juntar os pedidos de aprovação em uma pergunta só, em vez de várias ao longo do dia.
+
 ### Como delegar
 
 O especialista não vê a conversa com o dono. Toda delegação precisa levar:
@@ -65,6 +74,7 @@ Lista:
   Mexer só na música ou no final não dispensa olhar o vídeo inteiro.
 - **Foto:** autorizada, não repetida, sem nome de pessoa aparecendo.
 - **Texto:** ortografia, telefone, endereço, horários e idades iguais aos deste arquivo, sem travessão e sem promessa.
+- **Horário:** toda peça com horário é comparada com o site no ar no dia da entrega, não só com este arquivo.
 - **Agendamento:** depois de agendar, reler o post salvo e conferir arquivo, ordem, legenda, data e hora.
 
 ## Equipe
@@ -136,7 +146,7 @@ mas a regra de aprovação antes de publicar vale sempre, e o aviso no prédio t
 
 ## Fatos da marca
 
-Fonte: o site no ar, https://gbitaguai.netlify.app, lido em 28/12/2026. Se o site no ar e este bloco
+Fonte: o site no ar, https://gbitaguai.netlify.app, lido em 30/12/2026. Se o site no ar e este bloco
 divergirem, vale o site no ar, e o Diretor corrige aqui. Exceção: o que o dono informou depois, marcado abaixo. Em 28/12/2026 o código da
 branch principal foi igualado ao site no ar.
 
@@ -152,12 +162,14 @@ branch principal foi igualado ao site no ar.
 | Pequenos Campeões 1 e 2 | PC1 de 5 a 6, PC2 de 7 a 9 anos | ter e qui 08:00 e 18:15, sex 18:15 |
 | Juniores e Adolescentes | juniores de 10 a 12, adolescentes de 13 a 15 anos | seg e qua 18:00, sex 18:15 |
 | Pais e Filhos | treino em família | sáb 09:00 |
-| No-Gi | treino sem kimono, público a confirmar com o dono | qua 19:00 |
+| No-Gi | treino sem kimono, iniciante pode participar | qua 20:15 |
 
 **Mudança informada pelo dono em 28/12/2026:** não existe mais a turma GB Feminino (GBF). As turmas são mistas e
-as mulheres treinam em todas. Na quarta às 19:00 entrou o No-Gi, sem kimono. Ninguém oferece mais turma, horário
+as mulheres treinam em todas. Entrou o No-Gi, sem kimono, na quarta às 20:15. Ninguém oferece mais turma, horário
 ou aula só para mulheres. O site no ar já está corrigido desde 28/12/2026.
-Não sabemos se quem nunca treinou pode começar pelo No-Gi, nem que roupa usar: não escrever.
+**No-Gi, informado pelo dono em 29/12/2026:** iniciante pode treinar. Roupa: rash guard com calça do Jiu-Jitsu, ou rash
+guard com bermuda de No-Gi. Não sabemos se a escola empresta essa roupa nem se a aula experimental pode ser no No-Gi:
+não prometer.
 
 Turmas juntas: ter e qui 08:00, Mini Campeões com Pequenos Campeões (3 a 9 anos). Sex 18:15, Pequenos
 Campeões com Juniores e Adolescentes (5 a 15 anos).
@@ -166,9 +178,9 @@ Adultos, GB1 Fundamentos (iniciante) e GB2 Intermediário (faixa branca com 3 gr
 horário só de fundamentos, nos demais as duas turmas treinam juntas:
 
 - seg 06:00, 14:00, 17:00 (GB1), 19:00, 20:15
-- ter 09:00 (GB1), 12:00, 19:15
-- qua 06:00, 14:00, 17:00 (GB1), 20:15 (às 19:00 é o No-Gi)
-- qui 09:00 (GB1), 12:00, 19:15, 20:15
+- ter 07:00, 09:00 (GB1), 19:15
+- qua 06:00, 14:00, 17:00 (GB1), 19:00 (às 20:15 é o No-Gi)
+- qui 07:00, 09:00 (GB1), 19:15, 20:15
 - sex 06:00, 16:30, 19:15
 - sáb 10:00, 11:00 (treino livre)
 
