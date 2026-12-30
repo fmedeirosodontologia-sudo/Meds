@@ -159,6 +159,13 @@ divergirem, vale o site no ar, e o Diretor corrige aqui. Exceção: o que o dono
 branch principal foi igualado ao site no ar.
 
 - **Negócio:** Gracie Barra Itaguaí, escola oficial de Jiu-Jitsu e defesa pessoal.
+- **História da rede** (contada pelo dono em 30/12/2026 e conferida em páginas da Gracie Barra): fundada por Carlos Gracie
+  Jr. em 1986, na Barra da Tijuca, 40 anos em 2026. Mais de 1.200 escolas, em todos os continentes. O número muda conforme
+  a página da rede (algumas dizem "mais de mil"): se houver dúvida, usar "mais de mil".
+- **Método** (dono, 30/12/2026): funciona como uma escola tradicional. O ano é planejado e as aulas são divididas por
+  semana, no mesmo programa em todas as escolas: o que se aprende em Itaguaí é o que se aprende na da Flórida.
+- **Uniforme:** aluno matriculado treina de uniforme. As condições da matrícula não estão divulgadas: não escrever em peça
+  nem em arquivo sem o dono pedir.
 - **Oferta de entrada:** aula experimental gratuita, sem compromisso, agendada pelo WhatsApp.
 - **Kimono emprestado na aula experimental**, para adulto e criança (confirmado pelo dono em 30/12/2026). Não vale para a
   roupa do No-Gi, que segue sem confirmação.
