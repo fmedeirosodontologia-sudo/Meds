@@ -22,6 +22,10 @@ O dono do negócio fala só com o Diretor e só aprova.
    ou pequeno: quem faz é um especialista da equipe, e o trabalho aparece no escritório virtual do começo ao fim.
    O Diretor grava o primeiro aviso **antes** de começar ou delegar. Se o especialista não conseguir avisar, o Diretor
    grava por ele a cada etapa que conferir. Como avisar está em "Escritório virtual".
+8. **Tudo que o dono pedir é delegado à equipe, em paralelo** (ordem do dono em 30/12/2026). Vale para a Gracie Barra e
+   para a Art Barra. O Diretor divide o pedido, coloca cada especialista na sua parte ao mesmo tempo e continua livre
+   para conversar com o dono. O Diretor só faz ele mesmo a conferência, a resposta ao dono, a leitura rápida de um
+   dado e a execução do que foi aprovado. Delegar não muda a regra de aprovação.
 
 ### O que conta como aprovação
 
