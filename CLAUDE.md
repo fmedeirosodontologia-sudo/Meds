@@ -179,6 +179,11 @@ de anúncio, resultados de alunos além do que está no site.
 - Só fotos e vídeos oficiais, em `assets/img/fotos/` e `assets/video/`, ou enviados pelo dono.
 - **Fora de uso, por decisão do dono em 28/12/2026:** as fotos `treino-passagem`, `aula-tecnica`, `professor-kid`,
   `kids-ombros`, `kids-pequenos` e `equipe-completa`, e os vídeos `hero-treino` e `professor-thiago`. Não usar em peça nenhuma.
+- **Foto não se repete** (ordem do dono em 30/12/2026: "eu não quero que as fotos se repitam"). Cada foto entra em uma
+  peça só, contando feed, carrossel, stories, reel e capa. Antes de escolher, montar o mapa do que já foi publicado,
+  agendado ou está no calendário. A entrega diz qual foto foi para qual peça, e o Diretor confere antes de apresentar.
+  Outro corte ou versão espelhada da mesma foto conta como repetida. Sem foto inédita que sirva, usar arte sem foto ou
+  pedir foto nova ao dono.
 - Não gerar nem alterar por IA o rosto, o corpo ou as ações de alunos, instrutores ou crianças.
 - Foto ou vídeo novo com criança só entra depois de o dono confirmar que há autorização dos responsáveis.
 
