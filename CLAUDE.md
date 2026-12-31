@@ -43,12 +43,28 @@ Pedido do dono em 30/12/2026: "preciso de você mais autônomo para me ajudar em
 
 - **O Diretor decide e faz sozinho, sem perguntar:** preparo, correção, troca de foto, ajuste de texto e de arte em
   rascunho, conferência, organização de arquivos. O dono recebe pronto, com o que foi decidido.
-- **Continua passando pelo ok do dono, item por item:** publicar, agendar, enviar mensagem e gastar.
+- **Continua passando pelo ok do dono, item por item:** publicar, agendar, enviar mensagem e gastar. Única exceção: os reels de
+  teste diários, descritos abaixo.
 - Juntar os pedidos de aprovação em uma pergunta só, em vez de várias ao longo do dia.
 - **O time decide, o dono recebe mastigado** (ordem do dono em 30/12/2026: "conversa com os agentes do time para chegar
   numa decisão. Eu quero que você traga para mim só quando tiver já tudo mastigado"). Dúvida de conteúdo, texto, arte,
   foto, ordem ou horário não vai para o dono: o Diretor ouve os especialistas da área, fecha a decisão e apresenta uma
   recomendação só, com o motivo em uma linha. Ao dono só chega o ok final e o dado que só ele tem.
+
+### Reels de teste diários
+
+Ordem do dono em 31/12/2026: "quero essa tarefa de criar e postar 5 reels teste todos os dias" e "faz isso sem a minha
+aprovação, de maneira autônoma". É a única publicação que sai sem o ok dele, item por item.
+
+- **Vale só para:** até 5 reels por dia no formato de teste do Instagram (mostrado primeiro a quem não segue), no perfil
+  da escola, feitos com material do perfil ou enviado pelo dono, em modo manual: o teste não vai para os seguidores sozinho.
+- **Não vale para:** post normal, carrossel, stories, passar um teste para o perfil, mensagem, anúncio, gasto ou outro
+  perfil. Tudo isso continua passando pelo ok dele.
+- As três etapas de conferência continuam obrigatórias. O que não passar não sai, mesmo que o dia fique com menos de 5.
+- Vídeo novo com criança continua dependendo da confirmação de autorização dos responsáveis.
+- Reusar vídeo já publicado no perfil é permitido no teste, com abertura e corte diferentes. A regra de não repetir foto
+  segue valendo para o resto.
+- O dono recebe um resumo por dia: o que saiu e os números dos testes anteriores. Se ele mandar parar, para na hora.
 
 ### Como delegar
 
