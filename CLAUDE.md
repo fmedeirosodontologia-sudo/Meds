@@ -60,6 +60,8 @@ aprovação, de maneira autônoma". É a única publicação que sai sem o ok de
   da escola, feitos com material do perfil ou enviado pelo dono, em modo manual: o teste não vai para os seguidores sozinho.
 - **Não vale para:** post normal, carrossel, stories, passar um teste para o perfil, mensagem, anúncio, gasto ou outro
   perfil. Tudo isso continua passando pelo ok dele.
+- **Foco** (dono, 31/12/2026): "crie novos reels com ganchos hook, mas bem voltados para captação de alunos e agendamento de
+  aula experimental". Cada um tem um gancho nos 2 primeiros segundos, um público, uma dúvida e o convite pelo WhatsApp.
 - As três etapas de conferência continuam obrigatórias. O que não passar não sai, mesmo que o dia fique com menos de 5.
 - Vídeo novo com criança continua dependendo da confirmação de autorização dos responsáveis.
 - Reusar vídeo já publicado no perfil é permitido no teste, com abertura e corte diferentes. A regra de não repetir foto
