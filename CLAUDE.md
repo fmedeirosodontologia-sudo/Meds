@@ -184,7 +184,7 @@ branch principal foi igualado ao site no ar.
   semana, no mesmo programa em todas as escolas: o que se aprende em Itaguaí é o que se aprende na da Flórida.
 - **Uniforme:** aluno matriculado treina de uniforme. As condições da matrícula não estão divulgadas: não escrever em peça
   nem em arquivo sem o dono pedir.
-- **Oferta de entrada:** aula experimental gratuita, sem compromisso, agendada pelo WhatsApp.
+- **Oferta de entrada:** aula experimental gratuita, agendada pelo WhatsApp.
 - **Kimono emprestado na aula experimental**, para adulto e criança (confirmado pelo dono em 30/12/2026). Não vale para a
   roupa do No-Gi, que segue sem confirmação.
 - **WhatsApp:** (21) 98628-2251. **Instagram:** @graciebarra.itaguai
@@ -236,6 +236,9 @@ de anúncio, resultados de alunos além do que está no site.
 - **Tom institucional** (ordem do dono em 30/12/2026): trazer a pessoa para dentro da escola pelos valores da Gracie Barra,
   respeito, confiança e convivência, inclusive no tema bullying. Não usar "bater", "apanhar" nem outra palavra de
   briga, nem em piada.
+- **Nunca usar "sem compromisso"** (ordem do dono em 01/01/2027), nem a mesma ideia com outras palavras, como "compromisso:
+  nenhum" ou "venha quando quiser". Treinar é um compromisso: com o professor, com a turma e consigo. Dizer só que a aula
+  experimental é gratuita e com kimono emprestado. Vale para arte, vídeo, legenda, site, roteiro e WhatsApp.
 - **Sem promessa milagrosa:** nada de resultado garantido, prazo para emagrecer, cura, "transforme seu
   filho em X dias", nem urgência ou escassez falsa.
 - "Professor" é título de faixa-preta. Para os demais, "instrutor".
