@@ -13,7 +13,7 @@ não divulgado.
 | Primeiro trabalho da Art Barra | Peças prontas e entregues ao dono, fora do repositório. Nada publicado | Dono aprova peça por peça |
 | Peças de fim de ano | Prontas e entregues ao dono, fora do repositório. Nada postado | Dono aprova peça por peça |
 | Calendário do Instagram, janeiro | Agendado até 20/01 com o ok do dono, 10 posts na fila. Conferido em 30/12 | Stories da virada em 03/01 são postados à mão. Time prepara a sequência depois de 20/01 |
-| Reels de teste diários | Pedido do dono em 31/12, até 5 por dia, sem aprovação item por item. O pacote de 31/12 está todo no ar. O de 01/01 está montado e em conferência final | Time monta, confere e publica. Resumo diário ao dono |
+| Reels de teste diários | Pedido do dono em 31/12, até 5 por dia, sem aprovação item por item. Os pacotes de 31/12 e 01/01 estão no ar. O de 02/01 está montado e conferido, com agendamento em andamento conforme abre vaga na fila | Time monta, confere e publica. Resumo diário ao dono |
 | Vídeo de feliz ano novo | Pedido do dono em 31/12. Pronto, conferido e entregue na conversa. Por decisão dele, não vai para o perfil | Nenhum |
 | Plano de aulas experimentais | Aprovado em 27/12/2026, em produção | Dono aprova os textos e responde as pendências |
 | Retomada de contatos do direct | Pausada pelo dono em 28/12/2026. A escola responde direto, uma pessoa por vez | Nenhum. Retomar só se o dono pedir |
