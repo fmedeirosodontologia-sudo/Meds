@@ -17,7 +17,7 @@ não divulgado.
 | Vídeo de feliz ano novo | Pedido do dono em 31/12. Pronto, conferido e entregue na conversa. Por decisão dele, não vai para o perfil | Nenhum |
 | Plano de aulas experimentais | Aprovado em 27/12/2026, em produção | Dono aprova os textos e responde as pendências |
 | Retomada de contatos do direct | Pausada pelo dono em 28/12/2026. A escola responde direto, uma pessoa por vez | Nenhum. Retomar só se o dono pedir |
-| Site gbitaguai.netlify.app | No ar desde 28/12/2026, com a grade corrigida e a troca de fotos e vídeos. Código igual ao daqui, conferido em 30/12 | Nenhum |
+| Site gbitaguai.netlify.app | No ar desde 28/12/2026, com a grade corrigida e a troca de fotos e vídeos. Quatro textos trocados aqui em 01/01/2027, para tirar "sem compromisso", ainda não publicados | Ok do dono para publicar |
 | Estudo de concorrentes em Itaguaí | Primeira versão entregue, ainda preliminar | Dono envia prints do Google Maps e do Instagram |
 
 ## Pronto

@@ -1,8 +1,8 @@
 # Textos de atendimento: Gracie Barra Itaguaí
 
-> **Fim de ano, confirmado pelo dono em 28/12/2026:** 28 a 30/12 com aula normal. 31/12 só de manhã.
-> 01/01 fechado. Grade normal de volta no dia útil seguinte, segunda, 04/01.
-> **Falta confirmar:** os horários de 31/12 e se há treino no sábado, 02/01. Não ofereça essas duas datas ainda.
+> **Começo de 2027, informado pelo dono em 28/12/2026:** 01/01 sem treino. Sábado, 02/01, treino em horário normal.
+> **Horários deste arquivo:** conferidos em 01/01/2027 com o site no ar. A grade pode mudar, então peça para a
+> pessoa confirmar pelo WhatsApp antes de vir.
 
 ## Como usar
 
@@ -34,7 +34,7 @@ Que bom que você quer treinar! Para marcar a aula, a gente combina com o seu re
 **Atenção ao formulário do site:** quem vem por ele já informou nome, quem vai treinar, turma e período.
 Não pergunte de novo, vá direto para o texto 2. O formulário já abre marcado em "GB1" e "Fim da tarde",
 então, se a turma não combinar com quem vai treinar, confirme a idade.
-Se vier marcado "GB Feminino", essa turma não existe mais: não marque a quarta às 19:00 e responda com o texto 8F,
+Se vier marcado "GB Feminino", essa turma não existe mais: não ofereça horário só para mulheres e responda com o texto 8F,
 sem a parte da demora.
 
 ### 1A. Adulto
@@ -43,7 +43,7 @@ Quando usar: a pessoa disse que a aula é para ela.
 
 ```text
 Oi, [nome]! Aqui é [seu nome], da Gracie Barra Itaguaí. Que bom que você chamou.
-A aula experimental é gratuita e sem compromisso, e não precisa ter experiência.
+A aula experimental é gratuita, com kimono emprestado, e não precisa ter experiência.
 Qual período fica melhor para você: manhã, tarde ou noite?
 ```
 
@@ -53,7 +53,7 @@ Quando usar: a aula é para uma criança ou um adolescente.
 
 ```text
 Oi, [nome]! Aqui é [seu nome], da Gracie Barra Itaguaí. Que bom que você chamou.
-A aula experimental [do seu filho / da sua filha] é gratuita e sem compromisso. A turma certa depende da idade.
+A aula experimental [do seu filho / da sua filha] é gratuita, com kimono emprestado. A turma certa depende da idade.
 Quantos anos [ele / ela] tem?
 ```
 
@@ -63,7 +63,7 @@ Quando usar: chegou só a mensagem pronta do botão do site, sem outra informaç
 
 ```text
 Oi! Aqui é [seu nome], da Gracie Barra Itaguaí. Que bom que você chamou.
-A aula experimental é gratuita e sem compromisso, e temos turmas para crianças, adolescentes e adultos.
+A aula experimental é gratuita, com kimono emprestado, e temos turmas para crianças, adolescentes e adultos.
 A aula é para você ou para outra pessoa?
 ```
 
@@ -121,7 +121,7 @@ Qual encaixa melhor na sua rotina?
 ```
 
 Horários só de fundamentos: segunda e quarta 17:00, terça e quinta 09:00.
-Outros horários de dia, com iniciantes e intermediários juntos: segunda e quarta 06:00 e 14:00, terça e quinta 12:00,
+Outros horários de dia, com iniciantes e intermediários juntos: segunda e quarta 06:00 e 14:00, terça e quinta 07:00,
 sexta 06:00 e 16:30, sábado 10:00. Sábado às 11:00 é treino livre: não ofereça para aula experimental sem confirmar.
 
 ### 2F. Adulto iniciante, à noite
@@ -132,9 +132,9 @@ Posso marcar para segunda, dia [data], às 19:00, ou terça, dia [data], às 19:
 Qual fica melhor para você?
 ```
 
-Todos os horários da noite: segunda 19:00 e 20:15, terça 19:15, quarta 20:15, quinta 19:15 e 20:15, sexta 19:15.
-Quarta às 19:00 é o No-Gi, treino sem kimono. Não ofereça esse horário para aula experimental até o dono dizer
-quem pode treinar e o que vestir. Se perguntarem sobre ele, use o texto 9H.
+Todos os horários da noite: segunda 19:00 e 20:15, terça 19:15, quarta 19:00, quinta 19:15 e 20:15, sexta 19:15.
+Quarta às 20:15 é o No-Gi, treino sem kimono. Não ofereça esse horário para aula experimental até o dono confirmar
+se ela pode ser no No-Gi. Se perguntarem sobre ele, use o texto 9H.
 
 ### 2G. Mulher que quer começar
 
@@ -161,7 +161,7 @@ Quando usar: assim que a pessoa escolher o dia. Se ajudar, envie junto a localiz
 Combinado, [nome]! A aula experimental [de (nome da criança)] está marcada para [dia da semana], [data], às [horário], na turma [turma].
 📍 Av. Deputado Octávio Cabral, 840, Loja 01, Centro, Itaguaí. É em frente à Smart Fit.
 Chegue 15 minutos antes, para conhecer o espaço, receber as instruções da equipe e tirar suas dúvidas.
-A equipe separa o uniforme completo para a aula [confirmar com o dono].
+Não precisa trazer kimono: na aula experimental, a escola empresta.
 Ficou alguma dúvida?
 ```
 
@@ -169,7 +169,7 @@ Ficou alguma dúvida?
 
 ## 4. Lembretes
 
-Quem marcou para o mesmo dia recebe só a confirmação. Para aula às 06:00 ou às 08:00, basta o lembrete da véspera.
+Quem marcou para o mesmo dia recebe só a confirmação. Para aula às 06:00, 07:00 ou 08:00, basta o lembrete da véspera.
 
 ### 4A. Na véspera
 
@@ -281,7 +281,7 @@ Antes de enviar:
 ```text
 Oi, [nome]! Desculpe a demora em responder.
 Para [quem vai treinar], os horários são [dias e horários da turma].
-A primeira aula é gratuita e sem compromisso.
+A primeira aula é gratuita e o kimono é emprestado.
 Quer que eu marque para [dia da semana], dia [data], às [horário]?
 ```
 
@@ -289,7 +289,7 @@ Quer que eu marque para [dia da semana], dia [data], às [horário]?
 
 ```text
 Oi, [nome]! Sua pergunta sobre os horários ficou sem resposta, desculpe.
-Adultos treinam de segunda a sábado. Crianças e adolescentes, de segunda a sexta, conforme a idade.
+Adultos treinam de segunda a sábado. Crianças e adolescentes, de segunda a sexta, conforme a idade. No sábado, tem a turma Pais e Filhos.
 Me conta e eu te passo os horários certos: quem vai treinar e com que idade?
 ```
 
@@ -298,7 +298,7 @@ Me conta e eu te passo os horários certos: quem vai treinar e com que idade?
 ```text
 Oi, [nome]! Você perguntou o valor e a gente demorou a responder, desculpe.
 A mensalidade [da turma] é [confirmar valor com o dono].
-Você pode fazer uma aula experimental gratuita antes de decidir, sem compromisso.
+Você pode fazer uma aula experimental gratuita antes de decidir, com kimono emprestado.
 Quer que eu veja um horário para você?
 ```
 
@@ -306,7 +306,7 @@ Quer que eu veja um horário para você?
 
 ```text
 Oi, [nome]! Desculpe a demora em responder sobre a turma infantil.
-Temos turmas a partir dos 3 anos, e a primeira aula é gratuita e sem compromisso.
+Temos turmas a partir dos 3 anos, e a primeira aula é gratuita, com kimono emprestado.
 Os horários mudam conforme a idade.
 Quantos anos [ele / ela] tem?
 ```
@@ -316,7 +316,7 @@ Quantos anos [ele / ela] tem?
 ```text
 Oi, [nome]! Demoramos a responder, desculpe.
 Com [idade] anos, a turma é a [turma], com aulas [dias e horários da turma].
-A primeira aula é gratuita e sem compromisso.
+A primeira aula é gratuita e o kimono é emprestado.
 Quer que eu marque para [dia da semana], dia [data], às [horário]?
 ```
 
@@ -325,7 +325,7 @@ Quer que eu marque para [dia da semana], dia [data], às [horário]?
 ```text
 Oi, [nome]! Você perguntou sobre turma feminina e ficou sem resposta, desculpe.
 Hoje não temos horário só para mulheres. As turmas são mistas, e não precisa ter experiência.
-A aula experimental é gratuita e sem compromisso, para você conhecer antes de decidir.
+A aula experimental é gratuita, com kimono emprestado, para você conhecer antes de decidir.
 Quer que eu veja um horário para você?
 ```
 
@@ -346,7 +346,7 @@ Só ofereça o aviso se alguém da escola for mesmo cuidar disso. Se ela não qu
 ```text
 Oi, [nome]! Você chamou e a gente demorou a responder, desculpe.
 Temos turmas de Jiu-Jitsu e defesa pessoal a partir dos 3 anos, aqui no Centro de Itaguaí.
-A primeira aula é gratuita e sem compromisso.
+A primeira aula é gratuita e o kimono é emprestado.
 A aula seria para você ou para outra pessoa?
 ```
 
@@ -407,7 +407,7 @@ Prefere que a gente marque depois dessa conversa?
 
 ```text
 A aula experimental é gratuita, [nome]. Depois, a mensalidade [da turma] é [confirmar valor com o dono].
-Você treina primeiro e decide depois, sem compromisso.
+Na experimental, o kimono é emprestado e um instrutor acompanha você.
 Quer que eu marque um dia para você?
 ```
 
@@ -422,12 +422,12 @@ Enquanto isso, já posso ver a turma certa. A aula é para você ou para outra p
 
 ### 9H. "Como é o No-Gi?"
 
-Informe só o que está no texto. Não diga quem pode treinar, o que vestir nem se serve para aula experimental
-até o dono confirmar.
+Informe só o que está no texto. Não sabemos se a escola empresta a roupa do No-Gi nem se a aula experimental
+pode ser nele: não prometa.
 
 ```text
-O No-Gi é o treino sem kimono, [nome]. Ele acontece na quarta, às 19:00.
-Os detalhes, como quem pode participar e o que vestir, a equipe confirma com você por aqui antes de você vir.
+O No-Gi é o treino sem kimono, [nome]. Ele acontece na quarta, às 20:15, e iniciante pode participar.
+A roupa é rash guard com a calça do Jiu-Jitsu ou com bermuda de No-Gi. Antes de vir, confirme o horário com a gente por aqui.
 Você já treina Jiu-Jitsu ou está começando agora?
 ```
 
